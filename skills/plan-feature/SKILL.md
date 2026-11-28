@@ -12,20 +12,35 @@ criteria, decisions, relevant code/current diff and project conventions. Follow
 `../dev-workflow/references/records.md`. Planning edits records and mockups,
 not production code; use `prototype` for a bounded experiment when needed.
 
+Discussion establishes WHAT the product should do, feel and look like, and where
+it belongs. Planning establishes HOW to engineer that agreed outcome.
+
 ## Investigate before designing
 
-Inspect existing capabilities, dependencies, callers, state ownership and data
-contracts. Trace the entire affected flow and dependent behavior, including
-compatibility, migrations and regression risks. Read
-`../dev-workflow/references/integration.md` and record the target/base and
-before-UAT/premerge integration checkpoints; future merges cannot be predicted.
+For substantial work, use bounded read-only subagents to investigate independent
+engineering questions, then synthesize their findings before designing tickets:
 
-Research relevant platform features, maintained open source and proven methods
-before choosing custom machinery. Use current primary sources for unfamiliar
-or consequential technical choices. Record selected reuse/custom approach,
-credible alternatives, sources, fit/gaps, compatibility and integration cost.
-Reuse valid prior research; scale new research to uncertainty. Resolve factual
-unknowns or define focused experiments before committing to an approach.
+- Codebase: trace the affected flow, existing capabilities/patterns, callers,
+  state ownership, contracts and dependencies. Identify inspected files/symbols
+  to reuse, extend or change, and proposed new files. Cover dependent behavior,
+  compatibility, migrations and regression risks.
+- External research: investigate relevant platform features, maintained open
+  source, proven approaches and common pitfalls using current primary sources.
+  Compare fit/gaps, compatibility and integration cost before choosing custom code.
+
+Scale investigation to uncertainty: small familiar changes can be investigated
+inline; reuse still-valid research. If delegation is unavailable, investigate
+in the parent and record the limitation. Follow delegation/ownership rules in
+`../dev-workflow/references/working-copies.md`; inspect returned evidence rather
+than treating subagent conclusions as decisions.
+
+Bring findings together into one engineering approach: what already exists,
+what to reuse/change/create, why this approach fits, affected dependencies,
+pitfalls and mitigations, and sources. Resolve conflicting findings and factual
+unknowns or run focused experiments before ticket creation; do not pass open
+engineering design questions to the implementer. Read
+`../dev-workflow/references/integration.md` and record the inspected revision,
+target/base and before-UAT/premerge checkpoints; future merges cannot be predicted.
 
 If evidence changes intended behavior, challenges an agreed constraint or
 exposes a missing product decision, explain the finding, affected requirement,
@@ -51,6 +66,15 @@ them blindly. Explain consequential engineering choices in plain language for
 co-engineering. A file list or vague "update the flow" is insufficient; writing
 every function in advance is unnecessary. Link diagrams/examples when helpful.
 
+For meaningful failure risks, record how failure would be detected, the checks
+that exercise it, and how to revert, disable or recover. Include applicable data
+preservation, migration/backfill reversibility and compatibility constraints;
+a code revert alone may not restore data. Use existing detection mechanisms
+where sufficient. Keep this in the engineering plan and affected tickets,
+proportional to impact: ordinary checks can suffice for a small reversible edit.
+Do not invent monitoring infrastructure or deployment authority. Shipping will
+reassess these assumptions against the final integrated candidate.
+
 For UI work, follow the planning/mockup section of
 `../dev-workflow/references/ui-verification.md`.
 
@@ -60,8 +84,10 @@ Confirm the task is one coherent capability. If distinct task-level outcomes
 emerge, resolve their boundaries in Discussion. Load `../ticket-feature/SKILL.md`
 for multiple deliverables or work larger than a fresh implementation context;
 small changes remain in the task. Review size, coverage and blockers internally.
-Present ticket count, deliverables and dependencies within the existing plan
-review, not ticket-by-ticket approval.
+Each ticket must carry its implementation instructions from the synthesized
+design and be independently verifiable after declared blockers pass. Present
+ticket count, deliverables and dependencies within the existing plan review,
+not ticket-by-ticket approval.
 
 Map every success criterion to affected flows, implementation slices and checks.
 Define the UAT cases from agreed behavior: stable IDs, requirement links, setup,
@@ -74,7 +100,8 @@ whole-task integration checks.
 
 Record one implementation plan containing the design, affected files/flows,
 reuse evidence, ordered slices/tickets/blockers, criterion-to-check mapping,
-UAT cases, mockups where applicable, risks and unresolved assumptions. Another
+UAT cases, mockups where applicable, risks/detection/recovery and unresolved
+assumptions. Another
 agent must be able to implement without inventing consequential behavior or
 contracts. Resolve blocking questions; assign verification to nonblocking ones.
 

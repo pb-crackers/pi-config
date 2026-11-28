@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Run Discussion as a product interview, researched Planning as engineering
+  design, and Build as a silent implementation/test/repair loop through prepared
+  human UAT; persist one-case-at-a-time acceptance and reported-bug routing.
+- Add task-bound read-only Codex/Ponytail engineering-plan review for `--auto`,
+  with exact-session continuation and preserved failure evidence.
+- Keep resumable task Current state, executable discrete tickets, and fresh
+  bounded Build workers with coordinator-owned verification/dependency release.
+- Plan proportional failure detection/recovery and assess the final integrated
+  candidate's merge risk without another routine approval gate.
+
 - Separate broad requests into outcome-based tasks and narrow complete tickets;
   check fresh-context size during Planning without ticket approval gates, and
   track grouped completion without completing unrelated sibling work.

@@ -7,11 +7,18 @@ description: >
 
 # Build Feature
 
+A delegated worker executes only its assigned ticket and returns evidence under
+`../dev-workflow/references/build-workers.md`; it does not spawn workers, change
+parent phase, validate ticket status or initiate UAT. The steps below describe
+the coordinator's whole-task loop and the implementation checks workers use.
+
 Require a ready plan and recorded `Build authorization` under dev-workflow.
 Set `building`; read the current brief/design, criteria, tickets, decisions,
 project instructions and diff. Follow Ponytail full, the record rules and the
-owned working copy. Give delegated writers bounded scope, design links and
-Ponytail full; use dev-workflow's working-copy/delegation reference.
+owned working copy. For ticketed Build, use a fresh bounded worker per ready
+ticket when supported, following `../dev-workflow/references/build-workers.md`.
+The coordinator retains conversation, authority, sequencing and verification;
+small unticketed work stays inline.
 
 ## Silent execution loop
 
@@ -23,8 +30,8 @@ internal technical replan is not a user handoff.
 
 1. Take a ready ticket in dependency order, or the next slice for a small task.
    Keep the task's parent outcome, active slice, contracts and completion checks
-   current internally. Claim the ticket before edits; integrate delegated work
-   before starting dependants.
+   current internally. Record the writer claim before edits; verify returned
+   evidence and integrate delegated work before releasing dependants.
 2. Implement the smallest complete slice through affected layers and callers.
    Verify its acceptance criteria and dependent behavior. Add meaningful checks
    for nontrivial logic using observable behavior and requirement-based examples,
@@ -35,9 +42,10 @@ internal technical replan is not a user handoff.
    plus affected checks. For uncertain/repeated failures or contradicted design,
    use `debug-feature` as **Build recovery**; research/replan technically within
    existing scope. Do not accumulate symptom patches or lower criteria.
-4. Record results and mark a ticket `validated` only when checks pass. Split
-   independent deliverables that outgrow a ticket through Planning under existing
-   authority. Preserve IDs/evidence, reopen affected dependencies and resequence
+4. The coordinator records verification and marks `validated` only after checks
+   pass on the integrated candidate. Worker completion is an internal handoff,
+   not a user stop or dependency release. Split independent deliverables that
+   outgrow a ticket through Planning under existing authority. Preserve IDs/evidence, reopen affected dependencies and resequence
    only for documented reasons. Distinct capabilities require a scope decision.
 5. Repeat until all task criteria and whole-task integration checks pass. Review
    connected code for correctness, safety and scope fidelity: everything requested,

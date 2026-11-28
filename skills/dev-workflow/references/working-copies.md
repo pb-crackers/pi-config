@@ -37,8 +37,10 @@ pending cleanup, not hidden behind a claim that all work is finished.
 ## Delegation
 
 
-Default to the parent. Delegate only for a concrete context gap, implementation
-slice, external question, or independent review that should reduce elapsed time.
+Use the phase skill's delegation rules: Planning can delegate bounded research,
+and ticketed Build uses [fresh workers](build-workers.md). Otherwise default to
+the parent, delegating only for a concrete context gap, implementation slice,
+external question or independent review.
 Parallelize only independent bounded work. Do not launch subagents for simple
 questions or ordinary discussion.
 

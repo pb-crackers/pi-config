@@ -25,7 +25,9 @@ Use the active Obsidian Sync vault at
 `/Users/phillipdougherty/obsidian-vault/notes-synced/`. Read
 [record rules](references/records.md) to resolve the project, selected queue,
 canonical task and outbox. Capture, task transitions, UAT and completion update
-only matching records. Do not migrate unrelated history. Load Ponytail full
+only matching records. Resume through the task's `Current state` and its linked
+active details; refresh it before handoff under the record rules. Do not migrate
+unrelated history. Load Ponytail full
 for code changes; use the working-copy reference if delegating.
 
 ## Task hierarchy and routing

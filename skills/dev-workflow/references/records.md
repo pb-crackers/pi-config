@@ -74,7 +74,7 @@ title, date, PR or domain terms when past work is relevant; do not read whole
 archives as routine preflight. A log row is a pointer, not a specification or
 proof that every follow-up is complete.
 
-Open the selected task's metadata, short record summary if present, and headings
+Open the selected task's metadata, `Current state` (or legacy summary), and headings
 first. Then read the sections needed: current scope, complete active plan and
 criteria, applicable decisions/approvals, dependencies, validation or relevant
 prior attempts. Follow child/evidence links only when needed. Read more whenever
@@ -82,11 +82,38 @@ an answer depends on it; context economy must not omit an active requirement,
 constraint or approval boundary. Do not routinely ingest all historical sections,
 all child tasks, raw logs, screenshots or archive contents.
 
-For long records, maintain a short `Record summary` near the top with the current
-outcome/status, completion PR/date when known, pointers to detailed sections,
-and outstanding work or cleanup. Keep the full history below it, clearly
-historical when superseded. Do not rename/move completed task files merely to
-archive them; existing links must keep working.
+## Current state and resume
+
+Keep one short `## Current state` near the top of an executable task. Replace
+an existing `Record summary` rather than maintaining parallel summaries. Include:
+
+- Agreed goal and scope boundaries, with links to the current brief/criteria.
+- Current phase and active ticket if any, plus recorded authority source/limits or the
+  confirmation still awaited. Status or this summary alone cannot grant approval.
+- Precise links/sections for applicable decisions, plan, tickets and evidence.
+- Completed versus remaining work, including which checks were actually verified.
+- Worktree/branch when assigned and last verified revision or dirty-state evidence;
+  keep full ownership/environment details in their existing section.
+- The next concrete action and any blocker or reason for waiting.
+
+Refresh it at phase/ticket transitions, before handoff or an unavoidable pause,
+and when decisions or verified state materially change. Keep details/history
+once in their canonical sections/files; this is a navigation and continuation
+entry point, not a transcript or a second specification. Completed tasks retain
+completion PR/date and unresolved follow-up/cleanup pointers here.
+
+On resume, read this entry plus all referenced active scope, requirements,
+decisions and authority needed for the next action. Verify actual Git/worktree
+state and relevant artifacts before writing or trusting prior completion; a
+stale summary cannot override newer evidence or a user pause/revocation. Resolve
+discrepancies safely and update the entry, asking only when user input is needed.
+For older tasks without it, reconstruct from existing records and evidence when
+that task is next used; do not bulk-rewrite the vault or invent missing approvals.
+
+Checkpoint internally without ending actionable Build or emitting a progress
+message. This adds no phase/session reset, approval gate or automatic advancement.
+Keep history below the entry, marking superseded material clearly; preserve task
+paths and existing links.
 
 ## Active bug queue
 
@@ -204,7 +231,7 @@ Do not invent a completion date/PR or claim unshipped work as complete.
 Before writing or shortening a row, preserve the full completion details in its
 task: acceptance, exact candidate/merge commits, checks/evidence, deployment
 boundaries, limitations, cleanup and follow-ups. Keep the task `done` after
-shipping and update its record summary; pending cleanup or a subsequent action
+shipping and update its current-state entry; pending cleanup or a subsequent action
 remains explicitly visible. Keep actionable follow-up pointers in the active
 feature index when needed without reopening already shipped implementation.
 Later cleanup updates belong in the task, not new paragraphs in the log.
