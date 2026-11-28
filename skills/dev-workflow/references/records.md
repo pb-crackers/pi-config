@@ -3,6 +3,26 @@
 Use the configured active vault and canonical project folder from dev-workflow.
 These are indexes into task records, not additional copies of their reports.
 
+## Resolve the project and offline writes
+
+Use the active vault configured in dev-workflow, never a backup/former vault.
+Derive the lowercase kebab-case slug from the canonical repository directory
+(non-alphanumeric runs become hyphens), not a task worktree name. Reuse the one
+vault project folder matching that normalized slug; ask if multiple match,
+otherwise create it. Reuse its single `*-Features.md`, or create
+`<slug>-Features.md` with Feature Ideas, Improvements, Brain Dump and Roadmap.
+Keep small categories together; do not rename/split indexes without scope.
+Use the queue/task/log layout below. Repository TODO/plan Markdown is legacy
+history, not a second writable workflow source.
+
+If the vault is unavailable, append every intended mutation to
+`OBSIDIAN_OUTBOX.md` at the active task worktree root: timestamp, vault-relative
+target path, operation and complete content. Repository writes require the
+owned worktree, even for the outbox. On resume find the recorded worktree/outbox;
+when access returns reconcile entries in order before further planning writes.
+Preserve conflicting versions and ask when unsafe to merge. Delete the outbox
+only after all entries are applied; a half-applied move is not complete.
+
 | File | Purpose |
 | --- | --- |
 | `<project>-Features.md` | Open feature ideas, improvements, brain dump, roadmap |
@@ -54,7 +74,7 @@ title, date, PR or domain terms when past work is relevant; do not read whole
 archives as routine preflight. A log row is a pointer, not a specification or
 proof that every follow-up is complete.
 
-Open the selected task's metadata, short record summary if present, and headings
+Open the selected task's metadata, `Current state` (or legacy summary), and headings
 first. Then read the sections needed: current scope, complete active plan and
 criteria, applicable decisions/approvals, dependencies, validation or relevant
 prior attempts. Follow child/evidence links only when needed. Read more whenever
@@ -62,11 +82,38 @@ an answer depends on it; context economy must not omit an active requirement,
 constraint or approval boundary. Do not routinely ingest all historical sections,
 all child tasks, raw logs, screenshots or archive contents.
 
-For long records, maintain a short `Record summary` near the top with the current
-outcome/status, completion PR/date when known, pointers to detailed sections,
-and outstanding work or cleanup. Keep the full history below it, clearly
-historical when superseded. Do not rename/move completed task files merely to
-archive them; existing links must keep working.
+## Current state and resume
+
+Keep one short `## Current state` near the top of an executable task. Replace
+an existing `Record summary` rather than maintaining parallel summaries. Include:
+
+- Agreed goal and scope boundaries, with links to the current brief/criteria.
+- Current phase and active ticket if any, plus recorded authority source/limits or the
+  confirmation still awaited. Status or this summary alone cannot grant approval.
+- Precise links/sections for applicable decisions, plan, tickets and evidence.
+- Completed versus remaining work, including which checks were actually verified.
+- Worktree/branch when assigned and last verified revision or dirty-state evidence;
+  keep full ownership/environment details in their existing section.
+- The next concrete action and any blocker or reason for waiting.
+
+Refresh it at phase/ticket transitions, before handoff or an unavoidable pause,
+and when decisions or verified state materially change. Keep details/history
+once in their canonical sections/files; this is a navigation and continuation
+entry point, not a transcript or a second specification. Completed tasks retain
+completion PR/date and unresolved follow-up/cleanup pointers here.
+
+On resume, read this entry plus all referenced active scope, requirements,
+decisions and authority needed for the next action. Verify actual Git/worktree
+state and relevant artifacts before writing or trusting prior completion; a
+stale summary cannot override newer evidence or a user pause/revocation. Resolve
+discrepancies safely and update the entry, asking only when user input is needed.
+For older tasks without it, reconstruct from existing records and evidence when
+that task is next used; do not bulk-rewrite the vault or invent missing approvals.
+
+Checkpoint internally without ending actionable Build or emitting a progress
+message. This adds no phase/session reset, approval gate or automatic advancement.
+Keep history below the entry, marking superseded material clearly; preserve task
+paths and existing links.
 
 ## Active bug queue
 
@@ -184,7 +231,7 @@ Do not invent a completion date/PR or claim unshipped work as complete.
 Before writing or shortening a row, preserve the full completion details in its
 task: acceptance, exact candidate/merge commits, checks/evidence, deployment
 boundaries, limitations, cleanup and follow-ups. Keep the task `done` after
-shipping and update its record summary; pending cleanup or a subsequent action
+shipping and update its current-state entry; pending cleanup or a subsequent action
 remains explicitly visible. Keep actionable follow-up pointers in the active
 feature index when needed without reopening already shipped implementation.
 Later cleanup updates belong in the task, not new paragraphs in the log.
@@ -196,6 +243,39 @@ tasks rather than duplicating the narrative. Retain existing recorded dates,
 PRs, statuses and task paths, and check known incoming section links before
 removing old log headings. Do not rewrite unrelated history or create annual
 archives until their size or a requested workflow actually warrants it.
+
+## Candidate-specific UAT records
+
+Adapt the resumable one-case-at-a-time pattern from
+[GSD UAT](https://github.com/pb-crackers/gsd-nitty-gritty/blob/979843c0befc1de28a124a358abb8ad4de4cd4b6/templates/UAT.md)
+to Obsidian and explicit user results; do not inherit automatic document commits.
+
+Link the task's UAT record at `Tasks/<task-slug>/uat.md`; do not put test results
+in queue rows. Planning defines case IDs, requirement links, setup, actions and
+expected results. Build prepares the actual candidate and checks. UAT persists
+responses one case at a time under `uat-feature`; no implicit Git commit is needed.
+The canonical task retains the link, acceptance and eventual shipping evidence.
+
+A compact record contains:
+- Session state: `testing`, `review`, `awaiting-retest`, or `accepted`; active/next
+  case; started/updated dates; source/dirty diff, integrated target and artifact ID.
+- Case index: stable ID, feature/requirement, expected-result summary, latest
+  result and tested candidate. Details/setup/steps live once under each case.
+- Results: `pending`, `approved`, `failed`, `blocked`, `skipped`; user response
+  verbatim, evidence and reason where relevant. Empty/ambiguous input is not pass.
+- Failure review: agreed short correction/Debug/new-requirement route, linked
+  task/ticket/RCA when appropriate, affected retest scope and user decisions.
+- Attempt history: candidate, result, feedback and fix/retest evidence. Preserve
+  prior failures and approvals instead of overwriting their history.
+
+Resume the active case against its recorded candidate. On rebuild, record a new
+candidate and reset only failed/affected cases to pending. Retain other acceptance
+only with the integration reference's applicability evidence, not merely because
+a case passed once. A diagnosed/fixed issue is not user-approved until retested.
+Session `accepted` requires all required cases approved or explicit recorded
+user scope adjustment; blocked/skipped/pending/failed never silently become pass.
+UAT session state is separate from the task's workflow phase. Keep task
+`awaiting-uat` during testing/review; repair routing updates its actual phase.
 
 ## Scoped migration and offline work
 
