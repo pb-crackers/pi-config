@@ -96,11 +96,18 @@ an existing `Record summary` rather than maintaining parallel summaries. Include
   keep full ownership/environment details in their existing section.
 - The next concrete action and any blocker or reason for waiting.
 
-Refresh it at phase/ticket transitions, before handoff or an unavoidable pause,
-and when decisions or verified state materially change. Keep details/history
-once in their canonical sections/files; this is a navigation and continuation
-entry point, not a transcript or a second specification. Completed tasks retain
-completion PR/date and unresolved follow-up/cleanup pointers here.
+Before starting or resuming phase work, the coordinator verifies actual state
+and authority, then records the task's current workflow `Status`, active ticket
+(or none) and concrete next action in `Current state`. On every transition,
+including returns to Discussion, Planning or Debug, update these and the matching
+queue row before continuing work. Keep task phase distinct from ticket status
+and UAT session state; a worker cannot advance the parent phase.
+
+Also refresh before handoff or an unavoidable pause, and when decisions or
+verified state materially change. Keep details/history once in their canonical
+sections/files; this is a navigation and continuation entry point, not a second
+specification. Completed tasks retain completion PR/date and unresolved
+follow-up/cleanup pointers here.
 
 On resume, read this entry plus all referenced active scope, requirements,
 decisions and authority needed for the next action. Verify actual Git/worktree
