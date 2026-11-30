@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Record task phase, active ticket and next action before phase entry/resume,
+  and synchronize task/queue state before every forward or backward transition.
+
 - Run Discussion as a product interview, researched Planning as engineering
   design, and Build as a silent implementation/test/repair loop through prepared
   human UAT; persist one-case-at-a-time acceptance and reported-bug routing.
