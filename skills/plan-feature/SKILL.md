@@ -94,7 +94,10 @@ Define the UAT cases from agreed behavior: stable IDs, requirement links, setup,
 actions and expected results. Include relevant failure paths and visual states.
 Build will prepare the candidate and evidence; user UAT is not a substitute for
 automatable checks. Record commands, test environment/data and dependent and
-whole-task integration checks.
+whole-task integration checks. For browser-visible behavior (including shared UI
+or backend/transport changes), use the Planning section of
+`../dev-workflow/references/browser-ci.md` to specify affected flows, browser
+tests and CI-equivalent setup alongside those checks.
 
 ## Build gate
 

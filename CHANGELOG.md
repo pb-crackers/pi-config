@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Plan affected browser coverage, preserve behavior assertions, verify the
+  integrated candidate and follow CI through merge with distinct deployment outcomes.
+
 - Record task phase, active ticket and next action before phase entry/resume,
   and synchronize task/queue state before every forward or backward transition.
 
