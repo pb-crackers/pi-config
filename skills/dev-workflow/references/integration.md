@@ -51,6 +51,13 @@ broaden coverage when shared flows or implementation boundaries change.
 Post-merge-only jobs do not supply pre-merge evidence. Refresh affected checks
 when the target, source or relevant environment changes.
 
+For a database-changing candidate, follow [database release](database-release.md):
+rerun clean-install and representative populated-upgrade checks after integration,
+including preservation, writes, permissions and app compatibility. A successful
+merge or code build is not database verification. Before merging, establish safe
+automatic-deployment ordering or an enforced existing guard; do not merge code
+that will automatically run against an incompatible schema.
+
 ## Acceptance after integration
 
 Initial UAT remains required. After acceptance, a newer target or source SHA

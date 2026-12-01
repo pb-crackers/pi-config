@@ -13,7 +13,9 @@ separate release/deployment authority. Follow
 `../dev-workflow/references/integration.md` for before-gate integration, final
 target freshness, required checks/queues and acceptance applicability. Follow
 `../dev-workflow/references/browser-ci.md` for check discovery/enforcement,
-failure evidence, active watching and separate post-merge outcomes.
+failure evidence, active watching and separate post-merge outcomes. For database
+changes, use `../dev-workflow/references/database-release.md`; merge authority
+alone does not authorize shared SQL, deploy-guard updates or deployment.
 
 1. Inspect approved scope and final diff. Prepare required changelog/docs, set
    `shipping` and commit only task files. Run every project-defined headless
@@ -47,17 +49,20 @@ failure evidence, active watching and separate post-merge outcomes.
 5. Verify the actual merged SHA and preservation; watch applicable main checks
    and deployment separately under the shared CI procedure. Record failures or
    pending observation as follow-up; red results block production promotion.
-   Apply record rules: resolve only the merged task, reconcile its queue/log,
-   preserve acceptance/check evidence, and retain explicit follow-up/cleanup
-   pointers. Update group rollup without completing siblings or unshipped
-   outcomes. Ship required missing docs through the same gates.
+   Apply record rules: complete only delivered scope, reconcile its queue/log,
+   and preserve acceptance/check evidence. Required database rollout or deployment
+   still pending keeps the task `shipping` with owner/blocker/next action in
+   Current state and `release-status.md`; do not claim overall completion. Update
+   group rollup without completing siblings or unshipped outcomes. Ship required missing docs through the same gates.
 6. Preserve assets/evidence and verify no writer/process still needs the worktree.
    Follow `../dev-workflow/references/working-copies.md` for safe cleanup, including
    squash/rebase preservation and dirty/ignored work. Never force-remove or delete
    another task's worktree. Report pending cleanup explicitly.
 
 Report merge, main-check and deployment/readiness outcomes separately, with
-material limits and follow-ups. Merge success alone is not green CI, staging
-success or production readiness. Never claim a blocked/unobserved step complete.
+material limits and follow-ups. Explicitly state unapplied/unverified migrations,
+required approval and next action. Merge success alone is not verified SQL,
+green CI, staging success or production readiness. Never claim a blocked or
+unobserved step complete.
 
 Risk dimensions adapted from [Warp merge-risk](https://github.com/warpdotdev/common-skills/blob/8792394ff1b655e0af451b8fabb68ef0cfcbd208/.agents/skills/merge-risk/SKILL.md).

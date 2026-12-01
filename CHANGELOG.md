@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Keep database rollout rules conditional, preserve applied migration history,
+  verify upgrades and track pending release work through a lean environment index.
+
 - Plan affected browser coverage, preserve behavior assertions, verify the
   integrated candidate and follow CI through merge with distinct deployment outcomes.
 

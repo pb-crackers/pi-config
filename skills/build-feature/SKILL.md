@@ -58,7 +58,9 @@ Use `../dev-workflow/references/ui-verification.md` for UI craft, mockups and
 conditional iOS build/device checks. For browser-visible changes or browser CI
 failures, follow `../dev-workflow/references/browser-ci.md`: maintain behavior
 assertions, investigate the original failure and verify the integrated candidate.
-Never claim unavailable checks passed.
+For database changes, follow `../dev-workflow/references/database-release.md`:
+implement/test in isolation, preserve applied migrations, and keep shared writes
+outside Build authority. Never claim unavailable checks passed.
 
 Interrupt only for an unresolved product/scope decision, missing permission/access,
 a blocker with no viable in-scope next approach, or explicit user pause/stop.
