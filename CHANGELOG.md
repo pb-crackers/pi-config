@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Deliver interactive local HTML mockups without servers or capture requirements;
+  preserve approved HTML in UI contracts and ticket/Build handoffs.
+- Review UI craft and product character explicitly, inspect existing brand assets,
+  refine generic results with Impeccable and preserve approved choices in Build.
+
 - Make UI planning a required companion to engineering for interface changes;
   reuse installed UI SDK/app components and reconcile mobile/desktop mockups
   after browser inspection/repair, before one plan approval.

@@ -89,17 +89,20 @@ that section may link to `Tasks/<task-slug>/ui.md` as its single authoritative
 body; do not require another document or duplicate the project design system.
 Record the applicable approval/auto authority and target revision, including:
 
-- Runnable mockup entry and exact preserved source: commit plus any required
-  immutable dirty snapshot/patch and assets; a URL or commit omitting dirty work
-  does not identify the approved design.
-- Inspected mobile/desktop captures, viewport/input setup and relevant states.
+- Local HTML entry files and exact preserved HTML/CSS/JavaScript/assets revision:
+  commit plus any necessary preserved dirty snapshot.
+- Checked mobile/desktop viewport and input setups, relevant interactive states,
+  observed results and simulation limits.
 - Actual app wrapper paths, SDK version/primitives/props, design tokens and
   interaction/responsive rules (including focus, save/cancel and presentation).
+- Craft decisions: hierarchy, spacing/density and responsive composition.
+- Character decisions: which existing brand elements are used and where; keep
+  concise craft/character check results, corrections and any remaining limits here.
 - Applicable loading/empty/error/disabled/long-content behavior, exceptions,
   fixtures, unwired controls and fidelity limits.
 
-Keep source and captures stable after approval. A changed preview is not a new
-approved target; preserve prior revisions and record what supersedes them under
+Keep the approved HTML and supporting files stable after approval. A changed
+preview is not a new approved target; preserve prior revisions and record what supersedes them under
 the existing authority. Tickets link only their precise screens/states, mappings
 and parity checks. Build workers load those links before editing; do not require
 every worker to ingest unrelated screens or the whole design archive.

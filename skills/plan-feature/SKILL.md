@@ -87,8 +87,10 @@ For UI impact, follow the planning/mockup section of
 `../dev-workflow/references/ui-verification.md`. After engineering constraints are
 understood, assign the bounded UI-planning worker; reconcile its component,
 interaction and responsive decisions back into engineering before final tickets.
-Both mobile and desktop mockups must be browser-inspected and corrected before
-user presentation. One plan approval covers the reconciled workstreams.
+Mobile and desktop mockups must be standalone interactive local HTML files,
+browser-checked and corrected before presentation. Provide the HTML entry links;
+follow ui-planning.md for artifact and interaction requirements.
+One plan approval covers the reconciled workstreams.
 
 ## Tickets and validation
 

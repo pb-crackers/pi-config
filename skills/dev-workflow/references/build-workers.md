@@ -12,9 +12,9 @@ Use a fresh worker context without the accumulated chat transcript. Give it:
 - Canonical task entry and exact ticket path, applicable brief/design/decision
   links, criteria and recorded Build authority. It must read the active linked
   requirements, not rely on the summary alone.
-- For UI work, assigned UI contract sections, approved source snapshot/captures,
-  viewport/input setup, component mapping and fixture/fidelity limits. Read these
-  before editing; a chat summary or mutable preview is not the design authority.
+- For UI work, assigned UI contract sections, approved local HTML revision,
+  viewport/input setup, production-component mapping and simulation limits.
+  Open and inspect the relevant HTML before editing; a chat summary is insufficient.
 - Absolute working copy, branch/base, writer ownership and runtime constraints;
   verify real Git state before writes. Serial workers may reuse the owned task
   worktree only after the previous writer finishes; the coordinator does not

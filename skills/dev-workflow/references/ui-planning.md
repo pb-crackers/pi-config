@@ -48,8 +48,11 @@ capability gap and simplest justified alternative before hand-building behavior.
 
 After engineering constraints are understood, delegate one coherent UI surface or
 flow to a fresh worker when supported. Give it canonical task/brief/engineering
-links, actual design-system/component paths, installed SDK identity, relevant
-screens, scope/exclusions, required states and owned scratch worktree/runtime.
+links, actual design-system/component paths, installed SDK identity, brand guidance,
+existing illustration/mascot assets and strong adjacent app examples. Include scope,
+required states, exclusions, owned worktree and local HTML output paths. Inspect
+this visual context before designing; shared components provide consistency,
+but the composition still needs intentional design.
 It loads ../../impeccable/SKILL.md and only the applicable design/SDK references;
 the parent need not ingest every design playbook. No child delegation, independent
 product interview/approval, production implementation, shipping or scope expansion.
@@ -59,52 +62,80 @@ perform the same work inline and record the limitation, not a fictitious handoff
 
 Use Impeccable's Operate mode for app/task UI, Read for documentation, and other
 modes only for the actual requested surface. Preserve product styling over generic
-anti-slop preferences. Return the mockup URLs/files, inspected mobile/desktop
-captures, states, component/token/prop mapping, checks, gaps and engineering
-implications. The parent reviews the evidence, resolves cross-workstream impacts
-and incorporates them in the final design/tickets before one plan approval.
+anti-slop preferences. Return the local HTML entry files, checked mobile/desktop
+states and interactions, production-component/token/SDK mapping, limitations and
+engineering implications. The parent reconciles the findings into the final plan
+and tickets before one plan approval.
 
 ## Required design passes
 
-Use this sequence for UI work, scaling depth to the change: establish context and
-SDK/component choices; design both layouts using applicable layout/typeset/adapt
-guidance; critique the rendered result; apply polish/harden fixes and render again.
-Load the relevant Impeccable playbooks for these passes, not every command or a
-full audit for a small change. These are internal quality checks before the
-parent presents one reconciled plan, not additional approval ceremonies.
+Review both craft and character, scaling depth to the change. Use Impeccable's
+applicable playbooks as working instructions, not merely names in a checklist:
 
-## Render, inspect, repair, present
+1. Establish direction from the product's visual context: choose hierarchy,
+   density, composition and relevant brand expression for this screen.
+2. Create the interactive HTML mockup in the app's component language with
+   realistic content. Use layout/typeset/adapt guidance for both presentations.
+3. Review craft in the browser: inspect rendered layouts and relevant computed
+   styles for spacing relationships, alignment, typography, hierarchy, responsive
+   composition and control details. Identify and correct weak grouping,
+   inconsistent spacing and competing emphasis; intention alone is insufficient.
+4. Review character: does this feel specific to this product or interchangeable
+   with a generic app? Consider composition, color, copy, interaction and existing
+   brand assets. Use the product's visual vocabulary deliberately. If the result
+   feels generic or misses an appropriate brand opportunity, load the bolder or
+   delight playbook and strengthen an existing brand element or composition choice.
+5. Apply polish/harden fixes and recheck appearance and important interactions
+   on mobile and desktop. Craft defects or an unexplained generic result require
+   another internal pass before delivery; record concrete fixes and limits.
 
-Always design and browser-render mobile and desktop presentations, not just one
-canvas with a sentence about adaptation. Use project-supported sizes; otherwise
-start at 390px and 1440px and stress 320px, long content and relevant state variants.
-Platform-limited requests must resolve target coverage in Discussion explicitly,
-not silently omit a presentation or invent a new desktop product.
+Character is contextual: a dense working screen may express it through precise
+typography and layout; onboarding may benefit from an existing mascot. Mascots,
+illustration, motion and decoration are choices, not mandatory additions. Preserve
+product clarity and the agreed design system; no unrequested assets or redesign.
+Keep these decisions and checks in the existing UI contract, not another report.
+These internal passes add no phase, toolkit or approval gate; the parent presents
+one reconciled plan.
 
-Prefer a scratch route/page importing real app controls, fonts, styles and tokens
-with isolated realistic fixtures. Do not query live product data or alter backend
-behavior for a mockup. Save stable review artifacts under mockups/<task-slug>/ and
-link their runtime entry when framework imports require a server; standalone HTML
-is acceptable only with explicit fidelity/component-reuse limits. Never approve a
-fake dropdown as proof of the actual shared control's behavior.
+## Interactive HTML mockups
 
-Open both layouts in a browser. Inspect actual screenshots, not source alone;
-exercise relevant menu/select, focus, open/closed and mobile sheet states. Check
-spacing/alignment, exact copy/capitalization, one correctly placed chevron,
-overflow/wrapping, hierarchy, touch targets and loading/empty/error/disabled states
-that apply. Fix observed mockup quirks and inspect again before user presentation.
-Retain artifact/revision, viewport/input setup, screenshots and observed results.
-If tools/runtime are missing, diagnose or use a supported browser alternative;
-report the precise blocker rather than presenting uninspected mockups as ready.
+Create mockups as standalone local HTML files under mockups/<task-slug>/.
+Use as many linked HTML files as the flow requires. Include local assets and
+CSS/JavaScript as needed. They must open directly in the browser without a
+development server, preview server, backend, build watcher or network dependency.
 
-Before approval, record the proposed target in the task's `## UI contract` under
-[record rules](records.md#approved-ui-records). Preserve the exact source snapshot,
-inspected captures and setup; a mutable preview URL alone is insufficient. Link
-each ticket to its screens/states and implementation mapping. Once approved,
-freeze that revision; subsequent iterations retain it and identify the replacement
-revision and applicable approval/authority rather than silently moving the target.
+Model the app's actual components: inspect its shared controls, design-system
+tokens, styles and installed SDK behavior, then reproduce their appearance and
+relevant interactions in HTML/CSS/JavaScript. Do not invent a different component
+style or require framework runtime imports. Record which production components
+each mock control represents; the mockup does not prove SDK/runtime correctness.
 
-The parent presents the corrected designs with the engineering plan and concise
-component/reuse decisions. Product uncertainty returns to Discussion; ordinary
-mockup corrections need no new permission. Recorded auto covers this same design
-work within existing scope, never waives browser verification or human UAT.
+Make the controls relevant to the design review work: navigation, menus,
+dropdowns, dialogs, tabs, selection and representative state changes as applicable.
+Use local fixture data and simulated actions. Implement enough interaction to
+evaluate the proposed experience, without building the full feature or connecting
+to live services. Identify simulated behavior and anything outside the review scope.
+
+Cover mobile and desktop. Use project-supported sizes; otherwise check 390px
+and 1440px, plus 320px for overflow. Exercise relevant touch and keyboard behavior,
+long content and applicable loading/empty/error/disabled states.
+
+Open the local HTML files in the browser before presenting them. Inspect the
+rendered layouts and exercise the important controls. Check spacing, alignment,
+copy case, chevrons, wrapping, overflow and responsive presentation. Fix observed
+issues and recheck. Record the files, viewport/input setup, interactions checked
+and remaining limitations. If local-file browser access is unavailable, report
+that blocker; do not substitute a server.
+
+Deliver clickable links to the HTML entry files and concise instructions for
+what the user can interact with. The HTML files are the review deliverable.
+
+Before approval, record the proposed HTML revision in the task's UI contract
+under the record rules. Preserve the exact HTML/CSS/JavaScript and required assets.
+After approval, retain that revision; identify later revisions and their applicable
+approval/authority instead of silently changing the approved target.
+
+Present the mockups with the reconciled engineering plan. Product uncertainty
+returns to Discussion; ordinary mockup corrections need no new permission.
+Recorded auto follows the same artifact and verification requirements within
+existing scope and never replaces human UAT.
