@@ -44,7 +44,19 @@ Run affected regression/integration checks and the required project gate against
 the combined candidate; rebuild/rerender where relevant. Record fetched target
 SHA, resulting candidate SHA plus any dirty diff/artifact identity, incoming
 impact, repairs and check results. A new source revision needs fresh validation,
-even when existing user acceptance can be retained below.
+even when existing user acceptance can be retained below. For browser-visible
+changes, follow [browser/CI verification](browser-ci.md): run affected browser
+checks on this combined candidate with matching CI flags and realistic services;
+broaden coverage when shared flows or implementation boundaries change.
+Post-merge-only jobs do not supply pre-merge evidence. Refresh affected checks
+when the target, source or relevant environment changes.
+
+For a database-changing candidate, follow [database release](database-release.md):
+rerun clean-install and representative populated-upgrade checks after integration,
+including preservation, writes, permissions and app compatibility. A successful
+merge or code build is not database verification. Before merging, establish safe
+automatic-deployment ordering or an enforced existing guard; do not merge code
+that will automatically run against an incompatible schema.
 
 ## Acceptance after integration
 
@@ -68,7 +80,10 @@ alone does not revoke it or require shipping permission again.
 ## Final merge race
 
 Respect existing branch protection, required checks and configured merge queues.
-Use combined-result checks/queue when available; do not change repository policy
+Verify actual required-check/queue enforcement under
+[browser/CI shipping rules](browser-ci.md); use gated auto-merge only when that
+enforcement validates the required combined candidate. Otherwise wait for all
+required checks and merge explicitly. Do not change repository policy
 as part of ordinary shipping. If the target advances while checks run, repeat
 integration and affected validation unless the configured queue validates the
 actual combined result. Without such enforcement, fetch immediately before

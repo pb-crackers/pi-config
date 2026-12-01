@@ -12,6 +12,12 @@ criteria, decisions, relevant code/current diff and project conventions. Follow
 `../dev-workflow/references/records.md`. Planning edits records and mockups,
 not production code; use `prototype` for a bounded experiment when needed.
 
+Read the project's lean `release-status.md` when present; open only relevant
+linked sections and verify environment facts when they affect this plan. For
+database changes, follow `../dev-workflow/references/database-release.md` for
+history, isolated testing, classification and rollout design. Explain code/DB
+deployment order and any expected post-merge work in the existing plan review.
+
 Discussion establishes WHAT the product should do, feel and look like, and where
 it belongs. Planning establishes HOW to engineer that agreed outcome.
 
@@ -94,7 +100,10 @@ Define the UAT cases from agreed behavior: stable IDs, requirement links, setup,
 actions and expected results. Include relevant failure paths and visual states.
 Build will prepare the candidate and evidence; user UAT is not a substitute for
 automatable checks. Record commands, test environment/data and dependent and
-whole-task integration checks.
+whole-task integration checks. For browser-visible behavior (including shared UI
+or backend/transport changes), use the Planning section of
+`../dev-workflow/references/browser-ci.md` to specify affected flows, browser
+tests and CI-equivalent setup alongside those checks.
 
 ## Build gate
 

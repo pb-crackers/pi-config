@@ -82,6 +82,52 @@ an answer depends on it; context economy must not omit an active requirement,
 constraint or approval boundary. Do not routinely ingest all historical sections,
 all child tasks, raw logs, screenshots or archive contents.
 
+## Database and release records
+
+For database-changing tasks, follow [database release](database-release.md).
+Keep the task's stable `## Database rollout` and `## Verification evidence`
+sections authoritative for its design, authorization and observed results.
+Record exact ordered files/content identity and source revision, target/owner,
+`Database change: none / standard / scheduled`, compatibility/release order,
+tests, recovery/stop limits, approval scope and remaining action. Track each
+environment as `not-needed`, `pending`, `blocked`, `applied-unverified` or
+`verified`, with time/evidence; unknown history is a blocker to the affected
+operation, not an invented applied/unapplied result. Applied is not verified.
+After partial application, retain `applied-unverified` and committed-file facts
+while recording the blocked next action separately; do not hide applied SQL.
+
+Use one project `release-status.md` as a current index, not a release archive:
+
+| Environment | Last verified source/artifact | Database state | Observed at / evidence |
+| --- | --- | --- | --- |
+| Staging | Exact IDs or unknown | Migration set/latest ID plus verification limits | Timestamp and task heading link |
+| Production | Exact IDs or unknown | Migration set/latest ID plus verification limits | Timestamp and task heading link |
+
+| Rollout/task | Environment | Pending action | Approval/blocker | Owner |
+| --- | --- | --- | --- | --- |
+| Task heading link | Target | One concise action | Actual boundary | Assigned operator or unassigned |
+
+Keep only current environment rows and open actions, one row per rollout rather
+than migration file. No SQL, raw checks, completed history or copied plans. Use
+project-qualified Obsidian links to stable headings, e.g.
+`[[wholesale-photo-app/Tasks/example#Database rollout]]`; escape alias pipes in
+tables. Preserve enough plain text to identify state/action. When changing a
+heading, repair incoming links. Details/history remain in linked tasks; actual
+migration files and environment history/schema remain authoritative.
+
+The coordinator refreshes matching rows after verified releases/applications,
+new pending work and known invalidation; remove resolved/cancelled action rows
+only with evidence/explicit authority retained in the task. Distinguish observed
+at from index-edited time; keep unknown/stale state explicit. Planning reads the
+small index, then only relevant linked details; do not query all environments
+every session. Create it for projects with release environments when needed,
+not every capture or database-free task. Use the existing outbox when offline.
+
+Required rollout work prevents overall task completion after merge: keep
+`shipping`, the active queue row and Current state owner/blocker/next action
+until delivered or explicitly deferred into a linked owned follow-up. Code-merge
+evidence remains recorded; do not erase it or call a pending release complete.
+
 ## Current state and resume
 
 Keep one short `## Current state` near the top of an executable task. Replace
@@ -200,8 +246,8 @@ Create `bugs-log.md` with this table when first needed (or requested explicitly)
 | --- | --- | --- | --- | --- | --- |
 ```
 
-Only after required user acceptance and confirmed merge, move a standalone bug's
-row from `bugs.md` into this log. Retain its priority, summary, reported date and
+Only after required user acceptance, confirmed merge and any required rollout,
+move a standalone bug's row from `bugs.md` into this log. Retain its priority, summary, reported date and
 canonical task link; add the actual resolved date and PR when available. Set
 the task to `done`, record `Resolved: YYYY-MM-DD` and the PR/completion evidence,
 and synchronize the log from those values. Passing tests or awaiting UAT is
@@ -215,7 +261,8 @@ field. A reopened report starts as `reported` until investigation is requested.
 Do not leave a duplicate current row in both queues or erase past resolution.
 
 Features/improvements move from the feature index to `implementation-log.md`
-after merge. Never create a bug row merely because a feature failed validation.
+after merge and any required rollout. Never create a bug row merely because a
+feature failed validation.
 
 ## Implementation log
 
@@ -238,8 +285,8 @@ Do not invent a completion date/PR or claim unshipped work as complete.
 Before writing or shortening a row, preserve the full completion details in its
 task: acceptance, exact candidate/merge commits, checks/evidence, deployment
 boundaries, limitations, cleanup and follow-ups. Keep the task `done` after
-shipping and update its current-state entry; pending cleanup or a subsequent action
-remains explicitly visible. Keep actionable follow-up pointers in the active
+completed shipping and update its current-state entry; pending cleanup or a
+subsequent action remains explicitly visible. Keep actionable follow-up pointers in the active
 feature index when needed without reopening already shipped implementation.
 Later cleanup updates belong in the task, not new paragraphs in the log.
 
