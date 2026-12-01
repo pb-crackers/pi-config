@@ -1,8 +1,8 @@
 ---
 name: plan-feature
 description: >
-  Research and design an agreed task in engineering detail, map dependencies and
-  validation, and create discrete implementation tickets before Build approval.
+  Research and design an agreed task through engineering and conditional UI
+  workstreams, then reconcile design, validation and discrete tickets before Build.
 ---
 
 # Plan Feature
@@ -19,7 +19,9 @@ history, isolated testing, classification and rollout design. Explain code/DB
 deployment order and any expected post-merge work in the existing plan review.
 
 Discussion establishes WHAT the product should do, feel and look like, and where
-it belongs. Planning establishes HOW to engineer that agreed outcome.
+it belongs. Planning designs both engineering and UI for that outcome. Keep one
+`planning` phase with engineering and UI workstreams; UI planning is required for
+any interface impact, including browser-visible failure states from backend work.
 
 ## Investigate before designing
 
@@ -81,8 +83,12 @@ proportional to impact: ordinary checks can suffice for a small reversible edit.
 Do not invent monitoring infrastructure or deployment authority. Shipping will
 reassess these assumptions against the final integrated candidate.
 
-For UI work, follow the planning/mockup section of
-`../dev-workflow/references/ui-verification.md`.
+For UI impact, follow the planning/mockup section of
+`../dev-workflow/references/ui-verification.md`. After engineering constraints are
+understood, assign the bounded UI-planning worker; reconcile its component,
+interaction and responsive decisions back into engineering before final tickets.
+Both mobile and desktop mockups must be browser-inspected and corrected before
+user presentation. One plan approval covers the reconciled workstreams.
 
 ## Tickets and validation
 

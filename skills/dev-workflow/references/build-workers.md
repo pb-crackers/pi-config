@@ -12,6 +12,9 @@ Use a fresh worker context without the accumulated chat transcript. Give it:
 - Canonical task entry and exact ticket path, applicable brief/design/decision
   links, criteria and recorded Build authority. It must read the active linked
   requirements, not rely on the summary alone.
+- For UI work, assigned UI contract sections, approved source snapshot/captures,
+  viewport/input setup, component mapping and fixture/fidelity limits. Read these
+  before editing; a chat summary or mutable preview is not the design authority.
 - Absolute working copy, branch/base, writer ownership and runtime constraints;
   verify real Git state before writes. Serial workers may reuse the owned task
   worktree only after the previous writer finishes; the coordinator does not
@@ -31,7 +34,9 @@ and execute inline under the same authority and checks; do not claim a reset.
 
 Require ticket outcome, actual worktree/branch/revision and dirty changes,
 implementation summary, observed commands/results, durable evidence paths,
-remaining issues and precise next action. Unperformed checks remain unverified.
+remaining issues and precise next action. UI results include mobile/desktop parity
+evidence against the recorded target and any unresolved differences. Unperformed
+checks remain unverified.
 A failure or limit must include partial changes and the last actionable state;
 never discard work or retry with an overlapping writer.
 

@@ -82,6 +82,28 @@ an answer depends on it; context economy must not omit an active requirement,
 constraint or approval boundary. Do not routinely ingest all historical sections,
 all child tasks, raw logs, screenshots or archive contents.
 
+## Approved UI records
+
+For UI work, keep one `## UI contract` in the canonical task. For a large contract,
+that section may link to `Tasks/<task-slug>/ui.md` as its single authoritative
+body; do not require another document or duplicate the project design system.
+Record the applicable approval/auto authority and target revision, including:
+
+- Runnable mockup entry and exact preserved source: commit plus any required
+  immutable dirty snapshot/patch and assets; a URL or commit omitting dirty work
+  does not identify the approved design.
+- Inspected mobile/desktop captures, viewport/input setup and relevant states.
+- Actual app wrapper paths, SDK version/primitives/props, design tokens and
+  interaction/responsive rules (including focus, save/cancel and presentation).
+- Applicable loading/empty/error/disabled/long-content behavior, exceptions,
+  fixtures, unwired controls and fidelity limits.
+
+Keep source and captures stable after approval. A changed preview is not a new
+approved target; preserve prior revisions and record what supersedes them under
+the existing authority. Tickets link only their precise screens/states, mappings
+and parity checks. Build workers load those links before editing; do not require
+every worker to ingest unrelated screens or the whole design archive.
+
 ## Database and release records
 
 For database-changing tasks, follow [database release](database-release.md).

@@ -6,30 +6,43 @@ required when inapplicable. Existing project design and platform skills govern.
 
 ## Planning and mockups
 
-For SwiftUI, load `swiftui-pro` and relevant design/accessibility references.
-Review hierarchy/primary action, density, adjacent/native patterns, Dynamic Type,
-narrow/adaptive layouts and applicable empty/loading/error/disabled/populated states.
-For each UI change, create `mockups/<task-slug>/<change>.html` in the repository;
-it may contain multiple named states. Use intended copy, colors, tokens, assets,
-controls, spacing and typography. Identify the Swift view/tokens where applicable.
-Use a target-device canvas and describe adaptive behavior, not a mockup per device.
-Link it from the plan as the visual target; runtime renders remain final proof.
+For interface impact, load [UI planning](ui-planning.md): delegate the bounded
+design assignment using Impeccable, read the installed UI SDK docs, reuse the
+project's actual controls/tokens, and reconcile the design with engineering.
+Always cover mobile AND desktop. Open/render both in a browser, inspect the
+screenshots and relevant interactions, fix observed quirks and recheck before
+presenting the mockups. Missing browser verification is a blocker to a ready-for-
+review claim, not permission to pass uninspected work to the user.
+
+For SwiftUI, also load swiftui-pro and relevant platform/accessibility guidance;
+preserve native conventions. A browser mockup is not native-runtime proof.
 
 ## Build craft and runtime checks
 
-Read `../../unslop/SKILL.md` for the bounded craft review of changed UI: spacing,
-color, icons, copy, type, layout, details, visuals and motion. Inspect actual
-renders; if unavailable, record limits and use project checks. Preserve approved
-mockups/direction, brand/copy/tokens, native conventions and accessibility over
-Unslop's web defaults. Make only observed in-scope corrections; a new direction,
-feature or brand choice returns to Planning/Discussion. Existing plan/auto
-approval covers bounded craft repairs, not unsolicited redesign.
+Before editing UI, load the assigned [UI contract](records.md#approved-ui-records)
+and its frozen source/captures, not just the conversation or current preview.
+Reuse or promote mockup code that already uses real app components where suitable;
+replace fixture data and mock wiring with the planned implementation. Do not ship
+decorative stand-ins or unwired controls as completed functionality.
 
-This pass does not authorize dependencies, generated media, unrelated site
-snapshots or story videos. Record findings and useful before/after evidence
-internally; diagnose defects proportionately, fix, rebuild/rerender and rerun
-affected behavior/accessibility/visual checks. Its quick-render budget never
-limits required validation. Automated evidence is not user acceptance.
+Use Impeccable's applicable polish/harden guidance under [UI planning](ui-planning.md).
+Reuse the named UI SDK/app components, tokens and interaction/presentation choices;
+a hand-built replacement must have a documented capability gap. Before UAT,
+render the actual candidate on mobile and desktop in the recorded states/setup,
+compare against the approved captures and source, and preserve parity evidence.
+Inspect dropdown icons, control alignment, copy case, spacing, responsive overlays
+and meaningful states. Fix unexplained differences, rebuild and rerun affected
+behavior/accessibility checks; functional tests alone do not prove visual parity.
+Routine technical/visual repairs remain autonomous. A material design departure
+returns only the affected decision to Planning/Discussion under existing authority,
+without reopening approval for the entire Build or each ticket.
+
+Existing Build authority covers technical/visual repairs; do not import a design
+tool's extra approval/stop gates, asset generation, dependencies, redesign or
+agent-tool exposure into the task. Its retry/render limits never lower required
+verification. Keep the main agent's silent Build loop and human UAT unchanged.
+Unslop remains available for an explicit cleanup request, not a second mandatory
+and potentially conflicting craft pass. Never call unobserved renders verified.
 
 For every iOS UI change:
 1. Create a fresh task-owned simulator with `xcrun simctl`, required device/runtime
