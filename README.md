@@ -35,7 +35,11 @@ Run `./verify.sh` at any time to check links, skills, and package versions. It w
 - Pi settings and model preferences
 - staged development workflow skills for todo capture, debugging, discussion,
   planning, dependent implementation tickets, building, UAT, and shipping
-- `unslop` UI craft review during Build, bounded by the approved design
+- Impeccable-backed UI planning: project design authority, installed UI SDK reuse,
+  mobile/desktop mockups browser-inspected and repaired before review
+- Pinned Impeccable and UI SDK guidance shared with Pi/Codex/shared agents;
+  the installer archives superseded frontend-design outside skill discovery
+- `unslop` retained for explicit cleanup requests rather than another mandatory pass
 - Obsidian-backed feature backlog, separate active/resolved bug tables, canonical
   task reports with concise summaries, a compact implementation-log table, and a
   repository outbox for offline updates
@@ -52,3 +56,10 @@ Credentials, MCP configuration, sessions, history, caches, trust decisions, gene
 The vendored Supabase skills come from [`supabase/agent-skills`](https://github.com/supabase/agent-skills) and retain their MIT license files.
 
 The vendored [Unslop](https://github.com/heydamir/unslop) skill by Damir Sokolovsky retains its CC BY 4.0 attribution, license, and pinned source revision under `skills/unslop/`.
+
+Impeccable and UI SDK guidance retain their upstream instructions, references,
+licenses and pinned provenance under their skill directories. Small personal
+entrypoints integrate them with the workflow's approval and execution boundaries.
+Impeccable's optional engine is version/checksum-pinned by its upstream launcher;
+engine caches are not part of this repository. No automatic design hooks or
+application dependency changes are installed by this configuration.

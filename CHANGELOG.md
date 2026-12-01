@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Make UI planning a required companion to engineering for interface changes;
+  reuse installed UI SDK/app components and reconcile mobile/desktop mockups
+  after browser inspection/repair, before one plan approval.
+- Preserve a versioned approved UI contract, link ticket/worker assignments to
+  its source and captures, and verify real mobile/desktop parity before UAT.
+- Replace generic frontend-design with pinned Impeccable and SDK guidance;
+  preserve retired skills outside discovery and keep Unslop available on request.
+
 - Keep database rollout rules conditional, preserve applied migration history,
   verify upgrades and track pending release work through a lean environment index.
 
