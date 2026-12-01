@@ -38,9 +38,9 @@ Create/reuse `Tasks/<task-slug>/<ticket-id>.md` with stable IDs. Each records:
 - Applicable schema/API/state/interaction details, dependency order and known
   pitfalls/mitigations from Planning. Keep shared contracts canonical with precise
   section links; include enough local detail to explain this ticket's changes.
-- For UI impact, precise links into the approved UI contract: assigned
-  screens/states, frozen source/captures, component mapping and responsive/visual
-  parity checks. Keep the shared design canonical rather than copying snippets.
+- For UI impact, precise links into the approved UI contract: assigned HTML
+  files/screens/states, preserved revision, production-component mapping and
+  responsive/interaction checks. Keep the shared design canonical.
 - Concrete acceptance examples and expected results, validation setup/commands,
   relevant regression checks and evidence.
 - Assigned writer/worktree/branch/ownership when claimed.

@@ -6,13 +6,11 @@ required when inapplicable. Existing project design and platform skills govern.
 
 ## Planning and mockups
 
-For interface impact, load [UI planning](ui-planning.md): delegate the bounded
-design assignment using Impeccable, read the installed UI SDK docs, reuse the
-project's actual controls/tokens, and reconcile the design with engineering.
-Always cover mobile AND desktop. Open/render both in a browser, inspect the
-screenshots and relevant interactions, fix observed quirks and recheck before
-presenting the mockups. Missing browser verification is a blocker to a ready-for-
-review claim, not permission to pass uninspected work to the user.
+For interface impact, follow [UI planning](ui-planning.md): create standalone
+interactive local HTML mockups that reproduce the app's actual components and
+design system. Open them directly in the browser, check mobile and desktop layouts
+and important controls, fix observed quirks, then provide the HTML links for review.
+No mockup server.
 
 For SwiftUI, also load swiftui-pro and relevant platform/accessibility guidance;
 preserve native conventions. A browser mockup is not native-runtime proof.
@@ -20,19 +18,18 @@ preserve native conventions. A browser mockup is not native-runtime proof.
 ## Build craft and runtime checks
 
 Before editing UI, load the assigned [UI contract](records.md#approved-ui-records)
-and its frozen source/captures, not just the conversation or current preview.
-Reuse or promote mockup code that already uses real app components where suitable;
-replace fixture data and mock wiring with the planned implementation. Do not ship
-decorative stand-ins or unwired controls as completed functionality.
+and approved HTML revision. Use its mapped production components, SDK behavior
+and tokens to implement the design. Replace simulated actions and fixture data
+with the planned functionality; do not ship mock controls as production components.
 
-Use Impeccable's applicable polish/harden guidance under [UI planning](ui-planning.md).
-Reuse the named UI SDK/app components, tokens and interaction/presentation choices;
-a hand-built replacement must have a documented capability gap. Before UAT,
-render the actual candidate on mobile and desktop in the recorded states/setup,
-compare against the approved captures and source, and preserve parity evidence.
-Inspect dropdown icons, control alignment, copy case, spacing, responsive overlays
-and meaningful states. Fix unexplained differences, rebuild and rerun affected
-behavior/accessibility checks; functional tests alone do not prove visual parity.
+Before UAT, compare the actual running feature against the approved HTML at the
+recorded mobile/desktop sizes and states. Preserve the UI contract's craft and
+character decisions: hierarchy, spacing/density, composition and placement of
+existing brand elements, as well as components and tokens. Inspect dropdown icons,
+alignment, copy case, responsive overlays and meaningful interactions/states.
+Fix unexplained differences, rebuild and rerun affected behavior/accessibility
+checks; record observed results. Functional tests alone do not establish design
+fidelity.
 Routine technical/visual repairs remain autonomous. A material design departure
 returns only the affected decision to Planning/Discussion under existing authority,
 without reopening approval for the entire Build or each ticket.

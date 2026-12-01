@@ -23,13 +23,19 @@ When called from dev-workflow, follow ../dev-workflow/references/ui-planning.md.
 A design worker makes the bounded mockup and returns evidence, not product scope
 or permission verdicts. Engineering and UI reconcile before final tickets. Use
 existing installed UI SDK controls/docs where applicable, not hand-built substitutes.
-Always cover mobile and desktop, browser-inspect and fix mockups before presenting.
+Workflow mockups must be standalone interactive local HTML files, matching the
+app's actual components and styling. Check both mobile and desktop directly in
+the browser before presenting the HTML links. Do not start a mockup server.
+These workflow requirements override upstream mockup delivery instructions.
 
 The parent workflow owns discussion, plan approval, Build/UAT and stopping points.
 Do not introduce upstream workshops, staged asset/comp approval gates, extra
 interviews, mandatory PRODUCT.md, hooks/live overlays or unrelated setup/repair
-as side effects. Use applicable layout/polish/harden/audit guidance within the
-assignment. Routine in-scope repair continues without new permission; product
+as side effects. Within the assignment, apply the workflow's craft and character
+passes: use layout/typeset/adapt, critique and polish/harden guidance; route bland
+or missed brand expression through bolder/delight. Preserve the product's visual
+vocabulary rather than adding generic decoration. Routine in-scope repair
+continues without new permission; product
 changes go to the parent. No asset generation, new dependency, native tool or
 hosted-service mutation is implied. Retry budgets never turn unverified work
 into a pass. Report real tool limits and use supported alternatives.
