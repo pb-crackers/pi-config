@@ -100,8 +100,10 @@ Record the applicable approval/auto authority and target revision, including:
 - Craft decisions: hierarchy, spacing/density and responsive composition.
 - Character decisions: which existing brand elements are used and where; keep
   concise craft/character check results, corrections and any remaining limits here.
-- Applicable loading/empty/error/disabled/long-content behavior, exceptions,
-  fixtures, unwired controls and fidelity limits.
+- Agreed user actions and outcomes, necessary visible states/copy, and
+  consequential internal fallbacks or information that must remain internal.
+  Link the engineering explanation; do not turn it into product copy. Record
+  simulation and fidelity limits.
 
 Keep the approved HTML and supporting files stable after approval. A changed
 preview is not a new approved target; preserve prior revisions and record what supersedes them under

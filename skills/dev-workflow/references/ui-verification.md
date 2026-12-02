@@ -24,15 +24,23 @@ and approved HTML revision. Use its mapped production components, SDK behavior
 and tokens to implement the design. Replace simulated actions and fixture data
 with the planned functionality; do not ship mock controls as production components.
 
-Before UAT, compare the actual running feature against the approved HTML at the
-recorded mobile/desktop sizes and states. Preserve the UI contract's craft and
-character decisions: hierarchy, spacing/density, composition and placement of
-existing brand elements, as well as components and tokens. Inspect dropdown icons,
-alignment, copy case, responsive overlays and meaningful interactions/states.
-Fix unexplained differences, rebuild and rerun affected behavior/accessibility
-checks; record observed results. Functional tests alone do not establish design
-fidelity.
-Routine technical/visual repairs remain autonomous. A material design departure
+Before UAT, compare the running feature with the approved HTML and UI contract
+at the recorded mobile/desktop sizes and states. Preserve the agreed craft,
+character, actions and outcomes, including hierarchy, spacing/density, composition,
+brand elements and control details.
+
+Review the complete interaction's copy and behavior. Remove repeated meaning,
+unnecessary headings and implementation commentary. Challenge added messages,
+controls and screens using Planning's product-decision test; visual similarity
+to a mockup does not establish that an interaction belongs.
+
+Exercise consequential failure paths. Verify automatic handling, the agreed
+fallback, accurate reporting of primary outcomes, and absence of unintended
+interruptions or disclosures. Add focused behavioral checks where regressions
+could expose internal activity or obstruct the primary action.
+
+Fix in-scope defects and repeat affected checks; functional tests alone do not
+establish design fidelity. Routine technical/visual repairs remain autonomous. A material design departure
 returns only the affected decision to Planning/Discussion under existing authority,
 without reopening approval for the entire Build or each ticket.
 

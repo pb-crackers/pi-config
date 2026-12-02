@@ -78,10 +78,15 @@ applicable playbooks as working instructions, not merely names in a checklist:
    density, composition and relevant brand expression for this screen.
 2. Create the interactive HTML mockup in the app's component language with
    realistic content. Use layout/typeset/adapt guidance for both presentations.
-3. Review craft in the browser: inspect rendered layouts and relevant computed
-   styles for spacing relationships, alignment, typography, hierarchy, responsive
-   composition and control details. Identify and correct weak grouping,
-   inconsistent spacing and competing emphasis; intention alone is insufficient.
+3. Review craft and comprehension in the browser. Inspect rendered layouts and
+   relevant computed styles for spacing relationships, alignment, typography,
+   hierarchy, responsive composition and control details. Apply Impeccable's
+   clarify guidance to the complete interaction. For each heading, sentence,
+   status and interruption, ask what the person would lose if it disappeared.
+   Remove repeated meaning, filler and implementation commentary when the action,
+   outcome and consequences remain clear. Keep labels, essential instructions,
+   accessibility information and necessary disclosures. Use the product's
+   vocabulary rather than narrating its machinery.
 4. Review character: does this feel specific to this product or interchangeable
    with a generic app? Consider composition, color, copy, interaction and existing
    brand assets. Use the product's visual vocabulary deliberately. If the result
@@ -126,11 +131,17 @@ Make the controls relevant to the design review work: navigation, menus,
 dropdowns, dialogs, tabs, selection and representative state changes as applicable.
 Use local fixture data and simulated actions. Implement enough interaction to
 evaluate the proposed experience, without building the full feature or connecting
-to live services. Identify simulated behavior and anything outside the review scope.
+to live services. Keep fixture controls and explanations of simulated or out-of-scope
+behavior in reviewer notes or a separate test panel, outside customer-facing UI.
 
 Cover mobile and desktop. Use project-supported sizes; otherwise check 390px
-and 1440px, plus 320px for overflow. Exercise relevant touch and keyboard behavior,
-long content and applicable loading/empty/error/disabled states.
+and 1440px, plus 320px for overflow. Exercise touch/keyboard behavior and long
+content. Exercise the agreed experience and consequential failure paths on both.
+Derive visible states from the person's action, expected outcome and necessary
+decisions, not from a list of backend statuses. Optional background activity
+should not create another interaction unless the product decision explicitly
+requires one. Verify internal handling preserves the agreed experience without
+inventing progress messages, retry controls or dialogs.
 
 Open the local HTML files in the browser before presenting them. Inspect the
 rendered layouts and exercise the important controls. Verify the change is shown

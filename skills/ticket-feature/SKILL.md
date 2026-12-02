@@ -41,8 +41,10 @@ Create/reuse `Tasks/<task-slug>/<ticket-id>.md` with stable IDs. Each records:
 - For UI impact, precise links into the approved UI contract: assigned HTML
   files/screens/states, preserved revision, production-component mapping and
   responsive/interaction checks. Keep the shared design canonical.
-- Concrete acceptance examples and expected results, validation setup/commands,
-  relevant regression checks and evidence.
+- Concrete acceptance examples covering promised outcomes and relevant fallbacks,
+  with expected visible behavior and absence checks for interactions or disclosures
+  that must not appear. Link shared product decisions, validation setup/commands,
+  regression checks and evidence.
 - Assigned writer/worktree/branch/ownership when claimed.
 
 A fresh implementer should be able to read the ticket and its explicit design
