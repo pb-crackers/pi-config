@@ -65,8 +65,8 @@ Include only applicable details:
 | --- | --- |
 | Database | Tables/columns/types, defaults, relationships, constraints, indexes, access rules, migrations/backfills |
 | APIs | Operations/endpoints, request/response shapes, validation, authentication/authorization, errors and consumers |
-| App | Screens/components, interactions/navigation, state ownership, data flow and existing integration |
-| Background work | Triggers, processing, retries, duplicates and failure handling |
+| App | User actions and promised outcomes, necessary interactions and disclosures, screens/components, state ownership and data flow |
+| Background work | Supporting operations, whether necessary for the promised outcome, automatic recovery/fallback, and effect on the primary action |
 | Compatibility | Affected callers, shared contracts, dependent changes and rollout implications |
 
 Use project conventions; identify inconsistent patterns rather than copying
@@ -104,12 +104,24 @@ design and be independently verifiable after declared blockers pass. Present
 ticket count, deliverables and dependencies within the existing plan review,
 not ticket-by-ticket approval.
 
-Map every success criterion to affected flows, implementation slices and checks.
-Define the UAT cases from agreed behavior: stable IDs, requirement links, setup,
-actions and expected results. Include relevant failure paths and visual states.
-Build will prepare the candidate and evidence; user UAT is not a substitute for
-automatable checks. Record commands, test environment/data and dependent and
-whole-task integration checks. For browser-visible behavior (including shared UI
+Map each success criterion to implementation and checks. Start from the agreed
+user action and promised outcome, then distinguish the operations supporting it
+from optional background activity.
+
+Before proposing another message, control, step or screen, consider removal,
+a better default, automatic handling and reuse of existing behavior. Name the
+decision, correction, consequential outcome or necessary disclosure that would
+otherwise be missing. A technical branch or failed request alone does not justify UI.
+
+For consequential failures, specify the fallback and whether the promised outcome
+remains achievable. Do not hide failed primary actions, uncertain outcomes, data
+loss or material consequences. Resolve unsettled product choices before Build.
+
+Define UAT cases with stable IDs, requirement links, setup, actions and expected
+results. Include relevant internal handling and absence checks alongside visible
+outcomes. Build prepares the candidate and evidence; UAT does not replace
+automatable verification. Record commands, test environment/data and dependent
+and whole-task integration checks. For browser-visible behavior (including shared UI
 or backend/transport changes), use the Planning section of
 `../dev-workflow/references/browser-ci.md` to specify affected flows, browser
 tests and CI-equivalent setup alongside those checks.

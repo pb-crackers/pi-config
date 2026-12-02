@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Plan UI from user actions and promised outcomes, with internal fallbacks,
+  justified visible states, concise copy and absence checks before UAT.
+- Keep mockup-only controls and simulation/scope explanations outside the
+  customer-facing experience.
+
 - Require feature mockups in their actual app page/workflow context, preserving
   representative surroundings and entry/result states; manage the aligned
   prototype skill in pi-config rather than leaving conflicting local guidance.

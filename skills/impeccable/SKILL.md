@@ -34,10 +34,14 @@ The parent workflow owns discussion, plan approval, Build/UAT and stopping point
 Do not introduce upstream workshops, staged asset/comp approval gates, extra
 interviews, mandatory PRODUCT.md, hooks/live overlays or unrelated setup/repair
 as side effects. Within the assignment, apply the workflow's craft and character
-passes: use layout/typeset/adapt, critique and polish/harden guidance; route bland
-or missed brand expression through bolder/delight. Preserve the product's visual
-vocabulary rather than adding generic decoration. Routine in-scope repair
-continues without new permission; product
-changes go to the parent. No asset generation, new dependency, native tool or
+passes: layout/typeset/adapt, critique, clarify and polish/harden; use bolder/delight
+when appropriate for missed brand expression. Preserve the product's visual
+vocabulary and existing workflow authority.
+
+Product decisions determine which interactions exist. Hardening makes the agreed
+experience resilient; its examples do not authorize a message or screen for every
+internal operation or failure. Follow the task's promised outcomes, fallbacks and
+disclosure decisions. Routine in-scope repair continues without new permission;
+product changes go to the parent. No asset generation, new dependency, native tool or
 hosted-service mutation is implied. Retry budgets never turn unverified work
 into a pass. Report real tool limits and use supported alternatives.
