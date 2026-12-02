@@ -24,7 +24,9 @@ A design worker makes the bounded mockup and returns evidence, not product scope
 or permission verdicts. Engineering and UI reconcile before final tickets. Use
 existing installed UI SDK controls/docs where applicable, not hand-built substitutes.
 Workflow mockups must be standalone interactive local HTML files, matching the
-app's actual components and styling. Check both mobile and desktop directly in
+app's actual components and styling within its real page/workflow context. Show
+the relevant shell, surrounding content and entry/result states; isolated controls
+are appropriate only when explicitly requested. Check both mobile and desktop directly in
 the browser before presenting the HTML links. Do not start a mockup server.
 These workflow requirements override upstream mockup delivery instructions.
 

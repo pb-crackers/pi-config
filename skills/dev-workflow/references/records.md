@@ -91,6 +91,8 @@ Record the applicable approval/auto authority and target revision, including:
 
 - Local HTML entry files and exact preserved HTML/CSS/JavaScript/assets revision:
   commit plus any necessary preserved dirty snapshot.
+- Host page/route, representative surrounding shell/content and entry/result
+  states needed to review the feature in context.
 - Checked mobile/desktop viewport and input setups, relevant interactive states,
   observed results and simulation limits.
 - Actual app wrapper paths, SDK version/primitives/props, design tokens and

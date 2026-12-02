@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Require feature mockups in their actual app page/workflow context, preserving
+  representative surroundings and entry/result states; manage the aligned
+  prototype skill in pi-config rather than leaving conflicting local guidance.
+
 - Deliver interactive local HTML mockups without servers or capture requirements;
   preserve approved HTML in UI contracts and ticket/Build handoffs.
 - Review UI craft and product character explicitly, inspect existing brand assets,
