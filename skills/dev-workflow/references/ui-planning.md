@@ -50,7 +50,9 @@ After engineering constraints are understood, delegate one coherent UI surface o
 flow to a fresh worker when supported. Give it canonical task/brief/engineering
 links, actual design-system/component paths, installed SDK identity, brand guidance,
 existing illustration/mascot assets and strong adjacent app examples. Include scope,
-required states, exclusions, owned worktree and local HTML output paths. Inspect
+required states, exclusions, actual host page/route and entry/exit actions, owned
+worktree and local HTML output paths. Include the surrounding shell/content needed
+to judge the change in place, not just an assignment to draw its control. Inspect
 this visual context before designing; shared components provide consistency,
 but the composition still needs intentional design.
 It loads ../../impeccable/SKILL.md and only the applicable design/SDK references;
@@ -104,6 +106,16 @@ Use as many linked HTML files as the flow requires. Include local assets and
 CSS/JavaScript as needed. They must open directly in the browser without a
 development server, preview server, backend, build watcher or network dependency.
 
+Feature mockups must show the proposed change within its actual application
+context. Inspect the host page/route, layout and relevant workflow before drawing.
+Reproduce the relevant page shell, navigation, surrounding content and realistic
+data. Include enough preceding and resulting states to evaluate fit and behavior.
+For a dialog, show the page beneath it and the control that opens it; for an inline
+change, show its surrounding section and neighboring content. Keep unchanged
+surroundings representative; they need not be fully functional. Do not rebuild
+unrelated flows. An isolated component demonstration is appropriate only when the
+user explicitly requests one. Smallest useful means sufficient context for review.
+
 Model the app's actual components: inspect its shared controls, design-system
 tokens, styles and installed SDK behavior, then reproduce their appearance and
 relevant interactions in HTML/CSS/JavaScript. Do not invent a different component
@@ -121,7 +133,10 @@ and 1440px, plus 320px for overflow. Exercise relevant touch and keyboard behavi
 long content and applicable loading/empty/error/disabled states.
 
 Open the local HTML files in the browser before presenting them. Inspect the
-rendered layouts and exercise the important controls. Check spacing, alignment,
+rendered layouts and exercise the important controls. Verify the change is shown
+in its real page context and can be reached through its representative entry
+interaction; a styled control on an otherwise blank page is not a ready feature
+mockup. Check spacing, alignment,
 copy case, chevrons, wrapping, overflow and responsive presentation. Fix observed
 issues and recheck. Record the files, viewport/input setup, interactions checked
 and remaining limitations. If local-file browser access is unavailable, report

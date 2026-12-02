@@ -9,7 +9,9 @@ required when inapplicable. Existing project design and platform skills govern.
 For interface impact, follow [UI planning](ui-planning.md): create standalone
 interactive local HTML mockups that reproduce the app's actual components and
 design system. Open them directly in the browser, check mobile and desktop layouts
-and important controls, fix observed quirks, then provide the HTML links for review.
+and important controls in the actual page/workflow context, including its shell,
+surrounding content and entry/result states. Reject isolated feature-control demos
+unless explicitly requested. Fix observed quirks, then provide HTML links for review.
 No mockup server.
 
 For SwiftUI, also load swiftui-pro and relevant platform/accessibility guidance;

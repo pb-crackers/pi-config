@@ -88,6 +88,7 @@ For UI impact, follow the planning/mockup section of
 understood, assign the bounded UI-planning worker; reconcile its component,
 interaction and responsive decisions back into engineering before final tickets.
 Mobile and desktop mockups must be standalone interactive local HTML files,
+shown in the actual page/workflow context rather than isolated component demos,
 browser-checked and corrected before presentation. Provide the HTML entry links;
 follow ui-planning.md for artifact and interaction requirements.
 One plan approval covers the reconciled workstreams.
