@@ -1,78 +1,73 @@
 ---
 name: uat-feature
 description: >
-  Guide user acceptance one case at a time with persisted candidate-specific
-  results; collect failures, review them after testing, and route corrections
-  or diagnosed bugs before focused retesting and shipping.
+  Guide human acceptance of the agreed spec one case at a time, persist
+  candidate-specific results and route failures before focused retesting and shipping.
 ---
 
 # UAT Feature
 
-Require `awaiting-uat` and Build's validated, prepared candidate. Follow
-`../dev-workflow/references/records.md` for the UAT record and matching queue.
-Confirm artifact/source/dirty diff, integrated target, setup, check evidence,
-limitations and planned cases. If stale or unavailable, return to Build for
-preparation; do not treat a missing environment as a product defect. For iOS,
-follow the UAT/device section of `../dev-workflow/references/ui-verification.md`.
+Require awaiting-uat and Build's validated, prepared candidate. Read the current
+spec/criteria and Tasks/<task-slug>/uat.md under ../dev-workflow/references/records.md.
+Reconcile planned cases with the agreed experience, not just what was implemented.
+Confirm source/artifact/dirty diff, integrated target, environment/setup, check
+evidence and limitations. A stale or unavailable candidate returns to Build for
+preparation; missing setup is not a product defect. For iOS, follow the UAT/device
+section of ../dev-workflow/references/ui-verification.md.
 
-## Run the session
+## Test one case at a time
 
-Open or resume `Tasks/<task-slug>/uat.md`; preserve prior results and identify
-which candidate each applies to. Set session `testing` when presenting cases.
-State briefly what is ready and any material
-limits. Present **one test case at a time**: feature/case name, needed setup,
-clear actions and expected observable result. Wait for the user's response
-before recording a result or presenting the next case.
+Open or resume the UAT record; retain prior attempts and their tested candidates.
+Set session testing. Briefly state what is ready and material limits, then present
+one case: feature/name, necessary setup, clear actions and expected observable
+result. Wait for the user's response before recording its result or advancing.
 
-- Explicit approval/pass: record `approved`, the response and tested candidate.
-- Failure: record `failed` and the user's report verbatim; preserve evidence.
-- Cannot test or explicit skip: record `blocked`/`skipped` and reason. Neither
-  counts as approval. Clarify an ambiguous response; silence/empty input is not pass.
+- Explicit approval/pass: record approved, the response and tested candidate.
+- Failure: record failed and the user's report verbatim; preserve evidence.
+- Cannot test or explicit skip: record blocked/skipped and the reason. Neither
+  counts as approval. Clarify ambiguous responses; silence is not a pass.
 
-Persist each response and the next case so interrupted sessions can resume.
-Collect failures and continue independent cases without changing the candidate
-mid-session. Mark dependent cases blocked when a failure prevents testing them;
-do not abandon independent coverage. An explicit user request for an immediate
-repair can interrupt testing, but preserve results and reassess candidate/retest
-scope before resuming.
+Persist every response and the next case for resumption. Collect failures without
+changing the candidate mid-session; continue independent cases and mark prevented
+dependent cases blocked. If the user requests immediate repair, preserve results
+and reassess the candidate and retest scope before resuming.
 
-## Review failures after testing
+## Review failures together
 
-Set session state `review`. Present failed/blocked/skipped items and review their
-disposition with the user. Distinguish defects, misunderstandings and new requests:
-- A clear bounded correction with understood impact can use the short edit path
-  through Build, validate, and return for focused retest. Small diff or cosmetic
-  wording alone is not proof it is safe; unclear cause/impact needs diagnosis.
-- A defect requiring investigation uses Debug RCA → Discussion → Planning/tickets
-  → Build → UAT. This reported-bug Discussion confirms the correction after RCA,
-  even when existing Build authority already covers its implementation; it is
-  not another request for fix permission. Reuse the current task/report; create
-  a separate linked follow-up only for genuinely separate, explicitly scoped work.
-- A changed requirement returns to Discussion. Do not silently broaden the task.
+After testing, set session review. Present failed, blocked and skipped items and
+agree their disposition with the user. Distinguish defects, misunderstandings
+and changed requirements:
 
-Agree the failed-item disposition here rather than asking separately before every
-in-scope fix. Repairs remain under existing Build authority. After changes,
-set session `awaiting-retest`, rebuild/revalidate and retest failed and affected
-cases one at a time; keep attempt history. Use
-`../dev-workflow/references/integration.md` for evidence-based
-retention of unaffected acceptance. Never approve a repaired reported failure
-solely from automated checks.
+- A bounded correction with understood cause and impact returns through Build,
+  validation and focused retest. A small or cosmetic diff alone does not establish safety.
+- A defect needing investigation follows Debug RCA → Discussion → Planning/tickets
+  → Build → UAT. Discussion confirms the correction after diagnosis; it is not a
+  new request for fix permission. Reuse the current task/report unless genuinely
+  separate, explicitly scoped work warrants a linked follow-up.
+- Changed requirements return to Discussion; do not silently broaden the task.
 
-## Finish
+Existing Build authority covers in-scope repairs; do not ask again for each fix.
+After changes, set awaiting-retest, rebuild/revalidate and retest failed and affected
+cases one at a time. Preserve attempt history. Apply ../dev-workflow/references/integration.md
+for evidence-based retention of unaffected acceptance. Automated checks alone
+cannot approve a repaired reported failure.
 
-Testing finished is not acceptance. Keep `awaiting-uat` while required cases are
-failed, pending, blocked or skipped. Any explicit waiver/deferral must identify
-the affected criteria and user decision; do not silently remove failures or call
-unverified behavior passed. Scope changes follow Discussion/Planning.
+## Record acceptance and continue
 
-When all required cases and changed visual states have user approval (or an
-explicitly recorded accepted scope adjustment), summarize acceptance and limits,
-record the accepted candidate, set session `accepted` and task `approved-to-ship`.
-For iOS, complete the
-owned-device cleanup in the UI reference first. User acceptance grants existing
-commit/push/PR/merge authority; continue to `ship-feature` without another shipping
-question. Keep bugs active until confirmed merge under the record rules.
+Testing finished is not acceptance. Keep the task awaiting-uat while required
+cases are failed, pending, blocked or skipped. Record explicit waivers/deferrals
+with affected criteria and the user's decision; revise the current spec and cases
+through Discussion/Planning for scope changes. Never silently drop a failure or
+mark unverified behavior passed.
 
-If testing must pause, persist the active case, keep the candidate available,
-close idle interaction sessions and state the actual blocker. Do not claim
-acceptance because testing could not be completed.
+When every required case and changed visual state has user approval, or an explicit
+accepted scope adjustment, record the accepted candidate and summarize acceptance
+and limits. For iOS, complete owned-device cleanup under the UI reference. Set
+session accepted and task approved-to-ship; refresh the task's current state and
+matching queue. Acceptance grants commit/push/PR/merge authority: continue to
+ship-feature without another shipping question. Keep bugs active until confirmed
+merge. UAT acceptance alone is not full workflow completion.
+
+If testing pauses, persist the active case/next action, keep the candidate available,
+close idle interaction sessions and state the actual blocker. Inability to test
+never implies acceptance.

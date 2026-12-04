@@ -1,8 +1,10 @@
-# UI planning within Planning
+# UI exploration and planning
 
-Load for any UI/interaction impact. Engineering defines functionality, contracts,
-data flow and constraints; UI planning designs how that works on screen. They
-inform each other and produce one reconciled plan, not design painted on later.
+Load for UI/interaction work. Discussion may use exploratory HTML to resolve product
+choices; Planning refines that direction with engineering into one approved plan.
+Use the current spec and existing mockups. Engineering defines contracts, data flow
+and recovery; UI defines the agreed customer experience. Neither independently
+invents product behavior. Reopen consequential grey areas through Discussion.
 
 ## Establish the design authority
 
@@ -44,30 +46,32 @@ Check SDK defaults before adding icons or CSS: default styles can draw chevrons
 and set control heights. One control owns its arrow and layout. Document a real
 capability gap and simplest justified alternative before hand-building behavior.
 
-## Bounded design worker
+## Bounded design subagent
 
-After engineering constraints are understood, delegate one coherent UI surface or
-flow to a fresh worker when supported. Give it canonical task/brief/engineering
-links, actual design-system/component paths, installed SDK identity, brand guidance,
-existing illustration/mascot assets and strong adjacent app examples. Include scope,
-required states, exclusions, actual host page/route and entry/exit actions, owned
-worktree and local HTML output paths. Include the surrounding shell/content needed
-to judge the change in place, not just an assignment to draw its control. Inspect
-this visual context before designing; shared components provide consistency,
-but the composition still needs intentional design.
-It loads ../../impeccable/SKILL.md and only the applicable design/SDK references;
-the parent need not ingest every design playbook. No child delegation, independent
-product interview/approval, production implementation, shipping or scope expansion.
-Follow working-copy ownership; if it writes a mockup it is a writer, not a read-only
-researcher. Do not edit the same checkout concurrently. If workers are unavailable,
-perform the same work inline and record the limitation, not a fictitious handoff.
+Delegate one coherent surface or flow to a fresh design subagent with a bounded
+assignment. In Discussion, give it the specific experience question and known
+constraints; in Planning, include the researched engineering contracts. Supply:
 
-Use Impeccable's Operate mode for app/task UI, Read for documentation, and other
-modes only for the actual requested surface. Preserve product styling over generic
-anti-slop preferences. Return the local HTML entry files, checked mobile/desktop
-states and interactions, production-component/token/SDK mapping, limitations and
-engineering implications. The parent reconciles the findings into the final plan
-and tickets before one plan approval.
+- Current spec/decisions, existing HTML and actual host page/route with representative
+  shell/content and entry/result interactions.
+- Agreed customer-visible actions/states, internal-only handling and exclusions;
+  engineering conditions are context, not a requirement to display each one.
+- Actual design-system/component paths, installed SDK/version, brand guidance,
+  existing illustration/mascot assets and strong adjacent app examples.
+- Owned worktree, output paths and checks. A mockup writer needs exclusive ownership
+  under working-copy rules; never edit its checkout concurrently.
+
+The subagent loads ../../impeccable/SKILL.md and applicable design/SDK references,
+so the parent need not ingest every playbook. Use Operate for app/task UI, Read
+for documentation and other modes only for the requested surface. Product styling
+remains authoritative. No child delegation, independent product approval/interview,
+production implementation, shipping or scope expansion. Return product questions
+to the parent. If subagents are unavailable, work inline and record the limitation.
+
+Return local HTML entries, checked mobile/desktop interactions, production-component/
+token/SDK mapping, limits and engineering implications. The parent inspects results,
+resolves conflicts and incorporates them into the current spec and tickets. Discussion
+exploration is not final plan approval; Planning presents one reconciled plan.
 
 ## Required design passes
 
@@ -111,15 +115,11 @@ Use as many linked HTML files as the flow requires. Include local assets and
 CSS/JavaScript as needed. They must open directly in the browser without a
 development server, preview server, backend, build watcher or network dependency.
 
-Feature mockups must show the proposed change within its actual application
-context. Inspect the host page/route, layout and relevant workflow before drawing.
-Reproduce the relevant page shell, navigation, surrounding content and realistic
-data. Include enough preceding and resulting states to evaluate fit and behavior.
-For a dialog, show the page beneath it and the control that opens it; for an inline
-change, show its surrounding section and neighboring content. Keep unchanged
-surroundings representative; they need not be fully functional. Do not rebuild
-unrelated flows. An isolated component demonstration is appropriate only when the
-user explicitly requests one. Smallest useful means sufficient context for review.
+Inspect the actual host page and flow before drawing. Show representative shell,
+navigation, neighboring content and realistic data, with enough entry/result context
+to judge the change. A dialog needs its underlying page and opening control; an inline
+change needs its surrounding section. Unchanged surroundings need not all work.
+Do not rebuild unrelated flows; isolate a component only when explicitly requested.
 
 Model the app's actual components: inspect its shared controls, design-system
 tokens, styles and installed SDK behavior, then reproduce their appearance and
@@ -143,15 +143,12 @@ should not create another interaction unless the product decision explicitly
 requires one. Verify internal handling preserves the agreed experience without
 inventing progress messages, retry controls or dialogs.
 
-Open the local HTML files in the browser before presenting them. Inspect the
-rendered layouts and exercise the important controls. Verify the change is shown
-in its real page context and can be reached through its representative entry
-interaction; a styled control on an otherwise blank page is not a ready feature
-mockup. Check spacing, alignment,
-copy case, chevrons, wrapping, overflow and responsive presentation. Fix observed
-issues and recheck. Record the files, viewport/input setup, interactions checked
-and remaining limitations. If local-file browser access is unavailable, report
-that blocker; do not substitute a server.
+Before presenting, open the local HTML and exercise important controls from their
+representative entry point in actual page context. Check spacing, alignment, copy
+case, chevrons, wrapping, overflow and responsive presentation. Fix and recheck
+observed defects. Record files, viewport/input setup, checked interactions and limits.
+If local-file browser access is unavailable, report the blocker; do not substitute
+a server or claim the visual review passed.
 
 Deliver clickable links to the HTML entry files and concise instructions for
 what the user can interact with. The HTML files are the review deliverable.
@@ -161,7 +158,9 @@ under the record rules. Preserve the exact HTML/CSS/JavaScript and required asse
 After approval, retain that revision; identify later revisions and their applicable
 approval/authority instead of silently changing the approved target.
 
-Present the mockups with the reconciled engineering plan. Product uncertainty
-returns to Discussion; ordinary mockup corrections need no new permission.
-Recorded auto follows the same artifact and verification requirements within
-existing scope and never replaces human UAT.
+In Discussion, use the mockup to resolve the experience question. In Planning,
+reuse/refine it and present it with the reconciled engineering plan. Ordinary mockup
+corrections need no new permission; product uncertainty returns to conversation.
+Reconcile changed UI decisions with the spec, tickets and checks; preserve the
+applicable approval/authority. Recorded auto uses the same artifacts and verification
+within scope and never replaces human UAT.

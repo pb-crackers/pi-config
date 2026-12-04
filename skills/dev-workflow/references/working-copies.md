@@ -37,9 +37,10 @@ pending cleanup, not hidden behind a claim that all work is finished.
 ## Delegation
 
 
+Delegates are subagents; the parent agent coordinates and verifies their work.
 Use the phase skill's delegation rules: Planning can delegate bounded research
 and an owned [UI-planning assignment](ui-planning.md); ticketed Build uses
-[fresh workers](build-workers.md). Otherwise default to
+[fresh subagents](build-workers.md). Otherwise default to
 the parent, delegating only for a concrete context gap, implementation slice,
 external question or independent review.
 Parallelize only independent bounded work. Do not launch subagents for simple

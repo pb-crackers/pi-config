@@ -1,71 +1,75 @@
 ---
 name: discuss-feature
 description: >
-  Interview the user to turn a short request or diagnosed bug into discrete tasks,
-  agreed behavior, scope and success criteria before engineering/ticket planning.
+  Resolve product grey areas through conversation and exploratory mockups,
+  producing a confirmed experience specification for engineering Planning.
 ---
 
 # Discuss Feature
 
-Enter from dev-workflow for intentional work; do not implement here. Read the
-request, selected task, applicable RCA, project instructions and relevant code.
-Preserve task type/report and follow `../dev-workflow/references/records.md`.
+Follow dev-workflow's preflight, records and authority rules. Read the request,
+selected task, prior decisions, applicable RCA and enough existing product/code
+context to understand the experience. Do not implement production changes here.
+For recorded --auto, follow its procedure instead of the normal interview and
+confirmation below; preserve existing scope and escalate consequential uncertainty.
 
-For recorded `--auto`, use `../dev-workflow/references/auto.md`: the main agent
-applies the readiness criteria to a narrow product-consistent interpretation,
-records its assumptions/exclusions and proceeds to Planning under delegated
-authority. Ask the user only for consequential uncertainty that existing intent
-cannot settle. The Codex session reviews engineering Planning, not product scope.
-The interview and explicit brief-confirmation gate below apply to normal mode.
+## Understand the intent and grey areas
 
-## Interview
+Treat a short request as intake. Briefly reflect the emerging intent, distinguishing
+what the user stated from your interpretation. Help them articulate what they
+want before settling on a solution. Identify missing or conflicting choices that
+could materially change behavior, appearance, scope or consequences; distinguish
+settled requirements, open decisions and explicit agent discretion. Reuse prior
+answers and diagnosed expected behavior; investigate facts yourself.
 
-Treat a short summary as intake, not a specification. Briefly reflect what you
-understand, then uncover missing requirements with focused questions. Ask in
-dependency order, wait for answers, and use them to choose the next follow-up.
-Offer options and recommendations with tradeoffs; explore implications and
-contradictions rather than silently choosing product behavior.
+Make the consequential grey areas visible in chat before asking for scope approval.
+A summary plus “Does this scope look right?” does not resolve unanswered choices.
+A specific, already-defined change may need only confirmation; do not manufacture
+questions or require a fixed interview length.
 
-Work through concrete starting conditions, actions and expected outcomes;
-relevant rules, exceptions, visual/failure/recovery states; included/excluded
-functionality; and observable success criteria. These are investigation areas,
-not a questionnaire or required audience/problem statement. Keep the developing
-scope visible in chat. Look up facts instead of asking the user to research them.
+## Resolve them together
 
-Use code inspection, targeted primary-source research or a bounded `prototype`
-when evidence would change a product decision. Detailed engineering/reuse
-research belongs in Planning. If the user is unsure, help compare options or
-investigate rather than pressing for an arbitrary choice.
+Draw out the user's perspective: what they imagine, dislike, prioritize, and
+want someone to experience. Ask the next useful question directly in conversation,
+wait, and follow their answer rather than completing a fixed questionnaire.
+Use open questions when intent is unclear; offer concrete examples, alternatives
+or a recommendation when they help the user think. Keep room for an answer outside
+your options. Suggestions are possibilities, not requirements until agreed or
+delegated; agreement on one point does not approve an inferred whole feature.
 
-Separate distinct capabilities into tasks using the record rules; shared
-infrastructure does not make different outcomes one task. Confirm which tasks
-are included now. RCA informs the bug's intended correction and boundaries;
-reuse settled expected behavior rather than restarting the interview from zero.
+Explore actions, outcomes, appearance/feel and consequential exceptions. Reflect
+what is becoming clear and check your interpretation as needed. Keep the developing
+experience visible in chat; do not substitute documents, backend branches or a
+screen inventory for the conversation. Help the user create the intended experience,
+not merely approve your first proposed solution.
 
-## Readiness and handoff
+When words leave visual or interaction intent unclear, use a bounded prototype
+or interactive local HTML mockup in the actual app context. Follow the shared
+UI-planning artifact/browser rules; this is experience exploration, not engineering
+sign-off. Carry the same artifact into Planning for refinement. Investigate enough
+to compare realistic options; detailed codebase/reuse/pitfall research belongs
+in Planning. Do not choose consequential product behavior merely to finish a mockup.
 
-Continue until discrete task outcomes, behavior, boundaries and criteria are
-clear enough for engineering design and ticket decomposition without invented
-product requirements. Clarity, not elapsed time, question count or a completed
-document, ends exploration. Reuse existing answers; assess supplied briefs by
-that standard. Respect explicit requests to skip exploration while keeping any
-blocking unresolved decisions visible. Technical unknowns may enter Planning
-with an investigation path; unsettled product choices determining scope may not.
+If the request grows, distinguish a clarification from a separate capability.
+Agree which outcomes belong now; split distinct tasks under the record rules.
+Replace affected current decisions, preserving superseded material as history;
+do not leave competing active instructions or silently widen the task.
 
-Summarize directly in chat: what we will build, included functionality/examples
-and relevant visual/failure states, exclusions, decisions/tradeoffs, success
-criteria, and engineering questions left for Planning. Keep it short enough to
-review and specific enough to correct without opening a file. Ask the user to
-confirm this understanding using the existing Discussion → Planning gate.
+## Confirm the product spec
 
-On confirmation, update the same task brief and set `Status: planning`; continue
-to `plan-feature`. A group stays `tracking`; transition only selected confirmed
-tasks. On corrections, revise the affected understanding. On pause, remain
-`discussing`. Planning discoveries reopen only the affected decision, then
-update the same brief and resume Planning.
+Update the selected task's one current spec with agreed behavior, scope, examples,
+experience/copy decisions, applicable mockup links, observable success criteria,
+explicit agent discretion and unresolved engineering questions. Share a concise
+walkthrough in chat so the user can correct it without opening the record.
 
-Record decisions as they emerge, with agreed versus proposed/unknown clearly
-separated. The canonical brief contains outcome, behavior/examples, scope,
-rules, criteria, applicable visual states, decisions, assumptions/open questions
-and useful research evidence. Keep documentation proportional; it records the
-conversation and never substitutes for it.
+Ready means consequential product choices are resolved or explicitly delegated,
+and the intended experience is clear enough to engineer without inventing it.
+Technical unknowns may proceed with a Planning investigation path. Respect an
+explicit request to skip exploration without disguising unresolved choices as
+confirmed requirements.
+
+Ask the user to confirm the product understanding. On confirmation, set planning
+and continue to plan-feature; corrections remain discussing. Record an explicit
+pause without advancing. When Planning exposes a product decision, reopen only
+that decision, reconcile the same spec/artifact, and resume Planning. The existing
+authority and task/group transition rules still apply.

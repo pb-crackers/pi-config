@@ -1,14 +1,14 @@
 # Conditional UI and device verification
 
-Read the relevant sections during UI Planning, Build and UAT. Non-UI work uses
-its actual artifact/service and checks; no simulator, scheme or screenshot is
-required when inapplicable. Existing project design and platform skills govern.
+Read the relevant sections during UI Discussion/Planning, Build and UAT. Non-UI
+work uses its actual artifact/service and checks. Existing project design and
+platform skills govern.
 
 ## Planning and mockups
 
-For interface impact, follow [UI planning](ui-planning.md): create standalone
-interactive local HTML mockups that reproduce the app's actual components and
-design system. Open them directly in the browser, check mobile and desktop layouts
+For interface impact, follow [UI planning](ui-planning.md): use exploratory HTML
+when needed in Discussion, then reuse/refine it in Planning. Deliver standalone
+interactive local HTML matching actual app components and the design system. Open them directly in the browser, check mobile and desktop layouts
 and important controls in the actual page/workflow context, including its shell,
 surrounding content and entry/result states. Reject isolated feature-control demos
 unless explicitly requested. Fix observed quirks, then provide HTML links for review.
@@ -19,9 +19,9 @@ preserve native conventions. A browser mockup is not native-runtime proof.
 
 ## Build craft and runtime checks
 
-Before editing UI, load the assigned [UI contract](records.md#approved-ui-records)
-and approved HTML revision. Use its mapped production components, SDK behavior
-and tokens to implement the design. Replace simulated actions and fixture data
+Before editing UI, read the current spec, assigned [UI contract](records.md#approved-ui-records)
+and exact approved HTML revision. Reconcile stale or conflicting instructions before
+implementation. Use the mapped production components, SDK behavior and tokens. Replace simulated actions and fixture data
 with the planned functionality; do not ship mock controls as production components.
 
 Before UAT, compare the running feature with the approved HTML and UI contract
@@ -31,8 +31,10 @@ brand elements and control details.
 
 Review the complete interaction's copy and behavior. Remove repeated meaning,
 unnecessary headings and implementation commentary. Challenge added messages,
-controls and screens using Planning's product-decision test; visual similarity
-to a mockup does not establish that an interaction belongs.
+controls and screens against the agreed actions, outcomes and explicit presentation
+decisions in the current spec. Handle engineering failures as planned; they do not
+automatically justify new UI. Visual similarity to a mockup alone does not establish
+that an interaction belongs.
 
 Exercise consequential failure paths. Verify automatic handling, the agreed
 fallback, accurate reporting of primary outcomes, and absence of unintended

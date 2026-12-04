@@ -1,74 +1,65 @@
 ---
 name: prototype
 description: >
-  Answer a specific UI, interaction, or logic/state design question with the
-  smallest throwaway prototype. Use for quick mockups, behaviour exploration,
-  or comparing UI directions; production implementation requires separate scope.
+  Answer a specific UI, interaction or logic question with the smallest throwaway
+  prototype. Use for mockups or comparing directions, not production implementation.
 ---
 
 # Prototype
 
-A prototype answers a question. Start by naming that question, the smallest
-artifact that can answer it, what is excluded, and when to stop. Use the request
-and existing context; ask only if a material ambiguity remains. A request for
-"a prototype" defaults to one simple artifact, not a whole app or three variants.
+Name the question, smallest useful artifact, exclusions and stopping point. Use
+existing context; ask only about material ambiguity. A generic prototype request
+means one simple artifact, not a whole app or several unsolicited variants.
 
 ## Choose the experiment
 
-- **One UI direction:** render the proposed change within the actual page/workflow:
-  representative shell, navigation, neighboring content and realistic data. Show
-  the opening action/page beneath a dialog, or the surrounding section for an
-  inline change, plus relevant resulting states. Surroundings need not be fully
-  functional. Isolated components are appropriate only when explicitly requested;
-  smallest useful must retain enough context to evaluate the experience.
-- **Logic or state:** show relevant state and let the user trigger the transitions
-  or edge cases being explored. A single HTML file with buttons often suffices.
-- **Compare UI directions:** read [UI-VARIANTS.md](UI-VARIANTS.md) for distinct
-  directions and the existing picker. Do not load or build a picker for a single
-  artifact. Name the axis each option explores; colour changes alone are not
-  distinct directions.
+- **UI direction:** show the change in its actual page/workflow with representative
+  shell, navigation, neighboring content and realistic data. Include the opening
+  action and page beneath a dialog, relevant interactions and resulting experience.
+  Surroundings need not all work. Use an isolated component only when requested.
+- **Logic/state:** let the relevant transitions or edge cases be exercised. Technical
+  experiment controls explain the experiment; they do not define customer-facing UI.
+- **Compare directions:** read [UI-VARIANTS.md](UI-VARIANTS.md) and use its existing
+  picker only for requested comparisons. Name each option's meaningful design axis;
+  color changes alone are not distinct directions.
 
-## Build the smallest useful artifact
+## Build and check the artifact
 
-1. Read enough project context to use its vocabulary, design tokens and existing
-   tools. UI mockups use local HTML files with local CSS/JS/assets, opened directly
-   in the browser without a server or network dependency. Reproduce actual app
-   component styling and relevant behavior; do not scaffold an application or add
-   dependencies. Within dev-workflow, follow its UI-planning rules for context,
-   mobile/desktop review and interactive HTML delivery.
-2. Use mock/in-memory data by default. No real authentication, backend services,
-   persistence or production migrations unless that dependency is the explicit
-   subject of the experiment and authorized. A prototype is not a reason to
-   weaken secrets handling, accessibility or data-loss protections.
-3. Keep it visibly separate from production code. In dev-workflow use the task's
-   recorded worktree and link the artifact from its task record; do not create
-   another worktree just for a phase change. An outside-repository standalone
-   artifact needs no branch. Never let production import the prototype.
-4. State which interactions work and which are mocked or excluded. Preserve
-   basic keyboard access, readable labels and reduced-motion behaviour when
-   relevant. Polish only what the question requires; omit unrelated flows,
-   configuration, abstractions and production hardening.
-5. Open/run it, exercise the relevant interactions and inspect the resulting
-   state. For feature UI, verify the change can be evaluated in its actual page
-   context, not just as a control on a blank canvas. Use a small assert/check for nontrivial logic; skip unrelated test
-   suites. Give the user a file or URL and the exact experiment to try.
+1. Read the relevant product decisions, app vocabulary, design system, assets and
+   actual component styling/behavior. Within dev-workflow, follow its UI-planning
+   guidance, use the applicable design/SDK skills and reuse the task's existing HTML
+   rather than starting a competing design. Explore unresolved choices explicitly;
+   do not silently replace settled decisions.
+2. Deliver UI as local HTML files with local CSS/JS/assets, opened directly without
+   a server or network dependency. Reproduce actual app components and make the
+   interactions needed to answer the question clickable. No app scaffolding or new
+   dependencies. Use mock/in-memory data; real authentication, backend services,
+   persistence or migrations require explicit experimental scope and authorization.
+3. Keep artifacts separate from production code; production must never import them.
+   Use the task's recorded worktree and link the artifact from its record. A standalone
+   artifact outside a repository needs no branch. Do not weaken secrets handling,
+   accessibility or data-loss protections for an experiment.
+4. Keep reviewer explanations, simulation controls and mocked/excluded behavior
+   outside the customer UI. Preserve keyboard access, readable labels and applicable
+   reduced motion. Build only the fidelity needed to answer the question.
+5. Open the HTML in a browser, exercise meaningful interactions and fix observed
+   quirks before presenting. For app UI, check both mobile and desktop in actual
+   page context. Use a small assert/check for nontrivial logic, not unrelated suites.
+   Provide the local entry file(s), what to try and material simulation limits.
 
-If browser/rendering tools are unavailable, run available logic checks and
-provide the artifact for user inspection. State that visual rendering, keyboard
-interaction, and other unobserved behaviour remain unverified; code execution
-alone is not visual evidence. If the question requires those observations,
-leave its verdict pending rather than declaring the experiment validated.
+If observation tools are unavailable, perform available checks and identify what
+remains unverified. Code execution alone is not visual evidence. Leave a verdict
+pending when the question depends on missing observations.
 
-## Stop, capture, and integrate
+## Capture the decision and stop
 
-Stop once the artifact can answer the question. Present the result, limitations
-and unresolved decision, then wait for feedback rather than expanding the demo.
-Record the user's verdict and any resulting requirements in the existing task.
-If more fidelity is needed, add only what resolves the remaining uncertainty.
+Present the result, limits and unresolved choice; wait for feedback rather than
+expanding the demo. Record the user's verdict in the current task/spec, replacing
+superseded active decisions and preserving history. Add fidelity only to resolve
+remaining uncertainty; carry approved HTML into Planning and Build's UI contract.
 
-Choosing a direction does not authorize production implementation by itself.
-Integrate only when the user requests it or an approved implementation plan
-already covers it. Keep required plan mockups and acceptance evidence; remove
-only task-owned throwaway artifacts once their useful decisions are preserved
-and no longer needed, unless the user asks to retain them. Do not create archival
-branches or extra documentation by default.
+Choosing a direction alone does not authorize production implementation. Integrate
+only on request or under an approved implementation plan. Preserve required mockups
+and acceptance evidence. Remove only task-owned throwaway artifacts after useful
+decisions are recorded and nothing still needs them, unless asked to retain them.
+Do not create archival branches or extra documents by default.

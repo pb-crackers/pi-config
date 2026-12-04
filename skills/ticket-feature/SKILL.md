@@ -1,87 +1,83 @@
 ---
 name: ticket-feature
 description: >
-  Split a researched task plan into narrow complete Obsidian implementation
-  tickets, checking size, dependencies and acceptance coverage during Planning.
+  Turn the engineered task spec into discrete implementation tickets with
+  dependencies, complete instructions and independently verifiable outcomes.
 ---
 
 # Ticket Feature
 
-Use within Planning for one executable task, not a grouping record. Read the
-confirmed brief, engineering design, research and criteria. Follow
-`../dev-workflow/references/records.md`; child tickets have no separate queue row.
+Use within Planning for one executable task, not a group. Read its current product
+spec, engineering contracts, research, approved UI direction and acceptance criteria.
+Follow ../dev-workflow/references/records.md. Reuse stable IDs under
+Tasks/<task-slug>/<ticket-id>.md; child tickets have no separate queue row.
 
-## Define the work graph
+## Slice the work
 
-Each ticket has one narrow complete deliverable, independently demoable or
-verifiable once its declared blockers pass. It must fit a fresh agent context
-including relevant design, implementation and validation. It is an executable
-engineering assignment, not a reminder to work out the design later. Slice through
-every layer needed for that outcome, not into "database", "API" and "UI" tickets.
+Each ticket delivers one narrow complete outcome, demoable or independently
+verifiable once declared blockers pass. Include all necessary layers, not separate
+database/API/UI tickets by default. Keep supporting steps and failure handling
+with the outcome; do not create a ticket per file or edge case. Independently
+verifiable does not mean dependency-free or separately shippable.
 
-Split separately useful outcomes with independent acceptance groups. Keep
-supporting steps and relevant failure handling with the deliverable; do not
-create a ticket per file, layer or edge case. A distinct capability needs a
-task-boundary discussion, not a bigger ticket. No fixed ticket quota.
+The assignment and relevant links must fit a fresh implementer's context. Split
+separately useful outcomes with independent acceptance groups. A distinct capability
+returns to Discussion for task boundaries, not a larger ticket. No fixed ticket quota.
+Make necessary preparation explicit; broad migrations can use expand → bounded
+migration batches → contract. If intermediate changes cannot stay green, identify
+the integration branch and final gate rather than promising independent shipping.
 
-Make genuinely necessary preparation explicit. Wide mechanical migrations can
-use expand → migrate bounded batches → contract, keeping intermediate changes
-compatible. If batches cannot stay green independently, record the integration
-branch and final integration gate rather than promising independent shipping.
+## Write executable assignments
 
-Create/reuse `Tasks/<task-slug>/<ticket-id>.md` with stable IDs. Each records:
+Each ticket records:
+- Current parent spec sections/criteria and applicable artifact revisions, stable
+  ID/title, status, deliverable and exclusions.
+- Concrete implementation steps: inspected files/symbols, proposed paths, reuse,
+  changes and relevant dependency order/pitfalls from Planning.
+- Precise links to applicable schema/API, state ownership and operations/recovery
+  contracts, with enough local detail to explain this ticket's work. Preserve
+  shared decisions in the spec instead of creating competing copies.
+- For UI work, exact HTML revision and assigned screens/interactions, app/SDK
+  component mapping, and responsive/experience checks from the UI contract.
+- Acceptance examples and expected results, setup/data/commands, regressions and
+  evidence. Cover relevant internal handling, visible outcomes and absence of
+  prohibited interactions/disclosures; do not invent screens for technical branches.
+- Assigned writer, worktree/branch, scope and ownership when claimed.
 
-- Parent link, title, status and genuine blockers.
-- One deliverable, demonstration, inclusions and excluded adjacent work.
-- Parent criteria served and ticket-specific implementation steps: existing
-  files/symbols to edit, proposed new paths, what to reuse, and required changes.
-- Applicable schema/API/state/interaction details, dependency order and known
-  pitfalls/mitigations from Planning. Keep shared contracts canonical with precise
-  section links; include enough local detail to explain this ticket's changes.
-- For UI impact, precise links into the approved UI contract: assigned HTML
-  files/screens/states, preserved revision, production-component mapping and
-  responsive/interaction checks. Keep the shared design canonical.
-- Concrete acceptance examples covering promised outcomes and relevant fallbacks,
-  with expected visible behavior and absence checks for interactions or disclosures
-  that must not appear. Link shared product decisions, validation setup/commands,
-  regression checks and evidence.
-- Assigned writer/worktree/branch/ownership when claimed.
+A fresh implementer must be able to implement and verify from the ticket and its
+explicit links without reconstructing chat or inventing consequential behavior.
+Resolve design gaps in Planning. Distinguish inspected anchors from proposed paths
+and revalidate anchors when the candidate changes.
 
-A fresh implementer should be able to read the ticket and its explicit design
-links, implement it and verify the outcome without reconstructing the planning
-conversation or inventing consequential behavior/contracts. Fix gaps before
-Build; distinguish inspected code anchors from proposed paths, and revalidate
-anchors when the candidate changes. Independently verifiable does not mean
-independent of declared blockers or separately shippable.
+Map every parent criterion to ticket checks or explicit whole-task integration
+checks. Check omissions, duplicate work, cycles, missing blockers and scope growth.
+Present count, deliverables and dependencies in the plan's existing review;
+plan/auto/recovery authority covers ticket breakdown, with no per-ticket approval.
 
-Map all parent criteria to ticket checks or explicit whole-task integration
-checks. Check omissions, duplicates, cycles, missing blockers and accidental
-scope growth. Present count, titles, deliverables and blockers in the plan;
-existing plan/auto/recovery authority covers the breakdown, with no ticket gate.
+## Track execution
 
-## Execution state
-
-The coordinator owns authoritative ticket transitions and dependency release:
+The parent agent is the coordinator and owns status, verification and dependency release:
 
 | Status | Meaning |
 | --- | --- |
-| `pending` | Not started; ready only after declared blockers are validated on the integrated candidate. |
-| `building` | Claimed by one writer; implementation/testing or coordinator verification is underway. |
-| `blocked` | Cannot proceed; record the reason, evidence and concrete unblocking action. |
-| `validated` | Coordinator verified acceptance evidence and the integrated changes. |
+| pending | Not started; ready after blockers are validated on the integrated candidate. |
+| building | Claimed by one writer; implementation/testing or coordinator verification underway. |
+| blocked | Progress cannot continue; record evidence, reason and concrete unblocking action. |
+| validated | Coordinator verified acceptance and integrated changes. |
 
-Record writer/worktree/branch, assignment scope and claim before edits. A worker
-returns results and evidence without marking its ticket `validated`, advancing
-siblings or updating parent phase/acceptance. The coordinator inspects the actual
-changes, integrates if needed, runs applicable checks and records verification
-before releasing dependants. When working inline, it performs the same checks.
-See `../dev-workflow/references/build-workers.md` for the handoff.
+Claim writer/worktree/branch/scope before edits. Follow
+../dev-workflow/references/build-workers.md for assignment and returned evidence.
+Subagents do not validate themselves, advance siblings or change the parent phase.
+The coordinator inspects/integrates changes and verifies applicable checks before
+releasing dependants; inline work requires the same verification.
 
-On failed verification, continue `building` for an actionable in-scope fix;
-use `blocked` only when progress actually cannot continue. Reopen affected
-validated tickets to `building` when claimed, otherwise `pending` (or `blocked`
-with a reason), and invalidate stale dependent evidence. Preserve IDs, prior
-results and useful work. All tickets validated still requires parent integration
-checks, human UAT and merge. Keep task/queue state under the record rules.
+Failed actionable verification stays building. Reopen affected validated tickets
+to building when claimed, otherwise pending (or blocked with a reason), invalidating
+stale dependent evidence. Preserve IDs, prior results and useful work. Reconcile
+changed decisions with the parent spec and affected tickets/checks. Before continuing
+after an agreed decision changes, reassess affected tickets, subagent assignments and
+acceptance checks; superseded instructions must not remain executable. All tickets
+validated still requires whole-task validation, human UAT and Shipping; follow
+record rules for task/queue state.
 
 Adapted from [Matt Pocock's to-tickets](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/to-tickets/SKILL.md).
