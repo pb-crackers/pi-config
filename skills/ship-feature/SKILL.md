@@ -71,6 +71,17 @@ Follow ../dev-workflow/references/working-copies.md for cleanup, including squas
 preservation and dirty/ignored work. Never force-remove a dirty worktree or delete
 another task's worktree/branch. Report pending cleanup explicitly.
 
+After task-owned worktree cleanup, fetch the canonical remote again and fast-forward
+local main (or the configured default branch) to its remote-tracking branch. If it
+is checked out, use a fast-forward-only merge only in a clean checkout with no other
+task owning it; otherwise update the branch ref only after confirming it is not checked
+out and has fast-forward ancestry,
+using the expected old SHA to guard against concurrent changes. Never switch another
+task's checkout, reset, force, stash or discard local work to make it match. If local
+commits, dirty state or active ownership prevent safe synchronization, preserve them
+and report the pending sync and next action. Verify and record equal local/remote
+SHAs before claiming local main is current.
+
 Report merge, main-check and deployment/readiness outcomes separately. State
 unapplied/unverified migrations, required approvals, remaining obligations and next
 actions. Mark the workflow complete only when required shipping steps are verified;
