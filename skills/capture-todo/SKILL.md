@@ -7,20 +7,23 @@ description: >
 
 # Capture Todo
 
-Require a short name and description; ask only for missing meaning and derive
-the slug yourself. Follow dev-workflow's vault location and
-`../dev-workflow/references/records.md` to find the project and matching queue.
-Check title/symptom, slug and existing task links to reuse an item instead of
-creating a silent duplicate; clarify only ambiguous identity or intent.
+Capture the request as intake, not a finished spec. Derive a short name/slug from
+the supplied description; ask only when its meaning, project or identity is unclear.
+Leave product clarification for Discussion when the user selects the task for work.
+
+Use dev-workflow's vault location and ../dev-workflow/references/records.md to find
+the project and matching queue. Check titles/symptoms, slugs and existing task links
+to reuse matching items rather than silently duplicate them.
 
 Record features/improvements in the existing feature index. Bugs use the active
-table with `reported`, supplied priority or `Untriaged`, and known reported date.
-Keep one-line intake concise and unlinked until investigation; preserve longer
-reports in linked report-only tasks when needed. Explicit reopen/update requests
-follow record rules without another approval question.
+table with reported, supplied priority or Untriaged, and known reported date.
+Keep intake concise and unlinked until investigation; preserve longer reports in
+linked report-only tasks when needed. Explicit update/reopen requests follow record
+rules without another approval question. Preserve the user's detail and uncertainty;
+do not invent acceptance criteria or engineering decisions.
 
-Use the task-worktree outbox if the vault is unavailable. Show the exact captured
-or queued entry and finish. Vault capture relies on Obsidian persistence/sync;
-no Git commit/push, changelog, UAT or subagent run is needed. Perform a separate
-explicitly requested Git action only within that authorization; never solicit
-one just because a task was captured.
+If the vault is unavailable, follow the record rules for a durable outbox and state
+that vault sync remains pending. Show the exact captured or queued entry and finish.
+Obsidian handles persistence/sync; vault-only capture needs no worktree. Capture
+requires no Git shipping, changelog, UAT or subagent run. Perform a separately requested Git action only within
+that authorization; do not solicit one just because a task was captured.

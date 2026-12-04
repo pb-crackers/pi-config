@@ -49,8 +49,9 @@ not disguise them as delivered outcomes. Group progress is a summary of linked
 task evidence, not a second copy of task specs or invented phase transitions.
 
 Each executable task stays at `Tasks/<task-slug>.md`, with optional
-`Group: [[<group-slug>]]`, its own brief/design/criteria, phase, dependencies,
-authorization and working copy when implementation starts. Group rows link to
+`Group: [[<group-slug>]]`, its current spec, phase, dependencies and authorization. Create/resume the owned
+working copy at the start of repository-changing work under dev-workflow, not only
+when implementation starts. Group rows link to
 the structure; executable tasks have their own matching queue rows. Tickets
 remain at `Tasks/<task-slug>/<ticket-id>.md` with no queue row. Their engineering
 steps/checklists are not additional tickets unless they deliver distinct outcomes.
@@ -82,6 +83,26 @@ an answer depends on it; context economy must not omit an active requirement,
 constraint or approval boundary. Do not routinely ingest all historical sections,
 all child tasks, raw logs, screenshots or archive contents.
 
+## One current specification
+
+The canonical task and its linked active sections form one spec. Reuse existing
+brief/plan/design sections and paths; no new mandatory spec file or parallel summary.
+Discussion establishes the agreed experience, behavior, scope/exclusions and success
+criteria. Planning adds researched engineering contracts, recovery, UI and validation;
+tickets turn those decisions into bounded executable assignments.
+
+Make the active product decisions, engineering plan, criteria and applicable authority
+identifiable from Current state. Keep consequential open questions/assumptions explicit;
+do not present an agent interpretation as user agreement. Link detailed contracts and
+artifacts once rather than copying competing versions into each ticket.
+
+When a decision changes, update its authoritative active section and reconcile affected
+mockups/UI contract, tickets, subagent assignments and checks before execution resumes.
+Preserve the previous decision and approval/evidence as superseded history, identifying
+what replaced it; historical approval does not approve a changed target. Keep unaffected
+decisions intact. Build and QA use the reconciled active spec, not stale chat or whatever
+was implemented. Resume entries point to that spec rather than restating it.
+
 ## Approved UI records
 
 For UI work, keep one `## UI contract` in the canonical task. For a large contract,
@@ -108,8 +129,8 @@ Record the applicable approval/auto authority and target revision, including:
 Keep the approved HTML and supporting files stable after approval. A changed
 preview is not a new approved target; preserve prior revisions and record what supersedes them under
 the existing authority. Tickets link only their precise screens/states, mappings
-and parity checks. Build workers load those links before editing; do not require
-every worker to ingest unrelated screens or the whole design archive.
+and parity checks. Build subagents load those links before editing; do not require
+every subagent to ingest unrelated screens or the whole design archive.
 
 ## Database and release records
 
@@ -176,7 +197,7 @@ and authority, then records the task's current workflow `Status`, active ticket
 (or none) and concrete next action in `Current state`. On every transition,
 including returns to Discussion, Planning or Debug, update these and the matching
 queue row before continuing work. Keep task phase distinct from ticket status
-and UAT session state; a worker cannot advance the parent phase.
+and UAT session state; a subagent cannot advance the parent phase.
 
 Also refresh before handoff or an unavoidable pause, and when decisions or
 verified state materially change. Keep details/history once in their canonical

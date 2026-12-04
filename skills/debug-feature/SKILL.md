@@ -1,57 +1,58 @@
 ---
 name: debug-feature
 description: >
-  Establish evidence-backed root cause and impact for reported bugs or uncertain
-  Build failures; route reported bugs through Discussion and keep technical
-  Build recovery inside existing execution authority.
+  Diagnose reported bugs or uncertain Build failures with evidence, then route
+  corrections through the spec-driven workflow under existing authority.
 ---
 
 # Debug Feature
 
-Record the entry context: **reported bug** (including UAT failures routed here)
-or **Build recovery**. Read the original symptom, expected behavior, candidate,
-relevant brief/design/tickets and previous attempts. Follow
-`../dev-workflow/references/records.md`; preserve the task/report identity and
-update its matching row. Standalone selected bugs expand into canonical bug
-records; feature QA failures stay attached to their existing task, not duplicate
-standalone reports. Ask only for facts needed from the user that cannot be found.
+Identify the entry: reported bug (including routed UAT failures) or Build recovery.
+Read the symptom, current spec/expected behavior, actual candidate, relevant tickets
+and previous attempts. Follow ../dev-workflow/references/records.md; preserve the
+task/report identity and matching queue. Selected standalone bugs expand into
+canonical bug records; feature QA failures remain attached to their task. Ask only
+for necessary facts that cannot be found through investigation.
 
-## Root cause and impact
+## Establish cause and impact
 
-Set `debugging`. Establish a repeatable reproduction with expected/actual
-results where possible. Trace the affected flow, callers, contracts, dependencies
-and state. Distinguish product defects from changed requirements, stale builds,
-test setup and missing access. Record evidence limits if reproduction fails;
-do not claim a proven root cause without support.
+Set debugging and refresh Current state. Reproduce expected versus actual behavior
+where possible. Trace the affected flow, callers, contracts, dependencies and state.
+Distinguish a defect from changed requirements, a stale candidate, setup problems
+or missing access. Mark uncertain explanations as hypotheses; failed reproduction
+or weak evidence does not establish a root cause.
 
-For uncertainty, test predictions that distinguish plausible causes, changing
-one variable at a time. Use targeted removable instrumentation without exposing
-secrets; measure performance before altering it. Repeated failures, multiple
-affected flows or contradicted assumptions require broader research/design
-reassessment. A clear local defect needs only a short diagnosis and regression
-check, not a mandatory architecture review.
+Test predictions that distinguish plausible causes, changing one variable at a time.
+Use targeted removable instrumentation without exposing secrets; measure performance
+before changing it. Repeated failures, multiple affected flows or contradicted
+assumptions warrant broader research/design reassessment. A clear local defect
+needs a short diagnosis and regression check, not a mandatory architecture review.
 
-Record symptom, root cause/evidence, affected behavior/criteria, previous failed
-assumptions, smallest correction direction and validation, reopened tickets/stale
-evidence, and next route with authority source. Preserve useful code; remove
-temporary instrumentation after validation. Diagnose here; implementation belongs
-to Build. Do not commit during diagnosis.
+Record the symptom, supported cause/evidence, affected criteria/flows, failed
+assumptions, smallest correction direction, validation and invalidated tickets/evidence.
+Include the next route and authority source. If recovery behavior is faulty, assess
+the underlying handling before proposing a new customer-facing error or retry control;
+changes to the agreed experience belong in Discussion. Preserve useful code and
+remove temporary instrumentation after validation. Diagnose here; implement in Build.
+Do not commit during diagnosis.
 
-## Route
+## Resume the appropriate workflow
 
-- **Reported bug:** after RCA set `discussing` and use `discuss-feature` to confirm
-  the intended correction and task boundaries, then Planning/tickets → Build →
-  UAT. Carry RCA evidence forward and reuse already agreed behavior. This is the
-  normal workflow for fixing bugs, not an isolated fix-plan approval ceremony.
-- **Build recovery:** a bounded fix returns to Build; a technical design issue
-  uses Planning to revise affected contracts/tickets, then returns to Build.
-  Existing Build authority covers both without a user question or progress report.
-  Only a genuinely unresolved product/scope decision returns to Discussion.
-- **Setup/candidate issue:** restore preparation and revalidate under existing
-  authority; seek missing access rather than changing product behavior to hide it.
-- **No viable evidence-backed next step:** preserve findings and report the
-  precise user-dependent blocker. Do not repeat the same patch indefinitely.
+- **Reported bug:** after RCA set discussing and use discuss-feature to confirm the
+  intended correction and boundaries. Continue through Planning/tickets → Build →
+  UAT, carrying evidence forward and reusing settled behavior. This is the normal
+  bug-fix workflow, not a separate fix-permission ceremony.
+- **Build recovery:** return a bounded correction to Build. Technical design flaws
+  use Planning to revise affected contracts/tickets/checks, then resume Build under
+  existing authority without a progress handoff or new approval request. Only an
+  unresolved product/scope decision returns to Discussion.
+- **Setup/candidate issue:** restore preparation and revalidate within authority;
+  seek missing access rather than changing product behavior to conceal the issue.
+- **No viable evidence-backed next step:** preserve findings and report the exact
+  user-dependent blocker. Do not repeat the same ineffective patch indefinitely.
 
-Build reruns the original scenario and dependent checks. User-reported UAT
-failures require focused user retesting after repairs; agent tests cannot accept
-those failures on the user's behalf.
+Before continuing, update Current state with the route, findings and next action.
+Reconcile affected spec sections, tickets, subagent assignments and checks when the
+correction changes their instructions. Build reruns the original scenario and
+relevant dependent checks. Reported UAT failures need focused user retesting;
+agent checks cannot accept them on the user's behalf.
