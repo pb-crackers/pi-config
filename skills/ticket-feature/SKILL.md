@@ -37,7 +37,7 @@ Each ticket records:
 - Precise links to applicable schema/API, state ownership and operations/recovery
   contracts, with enough local detail to explain this ticket's work. Preserve
   shared decisions in the spec instead of creating competing copies.
-- For UI work, exact HTML revision and assigned screens/interactions, app/SDK
+- For UI work, exact approved app-source/snapshot and assigned routes/interactions, app/SDK
   component mapping, and responsive/experience checks from the UI contract.
 - Acceptance examples and expected results, setup/data/commands, regressions and
   evidence. Cover relevant internal handling, visible outcomes and absence of
@@ -77,7 +77,8 @@ stale dependent evidence. Preserve IDs, prior results and useful work. Reconcile
 changed decisions with the parent spec and affected tickets/checks. Before continuing
 after an agreed decision changes, reassess affected tickets, subagent assignments and
 acceptance checks; superseded instructions must not remain executable. All tickets
-validated still requires whole-task validation, human UAT and Shipping; follow
+validated still requires whole-task checks, independent implementation review,
+agent acceptance and permission-gated Shipping; follow
 record rules for task/queue state.
 
 Adapted from [Matt Pocock's to-tickets](https://github.com/mattpocock/skills/blob/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/to-tickets/SKILL.md).

@@ -22,8 +22,13 @@ isolate files and branch checkouts, not databases, ports, or shared services:
 use project-supported setup and isolated runtime resources when needed. Keep
 secrets out of task records; preserve required ignored configuration and assets.
 
-Keep the worktree through review and UAT. After confirmed merge, preserve
-needed evidence and assets, confirm no process or agent still owns it, and
+Keep the worktree and tested preview through UI and final merge review. Record
+owned server/device, port, command, candidate and reproducible setup. Verify a
+reused process belongs to this task/candidate; avoid duplicate servers and port
+collisions. Keep a supported persistent process alive through the review window;
+never claim a stopped server is available or expose it publicly without authority.
+Stop only owned resources when no longer needed, preserving durable evidence.
+After confirmed merge, preserve needed evidence and assets, confirm no process or agent still owns it, and
 leave its directory before cleanup. Check tracked, untracked, and ignored work
 and unmerged commits. Verify preservation against the recorded merged PR and
 commits, including squash/rebase merges; ancestry alone is insufficient there.
@@ -38,10 +43,12 @@ pending cleanup, not hidden behind a claim that all work is finished.
 
 
 Delegates are subagents; the parent agent coordinates and verifies their work.
-Use the phase skill's delegation rules: Planning can delegate bounded research
-and an owned [UI-planning assignment](ui-planning.md); ticketed Build uses
-[fresh subagents](build-workers.md). Otherwise default to
-the parent, delegating only for a concrete context gap, implementation slice,
+Use phase delegation rules: Planning uses bounded research/design assignments
+and an independent [plan reviewer](plan-review.md); ticketed Build uses
+[fresh subagents](build-workers.md) then the independent [implementation reviewer](build-review.md).
+Reviewers are read-only, verify authoritative inputs, and cannot grant product/UI
+or merge permission. Ordinary repairs do not require duplicate whole-task reviews.
+Otherwise default to the parent, delegating only for a concrete context gap, implementation slice,
 external question or independent review.
 Parallelize only independent bounded work. Do not launch subagents for simple
 questions or ordinary discussion.

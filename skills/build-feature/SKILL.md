@@ -2,7 +2,7 @@
 name: build-feature
 description: >
   Silently implement the approved spec through its tickets, diagnose/fix/retest
-  and internally verify the whole outcome before prepared human UAT.
+  obtain independent implementation review, then continue to agent acceptance.
 ---
 
 # Build Feature
@@ -24,8 +24,8 @@ The parent agent is the coordinator and owns integration, sequencing and verific
 ## Silent implementation and repair loop
 
 No routine chat updates, ticket-completion messages or continue prompts. Record
-progress/evidence internally and continue until the whole candidate is prepared
-for human UAT, or the integration rules permit a return to Shipping. A completed
+progress/evidence internally and continue through whole-candidate review and agent
+acceptance to Shipping's final merge-review package. A completed
 slice, failed check or internal replan is not a user handoff.
 
 1. Take a ready ticket after its dependencies are verified, or the next small-task
@@ -48,8 +48,8 @@ slice, failed check or internal replan is not a user handoff.
    changes return to Discussion. Reconcile spec, tickets, assignments and checks.
 5. Repeat through all criteria and whole-task integration checks. Review connected
    code for correctness, security, data integrity and scope fidelity: everything
-   requested, nothing unrequested, no partial implementation. Independent review
-   is optional for a concrete concern; fix accepted findings through this loop.
+   requested, nothing unrequested, no partial implementation. Then obtain the
+   independent implementation review below and fix supported findings through this loop.
 
 ## Verify before UAT
 
@@ -65,7 +65,7 @@ Verify two kinds of evidence against the current spec: engineering checks establ
 safe internal behavior/recovery; experience checks establish the agreed actions,
 visible outcomes and absence of unwanted UI/disclosures. Neither matching a mockup
 nor passing implementation-written tests alone establishes product correctness.
-Fix in-scope discrepancies and repeat affected checks before the user handoff.
+Fix in-scope discrepancies and repeat affected checks before acceptance testing.
 Unavailable checks stay unverified; do not label the candidate validated without
 required evidence.
 
@@ -75,15 +75,24 @@ ask the precise question with evidence and a recommendation. If an execution lim
 forces a stop, preserve the candidate and next action, state the actual limit and
 do not imply background progress.
 
-## Prepare acceptance
+## Independent review, then agent acceptance
 
-Reconcile UAT cases with the current spec and completed behavior; never substitute
-what happened to be built for requested criteria. Prepare Tasks/<task-slug>/uat.md
-under record rules with actual source/dirty diff, integrated target, artifact/build,
-environment/setup, commands/results, durable evidence, limitations and device ownership.
+After own checks and current-target integration, delegate a fresh read-only subagent
+under ../dev-workflow/references/build-review.md. Supply exact paths/sections for
+the final Discussion/Planning spec, current tickets, approved UI/source snapshot,
+actual integrated code/base/candidate/dirty diff and test evidence. It inspects the
+artifacts and connected code; ticket status or your completion summary is not proof.
+The parent verifies findings, fixes supported gaps or records evidence-backed
+rejections, reruns affected checks and obtains focused follow-up on material fixes.
+Record reviewer/candidate/findings/dispositions in existing task/ticket records.
+Missing review is an unmet check; no fake independent pass or user handoff for a
+routine finding. Revisit affected review evidence after material later changes.
 
-For evidenced behavior-preserving post-acceptance integration, retain acceptance
-under integration rules, set shipping and resume Shipping. Otherwise prepare the
-running candidate/artifact, set awaiting-uat and continue to uat-feature. The first
-user-facing handoff states what is ready, material limits and the first UAT case;
-do not ask whether to start. Passing Build is not human acceptance or workflow completion.
+Reconcile acceptance cases with the current spec, not just implemented behavior.
+Prepare Tasks/<task-slug>/uat.md with actual source/dirty diff, integrated target,
+artifact/build, environment/setup, observed commands/results, limits and preview
+ownership. Keep the running app available for acceptance and later merge review.
+Set awaiting-uat and continue silently to uat-feature. Behavior-preserving refreshes
+may retain acceptance under integration rules and return to Shipping, with affected
+review/check evidence refreshed. Passing Build/review is not runtime acceptance,
+UI approval, merge permission or workflow completion.

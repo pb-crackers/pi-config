@@ -1,4 +1,4 @@
-# Auto through prepared UAT
+# Auto through agent acceptance and merge review
 
 Use only for explicit `--auto` authorization on the selected task. Persist the
 mode/source until disabled; omission on resume does not revoke it. Repository
@@ -13,19 +13,22 @@ new capabilities or choose materially different product interpretations. If the
 request is too broad, contradictory or lacks a consequential product answer,
 ask that precise question; do not invent the user's preferences.
 
-Auto can satisfy ordinary brief/plan confirmation within this delegated scope.
-Record that authority honestly, not as user review. The main agent researches
-and designs the work, including discrete tickets, checks and UAT cases. The
-Codex reviewer participates in engineering Planning only, not product scoping.
+Auto can satisfy ordinary product/plan confirmation within this delegated scope;
+it does not approve new/materially changed UI or merging. Record delegated authority
+honestly, not as user review. The parent researches and designs the work, including
+engineered tickets and executable agent acceptance cases. Complete the shared
+[plan review](plan-review.md) used by normal Planning; the Codex exchange below is
+its headless transport, not a second review or a product-scoping interview.
 
 ## Task-specific Codex exchange
 
 1. Resolve the actual Ponytail skill file available in this environment. Read
    its instructions and give that path to the helper. Do not guess a stale path.
 2. Write a bounded context packet in `Tasks/<task-slug>/auto-review/context.md`:
-   original request; fixed task scope/exclusions and constraints; proposed
-   engineering design/tickets; relevant research findings/sources; absolute code
-   and canonical task pointers; specific technical questions. Include the active
+   original request; confirmed spec/criteria, fixed scope/exclusions and constraints;
+   applicable UI/source target; proposed engineering design/tickets; research evidence;
+   absolute code/task sections and actual Planning skill path; technical questions.
+   Include the active
    plan details or exact sections, not just links to a huge task history. This
    packet is a review snapshot, not another authoritative specification.
 3. Invoke `../scripts/plan_review.py` with the canonical task file, its recorded
@@ -50,7 +53,8 @@ Codex reviewer participates in engineering Planning only, not product scoping.
    cycling and escalate the precise blocker; model agreement is not evidence.
 5. The main agent decides when technical concerns are resolved or defensibly
    rejected and the plan is executable. Codex findings are advisory, not a
-   product-completeness score or an approval gate. Enter Build under auto authority.
+   product-completeness score or a permission verdict. Enter Build under auto authority
+   only after applicable user UI approval and the shared review/readiness requirements.
 
 Missing CLI/Ponytail/access, timeout, malformed output or a failed review run
 is not a successful review. Preserve artifacts and report the real blocker;
@@ -66,8 +70,11 @@ and validation. Routine failures do not need reviewer rounds. Revisit the task's
 Codex exchange only for a substantial technical design flaw; an unresolved
 product choice still belongs to the user. Keep the review thread/log internal.
 
-Stop at the prepared, validated candidate and begin one-case-at-a-time human UAT.
-Auto never grants user acceptance or pre-UAT shipping/merge/release/deployment,
-destructive-action or additional tool permissions. After actual acceptance,
-existing Shipping authority applies. Turning auto off restores normal gates for
-future transitions; it does not erase approvals already granted.
+Continue through the independent implementation review, agent-run runtime acceptance,
+in-scope repair/retest and commit/push/PR/check preparation. Use Shipping's final
+Test / Outcome / Notes report, tested running preview and PR to request explicit
+merge approval. Stop at that gate; passing checks, annotations and --auto do not
+authorize merging or enabling auto-merge. User UI approval remains separate.
+Auto grants no release/deployment, destructive-action or additional tool permission.
+Turning it off restores normal gates for future transitions without erasing prior
+explicit approvals. Keep technical review/repair progress internal.

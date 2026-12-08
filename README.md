@@ -34,9 +34,11 @@ Run `./verify.sh` at any time to check links, skills, and package versions. It w
 - `AGENTS.md` and `CHANGELOG.md`
 - Pi settings and model preferences
 - staged development workflow skills for todo capture, debugging, discussion,
-  planning, dependent implementation tickets, building, UAT, and shipping
+  planning, independent plan/build review, implementation tickets, agent acceptance,
+  and permission-gated shipping
 - Impeccable-backed UI planning: project design authority, installed UI SDK reuse,
-  mobile/desktop mockups browser-inspected and repaired before review
+  actual app-source previews on mobile/desktop, inspected before user UI approval;
+  Agentation feedback and a tested running preview in the final merge report
 - Pinned Impeccable and UI SDK guidance shared with Pi/Codex/shared agents;
   the installer archives superseded frontend-design outside skill discovery
 - `unslop` retained for explicit cleanup requests rather than another mandatory pass

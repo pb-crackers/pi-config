@@ -16,12 +16,17 @@ check_link() {
 check_link "$ROOT/AGENTS.md" "$AGENT_DIR/AGENTS.md"
 check_link "$ROOT/settings.json" "$AGENT_DIR/settings.json"
 check_link "$ROOT/themes/omarchy-system.json" "$AGENT_DIR/themes/omarchy-system.json"
-for skill in dev-workflow capture-todo debug-feature discuss-feature plan-feature ticket-feature build-feature uat-feature ship-feature prototype impeccable ui-sdk unslop supabase supabase-postgres-best-practices; do
+for skill in dev-workflow capture-todo debug-feature discuss-feature plan-feature ticket-feature build-feature uat-feature ship-feature prototype impeccable ui-sdk agentation unslop supabase supabase-postgres-best-practices; do
   check_link "$ROOT/skills/$skill" "$AGENT_DIR/skills/$skill"
   if ! grep -q '^name:' "$ROOT/skills/$skill/SKILL.md" || ! grep -q '^description:' "$ROOT/skills/$skill/SKILL.md"; then
     echo "FAIL: invalid skill metadata: $skill" >&2
     failed=1
   fi
+done
+
+for skill in prototype impeccable ui-sdk agentation; do
+  check_link "$ROOT/skills/$skill" "$HOME/.agents/skills/$skill"
+  check_link "$ROOT/skills/$skill" "${CODEX_HOME:-$HOME/.codex}/skills/$skill"
 done
 
 for directory in "$HOME/.agents/skills/frontend-design" "${CODEX_HOME:-$HOME/.codex}/skills/frontend-design" "$AGENT_DIR/skills/frontend-design"; do

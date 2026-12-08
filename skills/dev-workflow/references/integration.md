@@ -23,7 +23,8 @@ The parent owns authenticated fetches and integration in the task's worktree.
 Verify the owned worktree, feature branch and status first. Preserve task-owned
 changes using permitted local checkpoints when necessary; never auto-stash,
 discard, overwrite or commit unrelated work. Resolve an unsafe dirty-work
-dependency before integration. Do not change another checkout or local main.
+dependency before integration. Do not change another checkout or local main here;
+Shipping synchronizes local main safely after owned-worktree cleanup.
 While blocked by unsafe dirty work, preserve the current phase and record the
 blocker; resolving it does not revoke existing task authorization.
 
@@ -44,8 +45,8 @@ Run affected regression/integration checks and the required project gate against
 the combined candidate; rebuild/rerender where relevant. Record fetched target
 SHA, resulting candidate SHA plus any dirty diff/artifact identity, incoming
 impact, repairs and check results. A new source revision needs fresh validation,
-even when existing user acceptance can be retained below. For browser-visible
-changes, follow [browser/CI verification](browser-ci.md): run affected browser
+even when unaffected agent acceptance or recorded permissions remain applicable.
+For browser-visible changes, follow [browser/CI verification](browser-ci.md): run affected browser
 checks on this combined candidate with matching CI flags and realistic services;
 broaden coverage when shared flows or implementation boundaries change.
 Post-merge-only jobs do not supply pre-merge evidence. Refresh affected checks
@@ -60,33 +61,38 @@ that will automatically run against an incompatible schema.
 
 ## Acceptance after integration
 
-Initial UAT remains required. After acceptance, a newer target or source SHA
-alone does not revoke it or require shipping permission again.
+Agent-run runtime acceptance remains required. Evidence belongs to the tested
+candidate; a new SHA alone neither invalidates unaffected observations nor grants
+merge permission. Inspect the delta and affected behavior before retaining either.
 
-- For unrelated incoming changes, or mechanical/compatibility repairs preserving
-  accepted behavior, review the delta from the accepted candidate and record
-  why the accepted criteria, interactions and visual states remain satisfied,
-  with fresh evidence for affected paths. Retain the original acceptance and
-  record its applicability to the new candidate; do not invent new user approval.
-  Continue shipping automatically when all gates pass.
-- If integration or fixes change an accepted outcome, interaction or visual
-  state, or evidence cannot establish preservation, return the affected criteria
-  for focused user UAT after Build validation. Carry forward unaffected criteria
-  with evidence. A reported UAT failure requires new acceptance of the repaired
-  behavior; tests alone cannot approve it.
-- A new product/scope decision returns to Discussion. In-scope diagnosis, repair
-  and technical replanning never need a separate "may I fix/ship?" question.
+- For unrelated incoming changes or behavior-preserving compatibility repairs,
+  rerun affected checks and record why prior acceptance still applies. Refresh the
+  preview/candidate identity and evidence. Retain explicit merge authorization only
+  when its recorded scope covers the refreshed candidate; do not invent approval.
+- Changed behavior or uncertain preservation returns affected criteria to Build
+  validation and agent acceptance. Carry unaffected results with evidence. Material
+  changes invalidate affected implementation review. Do not ask the user to retest
+  ordinary repairs; disclose consequential in-scope adjustments in the final report.
+- A dropped requirement, materially different product behavior or material departure
+  from approved UI returns the affected decision to Discussion/Planning before
+  proceeding. Technical diagnosis/repair/replanning stays within existing authority.
+- Test success never authorizes merge. Before the first merge request, Shipping
+  presents the report, current tested preview and PR. If material changes occur
+  after merge approval, refresh that package and obtain applicable permission again.
+  Routine verified behavior-preserving refreshes may retain permission within scope.
 
 ## Final merge race
 
-Respect existing branch protection, required checks and configured merge queues.
-Verify actual required-check/queue enforcement under
-[browser/CI shipping rules](browser-ci.md); use gated auto-merge only when that
-enforcement validates the required combined candidate. Otherwise wait for all
-required checks and merge explicitly. Do not change repository policy
-as part of ordinary shipping. If the target advances while checks run, repeat
-integration and affected validation unless the configured queue validates the
-actual combined result. Without such enforcement, fetch immediately before
-merge and record that this is a best-effort freshness check, not an atomic
-guarantee. Do not retry indefinitely without progress; report a moving-target
-blocker if a stable validated candidate cannot be reached.
+Require explicit recorded merge permission for the actual candidate/scope before
+merging or enabling auto-merge. Respect branch protection, required checks and
+configured merge queues. Under [browser/CI rules](browser-ci.md), gated auto-merge
+is allowed only after that permission and enforced combined-candidate checks.
+Otherwise wait for all required checks and merge explicitly. Do not change
+repository policy as part of ordinary shipping.
+
+If the target advances, integrate and repeat affected validation/review/acceptance
+unless the configured queue validates the combined result. Refresh the report and
+preview if their evidence changes; apply permission rules above. Without enforced
+combined checks, fetch immediately before merge and record best-effort freshness,
+not an atomic guarantee. Stop fruitless moving-target retries with the precise
+blocker and next action; do not claim background progress.

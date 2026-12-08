@@ -72,7 +72,7 @@ class ReviewTests(unittest.TestCase):
             self.assertFalse(kwargs.get('shell', False))
             self.assertIn('PONYTAIL TEST', kwargs['input'])
             self.assertIn(str(self.task), kwargs['input'])
-            self.assertIn('not whether the product idea is complete', kwargs['input'])
+            self.assertIn((SCRIPT.parents[1] / 'references' / 'plan-review.md').read_text(), kwargs['input'])
         self.assertIn(payload, initial[1]['input'])
         self.assertFalse(marker.exists())
         self.assertTrue(Path(second['response']).is_file())

@@ -1,94 +1,81 @@
-# Conditional UI and device verification
+# UI and device verification
 
-Read the relevant sections during UI Discussion/Planning, Build and UAT. Non-UI
-work uses its actual artifact/service and checks. Existing project design and
-platform skills govern.
+Read applicable sections during Discussion/Planning, Build and agent acceptance.
+Non-UI work uses its actual artifact/service. Project design and platform skills govern.
 
-## Planning and mockups
+## Preview and approved target
 
-For interface impact, follow [UI planning](ui-planning.md): use exploratory HTML
-when needed in Discussion, then reuse/refine it in Planning. Deliver standalone
-interactive local HTML matching actual app components and the design system. Open them directly in the browser, check mobile and desktop layouts
-and important controls in the actual page/workflow context, including its shell,
-surrounding content and entry/result states. Reject isolated feature-control demos
-unless explicitly requested. Fix observed quirks, then provide HTML links for review.
-No mockup server.
+Follow [UI planning](ui-planning.md): preview the actual existing app in its isolated
+worktree, refine it across Discussion/Planning and obtain user approval for new/materially
+changed UI. Inspect mobile/desktop and important interactions before presenting. Do not
+substitute standalone HTML or an outline of the app when the actual app cannot start.
+Native work uses its actual runtime; for SwiftUI load swiftui-pro and platform/accessibility
+guidance. A browser rendering cannot prove native behavior.
 
-For SwiftUI, also load swiftui-pro and relevant platform/accessibility guidance;
-preserve native conventions. A browser mockup is not native-runtime proof.
+Before Build edits, read the current spec and assigned [UI contract](records.md#approved-ui-records),
+including exact approved app-source identity and simulation limits. Reconcile stale or
+conflicting instructions. Extend the same UI using mapped components, SDK behavior and
+tokens; replace fixtures/simulated actions with planned functionality. Do not ship mock
+controls or reviewer tooling as customer features.
 
-## Build craft and runtime checks
+## Runtime acceptance and repairs
 
-Before editing UI, read the current spec, assigned [UI contract](records.md#approved-ui-records)
-and exact approved HTML revision. Reconcile stale or conflicting instructions before
-implementation. Use the mapped production components, SDK behavior and tokens. Replace simulated actions and fixture data
-with the planned functionality; do not ship mock controls as production components.
+Compare the actual running candidate against the approved UI at recorded mobile/desktop
+sizes and interactive states. Verify hierarchy, spacing/density, composition, brand assets,
+actions, copy and control details. Test behavior as well as appearance: matching an approved
+preview is not proof the feature works. Static review and functional tests alone do not
+establish visual fidelity.
 
-Before UAT, compare the running feature with the approved HTML and UI contract
-at the recorded mobile/desktop sizes and states. Preserve the agreed craft,
-character, actions and outcomes, including hierarchy, spacing/density, composition,
-brand elements and control details.
+Review the complete interaction for repeated meaning, extra headings, filler and implementation
+commentary. Check messages/controls/screens against agreed actions, outcomes and disclosures.
+Exercise consequential failures: automatic handling, accurate primary outcomes, planned fallback
+and absence of unintended interruptions or disclosures. Add focused regression checks when
+internal activity might leak or obstruct the primary action. Backend branches do not each
+justify a UI state.
 
-Review the complete interaction's copy and behavior. Remove repeated meaning,
-unnecessary headings and implementation commentary. Challenge added messages,
-controls and screens against the agreed actions, outcomes and explicit presentation
-decisions in the current spec. Handle engineering failures as planned; they do not
-automatically justify new UI. Visual similarity to a mockup alone does not establish
-that an interaction belongs.
+Repair in-scope discrepancies silently and repeat affected checks under existing authority.
+Material design departures return only the affected decision for user approval, not a fresh
+permission request for the whole Build. Record consequential behavior adjustments for the final
+report. Do not lower criteria or import a design tool's extra gates, scope, dependencies or
+render/retry budgets. Unslop is available for explicit cleanup, not another mandatory craft
+pass. Unobserved rendering or blocked access remains unverified.
 
-Exercise consequential failure paths. Verify automatic handling, the agreed
-fallback, accurate reporting of primary outcomes, and absence of unintended
-interruptions or disclosures. Add focused behavioral checks where regressions
-could expose internal activity or obstruct the primary action.
+## iOS runtime and review continuity
 
-Fix in-scope defects and repeat affected checks; functional tests alone do not
-establish design fidelity. Routine technical/visual repairs remain autonomous. A material design departure
-returns only the affected decision to Planning/Discussion under existing authority,
-without reopening approval for the entire Build or each ticket.
+1. Create a fresh task-owned simulator using xcrun simctl with required runtime/device and
+   a task-specific name. Record UUID/ownership; never borrow a shared/pre-existing simulator.
+2. Load xcode-device-interaction. If Xcode MCP is available, start a workspace-backed session
+   targeting that UUID and verify the returned identity before install/interaction. Fresh-build
+   current source and install/launch through DeviceInteractionInstallAndRun; repeat after source
+   changes. Otherwise use supported project build/install/interaction tools and record unchecked
+   behavior. No tool fallback grants new permission.
+3. Configure appearance, text size, accessibility, location/orientation as applicable. Use existing
+   launch arguments, fixtures/seeds, automation or normal paths. Do not change product behavior
+   merely to stage a test; reusable seed infrastructure needs its own approved scope.
+4. Exercise agreed success/failure scenarios using current hierarchy hit points, screenshots,
+   app state and logs. Preserve evidence outside temporary interaction sessions. Compare with the
+   approved native preview and repeat affected checks after repairs.
+5. Keep the verified candidate available on the owned device for the final merge-review window.
+   Record workspace/scheme, source/artifact, UUID, environment, start state and entry instructions.
+   Expose the device through Simulator/Device Hub when available. Close idle interaction sessions
+   and verify the app remains open; relaunch the same candidate/state if closure stops it.
 
-Existing Build authority covers technical/visual repairs; do not import a design
-tool's extra approval/stop gates, asset generation, dependencies, redesign or
-agent-tool exposure into the task. Its retry/render limits never lower required
-verification. Keep the main agent's silent Build loop and human UAT unchanged.
-Unslop remains available for an explicit cleanup request, not a second mandatory
-and potentially conflicting craft pass. Never call unobserved renders verified.
+Reuse the recorded task-owned simulator when valid. Rebuild/reinstall changed source, retaining
+attempt/candidate history. Restore test conditions through supported tools or normal paths. A stale
+candidate/device returns to Build preparation; never substitute another task's device or call an
+old render current. If a replacement is needed, preserve evidence and clean only the obsolete
+owned device before recording its fresh replacement.
 
-For every iOS UI change:
-1. Create a fresh task-owned simulator with `xcrun simctl`, required device/runtime
-   and a task-specific name. Record UUID and creation ownership; never use a shared
-   or pre-existing simulator. Worktrees do not isolate devices or runtime data.
-2. Load `xcode-device-interaction`. When Xcode MCP is available, start a workspace-
-   backed session targeting that exact UUID and verify the returned UUID before
-   install/interaction. Fresh-build current source and install/launch using
-   `DeviceInteractionInstallAndRun`; repeat after source changes. If unavailable
-   or authorization declined, use the project's available build/install and
-   interaction surface and record fallback/unchecked behavior.
-3. Configure appearance, text size, accessibility, location and orientation as
-   applicable. Prepare data via existing launch arguments/env, fixtures/debug
-   seeds, UI automation or the normal path. Never alter product behavior merely
-   to force a test state. Reusable seed support needs separate approved scope.
-4. Exercise success/failure flows; use current hierarchy hit points, screenshots,
-   app state and logs. Compare required states with mockups and repeat checks
-   after meaningful corrections. Preserve evidence outside temporary sessions.
-5. Prepare the first UAT state and expose the dedicated device in Simulator or
-   Device Hub when available. Close idle MCP interaction sessions and verify the
-   app stays open; relaunch the same candidate/state if session closure stops it.
-   Keep the simulator for user UAT, not cleanup at normal Build handoff.
+## Final review and cleanup
 
-## UAT device continuity and cleanup
+Before requesting merge approval, verify the live local URL or native equivalent opens the
+relevant starting page/state and matches the tested PR candidate. Provide setup instructions
+without credentials in records. Keep required app servers/devices available while the user reviews;
+agent acceptance passing is not a reason to remove the preview. Track command, port/process or
+UUID, worktree, source identity, environment and recovery setup under record rules.
 
-Confirm Build recorded workspace/scheme, candidate, UUID/ownership, environment,
-state setup and visual evidence. Reuse its dedicated simulator and candidate.
-If interaction is needed, load the device skill and target the recorded UUID.
-Restore conditions/state through supported tools or the normal user path; do not
-change product code to stage UAT. A closed interaction session alone is not stale.
-A stale artifact or missing device returns to Build for preparation, validated
-fresh candidate and fresh task-owned simulator; never substitute a shared device.
-
-Keep the app available across individual UAT cases and recorded failures. Close
-idle interaction sessions. At acceptance, or after failure review before edits/
-rebuild, end remaining sessions and shut down/delete only the task-created
-simulator by recorded UUID with `xcrun simctl`; record cleanup. If Build ends
-without a UAT handoff, perform the same owned-device cleanup. Never delete a
-shared/pre-existing device. If cleanup fails, report/retry and do not advance
-to Shipping or a new Build with that failed cleanup unresolved.
+After review/merge, cancellation or a genuine abandoned run, stop/delete only task-owned resources
+that nothing still needs, preserving evidence first. For iOS, end remaining sessions and shut down/
+delete only recorded owned UUIDs. Never delete shared/pre-existing devices or kill another task's
+server. Record failed cleanup and pending actions explicitly. Do not block an in-scope repair merely
+because the still-needed review preview remains open; coordinate exclusive runtime ownership.

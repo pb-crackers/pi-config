@@ -9,8 +9,9 @@ description: >
 
 Follow dev-workflow's preflight, records and authority rules. Require an executable
 task in planning; read its current confirmed product spec, applicable RCA, decisions,
-criteria, existing mockups, relevant code/diff and project conventions. Planning
-changes the spec and mockups, not production code. Use prototype for bounded experiments.
+criteria, existing app preview, relevant code/diff and project conventions. Planning
+engineers the spec and may edit bounded app UI source for review under shared UI
+rules; no full backend implementation or live-data changes to stage a preview.
 
 ## Investigate the approach
 
@@ -31,11 +32,14 @@ that limitation.
   it mechanically.
 
 Synthesize findings into one approach with evidence: what exists, what to reuse,
-change or create, why it fits, and pitfalls/mitigations. Where consequential, establish
-expected workload/concurrency, acceptable latency and cost constraints; distinguish
-verified facts from assumptions and resolve choices affecting the product with the user.
-Resolve conflicting findings and blocking unknowns internally or through focused experiments. Do not leave
-consequential engineering design for the Build subagent to invent.
+change or create, why it fits, and pitfalls/mitigations. Connect consequential choices
+and resulting limits to confirmed expectations or explicit discretion. Investigate
+actual service constraints; separate facts, hypotheses and unresolved user choices.
+Where usage, timing, data handling, dependencies or operating costs could change the
+architecture, surface the implication in concrete scenarios and resolve it before
+choosing. Do not silently impose a restrictive default. Resolve factual conflicts
+internally or through focused experiments; consequential missing expectations return
+to Discussion. Do not leave consequential design for Build to invent.
 
 ## Design recovery and reconcile the experience
 
@@ -55,6 +59,14 @@ before adding UI. A new interaction needs a concrete user decision, correction,
 consequential outcome or necessary disclosure; a failed request alone does not justify
 it. Preserve data and accurate outcomes: do not conceal failed primary actions,
 uncertain results, data loss or material consequences.
+
+Start operational planning with what must remain healthy and which failures or
+degradation require action. Distinguish automatic recovery, diagnostic records and
+human alerts. Where consequential, confirm urgency/operating expectations, then plan
+the simplest existing signals, thresholds, destination/owner, correlation context,
+noise control and failure-path verification. Logs alone do not deliver an alert.
+Protect sensitive data; do not invent an alert platform or operational UI. Small
+changes may need no new diagnostics; missing infrastructure/ownership is explicit.
 
 Explain meaningful technical alternatives and tradeoffs in chat for co-engineering.
 If research changes intended behavior or exposes a consequential product choice,
@@ -89,19 +101,15 @@ validation before UAT/merge. Plan known dependencies; do not predict future merg
 
 ## Reconcile the UI and implementation
 
-For interface impact, use ../dev-workflow/references/ui-verification.md and its UI-planning
-reference. Reuse/refine the Discussion HTML and agreed direction; if absent, create
-contextual interactive local HTML. Delegate coherent UI design and mockup work to a
-design subagent with the confirmed experience, distinct customer presentations,
-internal-only behavior, app design system, assets, engineering constraints and applicable
-design skills—not an unfiltered backend state inventory. Use the documented inline
-fallback when subagents are unavailable.
-
-The parent agent reconciles research and design findings into one engineering plan,
-resolves conflicting recommendations and creates the tickets. Reconcile component/SDK
-choices, interactions and responsive behavior with engineering before final tickets.
-Browser-check and correct mobile/desktop mockups before presentation. Preserve the exact proposed HTML revision and component mapping
-in the existing UI contract. UI and engineering form one plan with one approval.
+For interface impact, follow ../dev-workflow/references/ui-planning.md and
+ui-verification.md. Use a bounded design subagent with current spec, agreed customer
+presentations/internal-only handling, actual app components/SDK, assets, engineering
+constraints and existing preview. Refine the real app in the owned worktree; no
+reconstructed shell or default HTML-only handoff. The parent reconciles returned
+design with engineering and tickets. Inspect mobile/desktop before presentation;
+record exact source/snapshot, route/setup, component mapping and simulation limits
+in the UI contract. Obtain explicit user UI approval, including in --auto, for new
+or materially changed UI. A URL or resolved annotation alone is not approval.
 
 ## Tickets, checks and Build readiness
 
@@ -116,8 +124,10 @@ and absence of unwanted interactions/disclosures. For consequential failures, ve
 applicable bounded retries, safe replay, preserved data, exhausted-recovery behavior
 and accurate customer outcomes—not just the presence of an error message. Link these
 decisions/checks into affected tickets so Build implements rather than invents recovery.
-Define commands, fixtures/environments, regression/integration checks and human UAT
-cases with stable IDs, setup, actions and expected results. For browser-visible changes,
+Define commands, fixtures/environments and regression/integration checks. Plan agent
+acceptance cases with stable IDs, setup, actions, expected observable outcomes and
+the supported runtime tools/access needed. Resolve foreseeable testing dependencies
+up front; include mobile/desktop and consequential recovery where relevant. For browser-visible changes,
 follow ../dev-workflow/references/browser-ci.md for flows, CI-equivalent setup and coverage.
 Tests verify the spec, not merely reproduce the implementation's choices.
 
@@ -126,10 +136,20 @@ replace superseded active decisions while retaining history. Resolve blocking qu
 label nonblocking assumptions and how they will be verified. A fresh implementer must
 be able to build and validate without reconstructing chat or inventing behavior.
 
-Present the engineering approach, UI, ticket breakdown, risks and rollout implications
-for normal plan approval; on approval set approved and continue to Build. Corrections
-remain planning. Recorded --auto and in-scope technical Build recovery use existing
-authority. For initial auto Build, complete ../dev-workflow/references/auto.md's task-specific
-Codex/Ponytail engineering review; failed/missing review blocks that path. Revisit it
-for substantial design flaws, not routine fixes. Neither path skips readiness checks
-or represents an internal revision as newly user-reviewed.
+## Independent review, then approval
+
+Before presenting the completed plan, delegate a fresh read-only subagent under
+../dev-workflow/references/plan-review.md. Give it the original request, confirmed
+spec/decisions/exclusions, UI target, engineering plan/tickets, relevant code/research
+and this Planning skill's requirements via exact paths/sections. Inspect findings,
+correct supported gaps or record evidence-backed dispositions, then obtain focused
+follow-up on unresolved/material corrections. Revisit after substantial revisions,
+not every routine fix. Missing review is an unmet check, never a fabricated pass.
+Use the same review contract in --auto via its existing task-specific Codex helper;
+do not perform duplicate reviews. Reviewer agreement is not evidence or approval.
+
+Present the reconciled engineering approach, UI, tickets, risks, operating implications
+and review outcome for normal plan approval. Approval authorizes in-scope Build,
+agent acceptance and PR preparation, not merge. Set approved and continue to Build;
+corrections remain planning. Recorded --auto and technical Build recovery retain
+their bounded authority; neither skips readiness/review or supplies user UI approval.

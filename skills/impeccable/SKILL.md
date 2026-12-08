@@ -20,20 +20,24 @@ identity, controls and copy policy. Missing DESIGN.md alone never means greenfie
 Do not create a competing system when equivalent project guidance already exists.
 
 When called from dev-workflow, follow ../dev-workflow/references/ui-planning.md.
-A design worker makes the bounded mockup and returns evidence, not product scope
-or permission verdicts. Engineering and UI reconcile before final tickets. Use
-existing installed UI SDK controls/docs where applicable, not hand-built substitutes.
-Workflow mockups must be standalone interactive local HTML files, matching the
-app's actual components and styling within its real page/workflow context. Show
-the relevant shell, surrounding content and entry/result states; isolated controls
-are appropriate only when explicitly requested. Check both mobile and desktop directly in
-the browser before presenting the HTML links. Do not start a mockup server.
+A design subagent makes the bounded app-native preview and returns evidence,
+not product scope or permission verdicts. Engineering and UI reconcile before final
+tickets. Use actual app source, installed UI SDK components/docs and the project design
+system; do not rebuild an existing application's shell as standalone HTML. Bounded
+UI-source edits and an owned local dev server are allowed during Discussion/Planning.
+Use fixtures for unfinished behavior without live side effects. Check mobile/desktop
+and meaningful interactions before presenting the actual app entry link for user UI
+approval. Record exact source identity, setup and simulation limits in the UI contract.
+Native apps use their actual platform preview. Standalone HTML is for new apps or an
+explicit throwaway experiment, not a fallback for an existing app that cannot run.
 These workflow requirements override upstream mockup delivery instructions.
 
 The parent workflow owns discussion, plan approval, Build/UAT and stopping points.
 Do not introduce upstream workshops, staged asset/comp approval gates, extra
-interviews, mandatory PRODUCT.md, hooks/live overlays or unrelated setup/repair
-as side effects. Within the assignment, apply the workflow's craft and character
+interviews, mandatory PRODUCT.md, hooks or unrelated setup/repair
+as side effects. Agentation feedback follows ../agentation/SKILL.md when requested
+or part of the approved UI workflow; do not start Impeccable Live automatically.
+Within the assignment, apply the workflow's craft and character
 passes: layout/typeset/adapt, critique, clarify and polish/harden; use bolder/delight
 when appropriate for missed brand expression. Preserve the product's visual
 vocabulary and existing workflow authority.

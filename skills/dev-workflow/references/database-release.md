@@ -9,7 +9,9 @@ release order and recovery links, not a second migration ledger or secret store.
 
 ## Authority and Planning
 
-Approved Build includes isolated implementation, diagnosis and testing. Unmerged
+Approved Planning/Build includes isolated implementation, diagnosis and agent
+acceptance testing, not merge permission. Explicit user merge approval is separate.
+Unmerged
 SQL stays on disposable local databases or isolated previews, never shared
 staging/production. Merge permission does not grant shared database writes,
 release/deploy-guard changes, destructive recovery or deployment. Honor existing

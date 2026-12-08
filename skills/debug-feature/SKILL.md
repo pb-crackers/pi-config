@@ -7,7 +7,7 @@ description: >
 
 # Debug Feature
 
-Identify the entry: reported bug (including routed UAT failures) or Build recovery.
+Identify the entry: user-reported bug or internal Build/agent-acceptance recovery.
 Read the symptom, current spec/expected behavior, actual candidate, relevant tickets
 and previous attempts. Follow ../dev-workflow/references/records.md; preserve the
 task/report identity and matching queue. Selected standalone bugs expand into
@@ -42,7 +42,7 @@ Do not commit during diagnosis.
   intended correction and boundaries. Continue through Planning/tickets → Build →
   UAT, carrying evidence forward and reusing settled behavior. This is the normal
   bug-fix workflow, not a separate fix-permission ceremony.
-- **Build recovery:** return a bounded correction to Build. Technical design flaws
+- **Build/agent-acceptance recovery:** return a bounded correction to Build. Technical design flaws
   use Planning to revise affected contracts/tickets/checks, then resume Build under
   existing authority without a progress handoff or new approval request. Only an
   unresolved product/scope decision returns to Discussion.
@@ -54,5 +54,7 @@ Do not commit during diagnosis.
 Before continuing, update Current state with the route, findings and next action.
 Reconcile affected spec sections, tickets, subagent assignments and checks when the
 correction changes their instructions. Build reruns the original scenario and
-relevant dependent checks. Reported UAT failures need focused user retesting;
-agent checks cannot accept them on the user's behalf.
+relevant dependent checks, refreshes material implementation-review evidence and
+continues to agent acceptance. Preserve user reports verbatim; verify repairs in the
+actual app without requiring the user to run tests. New/material UI and product
+choices still need approval, and no test outcome grants merge authority.
