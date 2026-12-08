@@ -105,32 +105,42 @@ was implemented. Resume entries point to that spec rather than restating it.
 
 ## Approved UI records
 
-For UI work, keep one `## UI contract` in the canonical task. For a large contract,
-that section may link to `Tasks/<task-slug>/ui.md` as its single authoritative
-body; do not require another document or duplicate the project design system.
-Record the applicable approval/auto authority and target revision, including:
+Keep one `## UI contract` in the canonical task. A large body may live at
+`Tasks/<task-slug>/ui.md` linked as its single authority; no extra mandatory doc
+or duplicate project design system. Record actual UI approval separately from
+plan approval, agent acceptance and merge permission. Include:
 
-- Local HTML entry files and exact preserved HTML/CSS/JavaScript/assets revision:
-  commit plus any necessary preserved dirty snapshot.
-- Host page/route, representative surrounding shell/content and entry/result
-  states needed to review the feature in context.
-- Checked mobile/desktop viewport and input setups, relevant interactive states,
-  observed results and simulation limits.
-- Actual app wrapper paths, SDK version/primitives/props, design tokens and
-  interaction/responsive rules (including focus, save/cancel and presentation).
-- Craft decisions: hierarchy, spacing/density and responsive composition.
-- Character decisions: which existing brand elements are used and where; keep
-  concise craft/character check results, corrections and any remaining limits here.
-- Agreed user actions and outcomes, necessary visible states/copy, and
-  consequential internal fallbacks or information that must remain internal.
-  Link the engineering explanation; do not turn it into product copy. Record
-  simulation and fidelity limits.
+- Approved app-source revision plus preserved dirty snapshot/assets, approval
+  source and scope. A running URL alone is not an immutable approved target.
+- Actual host route, shell/content, entry/result interactions, component/wrapper
+  paths, SDK version/props, tokens and responsive/focus/save/cancel rules.
+- Mobile/desktop viewport/input setups, observed interactions and limits; agreed
+  hierarchy, spacing/density, composition and deliberate brand/character choices.
+- Agreed user actions/outcomes and necessary visible copy/states; link internal
+  recovery/detection contracts rather than turning them into product copy.
+- Simulation/fixture limits and what Build must replace. Preserve the actual app
+  implementation through Build; standalone HTML is only a scoped fallback under
+  [UI planning](ui-planning.md), not a substitute for an unavailable existing app.
+- Review entry URL or native equivalent, setup without secrets and owned process/
+  device/port/command/worktree. Verify the served candidate and keep a supported
+  persistent preview available through the review window. Record failures honestly;
+  do not claim a stopped process is running or expose it publicly without authority.
 
-Keep the approved HTML and supporting files stable after approval. A changed
-preview is not a new approved target; preserve prior revisions and record what supersedes them under
-the existing authority. Tickets link only their precise screens/states, mappings
-and parity checks. Build subagents load those links before editing; do not require
-every subagent to ingest unrelated screens or the whole design archive.
+Preserve approved source snapshots when iterating and record what supersedes them
+under applicable authority. Material UI changes need user approval; resolving
+Agentation notes is not whole-design approval. Tickets/subagents load precise
+assigned sections and real app/source context, not unrelated screens or archives.
+
+## Independent review records
+
+Keep plan-review and implementation-review evidence in existing task/ticket
+sections, with links to any detailed artifacts; no separate review report is
+mandatory. Record reviewer/run identity and assignment, authoritative spec/ticket/
+UI sections and candidate/base/dirty-snapshot identity, concrete findings with
+evidence/impact, parent disposition and correction/check/follow-up results.
+Superseded evidence stays historical. Material plan/code changes invalidate the
+affected review; a successful reviewer response alone proves neither runtime
+acceptance nor UI/merge permission. Missing review stays unmet, not fabricated.
 
 ## Database and release records
 
@@ -296,7 +306,8 @@ Create `bugs-log.md` with this table when first needed (or requested explicitly)
 | --- | --- | --- | --- | --- | --- |
 ```
 
-Only after required user acceptance, confirmed merge and any required rollout,
+Only after required agent acceptance, explicitly authorized confirmed merge and
+any required rollout,
 move a standalone bug's row from `bugs.md` into this log. Retain its priority, summary, reported date and
 canonical task link; add the actual resolved date and PR when available. Set
 the task to `done`, record `Resolved: YYYY-MM-DD` and the PR/completion evidence,
@@ -350,36 +361,66 @@ archives until their size or a requested workflow actually warrants it.
 
 ## Candidate-specific UAT records
 
-Adapt the resumable one-case-at-a-time pattern from
-[GSD UAT](https://github.com/pb-crackers/gsd-nitty-gritty/blob/979843c0befc1de28a124a358abb8ad4de4cd4b6/templates/UAT.md)
-to Obsidian and explicit user results; do not inherit automatic document commits.
-
-Link the task's UAT record at `Tasks/<task-slug>/uat.md`; do not put test results
-in queue rows. Planning defines case IDs, requirement links, setup, actions and
-expected results. Build prepares the actual candidate and checks. UAT persists
-responses one case at a time under `uat-feature`; no implicit Git commit is needed.
-The canonical task retains the link, acceptance and eventual shipping evidence.
+Keep `Tasks/<task-slug>/uat.md` for resumable agent acceptance, linked from the
+canonical task. Planning defines stable case IDs, requirement links, setup/actions
+and expected outcomes; Build prepares the candidate and evidence. The agent runs
+the actual browser/device/service scenarios and persists observations under
+`uat-feature`. The former [GSD UAT](https://github.com/pb-crackers/gsd-nitty-gritty/blob/979843c0befc1de28a124a358abb8ad4de4cd4b6/templates/UAT.md)
+pattern supplies durable history, not a requirement for manual user testing or
+implicit document commits.
 
 A compact record contains:
-- Session state: `testing`, `review`, `awaiting-retest`, or `accepted`; active/next
-  case; started/updated dates; source/dirty diff, integrated target and artifact ID.
-- Case index: stable ID, feature/requirement, expected-result summary, latest
-  result and tested candidate. Details/setup/steps live once under each case.
-- Results: `pending`, `approved`, `failed`, `blocked`, `skipped`; user response
-  verbatim, evidence and reason where relevant. Empty/ambiguous input is not pass.
-- Failure review: agreed short correction/Debug/new-requirement route, linked
-  task/ticket/RCA when appropriate, affected retest scope and user decisions.
-- Attempt history: candidate, result, feedback and fix/retest evidence. Preserve
-  prior failures and approvals instead of overwriting their history.
+- Session state: `testing`, `review`, `awaiting-retest` or `accepted`; active/next
+  case, dates, source/dirty snapshot, integrated target, artifact and environment.
+- Case index: stable ID, criterion/feature, expected-result summary, latest result
+  and tested candidate. Setup/steps live once under each case.
+- Results: `pending`, `passed`, `failed`, `blocked`, `skipped`; actual observations,
+  evidence, commands/tool interactions and limitations. Test assertions or mocks
+  alone are not evidence of the actual app's end-to-end behavior.
+- Repair history: failed attempts, diagnosis, linked tickets/RCA, corrections,
+  before/after behavior, why it changed and affected retest/review results.
+- Product decisions: explicit user-approved scope/UI changes or waivers, with
+  criteria/authority identified. Never silently drop a required failing case.
 
-Resume the active case against its recorded candidate. On rebuild, record a new
-candidate and reset only failed/affected cases to pending. Retain other acceptance
-only with the integration reference's applicability evidence, not merely because
-a case passed once. A diagnosed/fixed issue is not user-approved until retested.
-Session `accepted` requires all required cases approved or explicit recorded
-user scope adjustment; blocked/skipped/pending/failed never silently become pass.
-UAT session state is separate from the task's workflow phase. Keep task
-`awaiting-uat` during testing/review; repair routing updates its actual phase.
+Resume against the recorded candidate. On rebuild reset failed/affected cases and
+retain unaffected results only with [integration applicability](integration.md)
+evidence. Preserve prior failures and real historical human results; never relabel
+old approvals as agent observations or overwrite quoted user bug reports.
+Session `accepted` means required cases passed under the current agreed scope;
+blocked/skipped/pending/failed never silently count as passing. It grants no UI
+approval or merge permission. Keep task `awaiting-uat` during acceptance; technical
+repair routing records the actual Build/Debug/Planning phase. No default request
+for the user to test or approve each case.
+
+## Merge-review handoff and authority
+
+Record UI approval, plan approval/delegated execution, agent acceptance and explicit
+merge permission separately with source/scope and candidate identity. Plan approval
+covers in-scope implementation, acceptance and commit/push/PR/check preparation;
+it does not authorize merge or deployment. Legacy `approved-to-ship`, completed
+tickets, --auto and annotation resolution cannot grant missing merge permission.
+
+After acceptance, Shipping prepares the PR/gates/risk assessment and presents:
+
+| Test | Outcome | Notes |
+| --- | --- | --- |
+| Actual scenario | Passed / Failed / Blocked / Not run | Observations, repairs, evidence/limits |
+
+Include PR link and merge request, tested local app entry URL at the relevant page
+(or actual native/non-UI equivalent), setup without secrets, candidate identity,
+review outcome, material functionality adjustments and limits/risk. Keep preview,
+report and PR aligned and preserve the review target until no longer needed.
+Set `awaiting-merge` with the exact wait: user permission, required check or blocker.
+Do not call a failing/blocked candidate merge-ready or enable auto-merge while
+permission is pending. The final user package replaces routine Build/QA updates.
+
+Record permission and its applicable candidate/scope before merge. Routine verified
+behavior-preserving refreshes may retain it within scope; material changes require
+an updated package and applicable permission. After merge, record real merged SHA,
+post-merge check/release outcomes, owned-resource/worktree cleanup and verified
+local-main/remote-main equality or a preserved sync blocker. Passing acceptance or
+merge alone does not complete required Shipping follow-through. Do not bulk-migrate
+historical tasks or infer missing historical authority.
 
 ## Scoped migration and offline work
 

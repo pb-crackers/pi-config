@@ -45,10 +45,11 @@ acceptance-retention rules to fixes; no new routine fix permission.
 ## Shipping watch and post-merge
 
 Discover required project checks and inspect actual branch/ruleset/queue
-configuration; green fast checks, a mergeable label or merely requesting checks
-is not enforcement. Unknown enforcement is not verified enforcement. Use gated
-auto-merge only when required checks are enforced and the combined candidate is
-validated; otherwise wait, verify every required check and merge explicitly.
+configuration; green fast checks, a mergeable label or requesting checks is not
+enforcement. Unknown enforcement is not verified enforcement. Prepare checks before
+requesting merge permission. Never merge or enable auto-merge until explicit user
+permission covers the candidate/scope. Then use gated auto-merge only with enforced
+combined-candidate checks; otherwise verify required checks and merge explicitly.
 Never bypass checks, force a merge, or treat missing/pending/cancelled or
 unexpectedly skipped checks as passing. Apply documented applicability rules.
 
@@ -62,16 +63,18 @@ check, not an atomic guarantee. Do not silently change repository protection.
 If the session cannot continue watching, persist PR/head, target, run/check
 status, time last observed, blocker and exact next action in the existing task.
 Report the actual stop; never claim background monitoring. Pending pre-merge
-work uses `awaiting-merge`. No per-check/ticket progress messages are required.
+work uses `awaiting-merge`; distinguish awaiting user merge permission from a check
+or other blocker. Preserve the tested preview and exact next action. No routine
+per-check/ticket messages or separate manual-UAT handoff are required.
 
 After merge, verify the actual merge SHA and watch applicable main checks and
 deployment runs separately for that revision. A staging deploy cannot override
 red browser CI. Investigate red results and repair task-caused regressions under
 existing authority; record unrelated failures as linked follow-up rather than
 silently expanding scope. Keep production promotion blocked until applicable
-failures are resolved. Preserve UAT rules for changed behavior and use project hotfix/PR
-procedures, never bypass the same gates. If fixes need further user decisions
-or release permission, record that boundary; do not infer production authority.
+failures are resolved. Repeat agent acceptance for affected behavior and use project
+hotfix/PR procedures, including applicable explicit merge permission; never bypass
+gates. If fixes need further user decisions or release permission, record that boundary; do not infer production authority.
 During an active post-merge repair, record its actual Build/Debug phase and
 repair branch/PR while preserving the original merge history; `awaiting-merge`
 applies only to an unmerged PR. If observation must pause, retain exact pending
