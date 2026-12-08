@@ -1,16 +1,19 @@
 ---
 name: ship-feature
 description: >
-  Ship an accepted task through required checks, push/PR/merge, completion records
-  and owned-worktree cleanup without asking again for shipping permission.
+  Prepare an agent-tested task for merge review with results and a running preview;
+  merge only with explicit user approval, then complete checks and cleanup.
 ---
 
 # Ship Feature
 
-Require recorded UAT acceptance and approved-to-ship, shipping or awaiting-merge.
-Read the current spec, accepted candidate, final diff and recorded release obligations.
-Acceptance grants commit/push/PR/merge authority, not separate deployment or shared
-service/database mutation authority.
+Require recorded agent acceptance and shipping/awaiting-merge (or legacy
+approved-to-ship with verified evidence). Read the current spec, accepted candidate,
+approved UI, final diff and release obligations. Plan approval covers in-scope
+commit/push/PR/check preparation. Test success/status never grants merge permission;
+verify explicit applicable user authority before merging. Deployment and shared
+service/database writes remain separately authorized. Check automation before push
+or PR creation; do not trigger unauthorized merge/deployment indirectly.
 
 Follow ../dev-workflow/references/integration.md for current-target integration,
 acceptance applicability, final freshness and configured checks/queues. Use
@@ -35,30 +38,59 @@ does not authorize shared SQL, deploy-guard changes or deployment.
    New product decisions return to Discussion. Keep spec, tickets and checks coherent.
    A changed source revision or main alone does not require renewed fix permission.
 
-## Assess risk and merge
+## Prepare the final review package
 
-After current-target integration and checks, assess the actual candidate against
-approved scope, affected behavior/dependencies and sensitive paths, verification
-gaps, failure detection and recovery cost. Compare planned assumptions with the
-final diff and evidence; record candidate/target revisions, a concise low/medium/high
-assessment with reasons and material unknowns in the task/PR. Scale evidence to
-impact; small changes need no new monitoring. Passing tests alone is not a risk assessment.
+After current-target integration and checks, assess scope alignment, affected
+behavior/dependencies and sensitive paths, verification gaps, failure detection
+and recovery cost. Compare actual diff/evidence with plan assumptions; record
+candidate/target and a concise low/medium/high assessment with reasons and unknowns.
+Scale evidence to impact; small changes need no new monitoring. Fix supported
+in-scope findings through Build and refresh affected review/acceptance evidence.
 
-Fix actionable in-scope findings through Build and refresh affected evidence and
-the assessment. A risk rating introduces no approval gate; unresolved decisions
-and unmet required checks still block merge. Apply acceptance rules to behavior
-changes and respect separate release authority.
+Verify the actual tested app is running from the PR candidate, including preserved
+dirty-state identity where relevant. Before claiming merge-ready, commit all
+shipping changes and ensure tests/preview still represent that committed candidate.
+Check the entry URL/state immediately before handoff. Follow UI/working-copy rules
+for owned process/device, port, command, reproducible setup and persistence through
+review. Native/non-UI work supplies the actual artifact/inspection entry instead of
+a fictional browser link. Do not substitute a reconstructed HTML mockup for an app.
 
-When gates, risk findings and target-freshness requirements are satisfied, merge
-without asking again. Respect combined-result checks/queues; refresh evidence
-when candidate/target changes. If blocked, record awaiting-merge and the exact
-blocker/next action; do not claim merge or unobserved background progress.
+Present one concise package, not intermediate updates:
+- PR link, candidate identity and explicit request for merge approval.
+- Working local preview link at the relevant starting page, with needed setup and
+  simulation/coverage limits, no secrets. Localhost is not automatically reachable
+  from a phone/remote device; verify the actual review context without public exposure.
+- Actual acceptance results in this form, with durable evidence linked as needed:
+
+  | Test | Outcome | Notes |
+  | --- | --- | --- |
+  | Specific scenario | Passed / Failed / Blocked / Not run | Observation, repaired failure or limitation |
+
+- Consequential in-scope behavior adjustments: planned versus actual behavior,
+  reason and affected verification; do not bury these in test notes.
+- Independent plan/build review outcome, remaining limits, risk and release obligations.
+
+Set awaiting-merge, recording whether waiting for user permission or another gate.
+Keep the preview available while the user reviews. Do not enable auto-merge or merge
+without explicit authority. Required failed/unverified checks block readiness; report
+the real blocker instead of claiming all done or asking the user to execute UAT.
+
+## Merge after approval
+
+Record approval source, scope and candidate. Fetch and satisfy integration/freshness,
+required checks and combined-result queue rules immediately before merging. Verified
+behavior-preserving refreshes may retain permission within its actual scope; material
+changes require a refreshed report and approval. A new source SHA alone does not
+require another fix permit. No gate/risk rating can grant missing permission.
+Once authorized and gates pass, merge and continue closeout without another prompt.
+If blocked, preserve candidate/evidence/preview and the precise next action.
 
 ## Follow through and close out
 
 Verify the actual merged SHA and preservation of the task's changes. Watch applicable
-main checks and deployment separately under the CI procedure. Record failed or
-pending observations as follow-up; red results block production promotion.
+main checks and existing deployment runs separately under the CI procedure. Observe
+configured automatic deployments without inferring permission to initiate one.
+Record failed/pending observations; red results block production promotion.
 
 Apply ../dev-workflow/references/records.md: complete only delivered scope, reconcile
 queue/log and preserve acceptance/check evidence. Required database rollout or
@@ -66,7 +98,8 @@ deployment still pending keeps the task shipping, with owner/blocker/next action
 in Current state and release-status.md. Update group rollup without completing
 siblings or unshipped outcomes. Ship missing required docs through the same gates.
 
-Preserve assets/evidence and verify no writer/process still needs the owned worktree.
+After the review window, stop only task-owned preview/device resources no longer
+needed. Preserve assets/evidence and verify no writer/process needs the owned worktree.
 Follow ../dev-workflow/references/working-copies.md for cleanup, including squash/rebase
 preservation and dirty/ignored work. Never force-remove a dirty worktree or delete
 another task's worktree/branch. Report pending cleanup explicitly.

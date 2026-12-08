@@ -374,7 +374,7 @@ A compact record contains:
   case, dates, source/dirty snapshot, integrated target, artifact and environment.
 - Case index: stable ID, criterion/feature, expected-result summary, latest result
   and tested candidate. Setup/steps live once under each case.
-- Results: `pending`, `passed`, `failed`, `blocked`, `skipped`; actual observations,
+- Results: `pending`, `passed`, `failed`, `blocked`, `skipped`, `not-run`; actual observations,
   evidence, commands/tool interactions and limitations. Test assertions or mocks
   alone are not evidence of the actual app's end-to-end behavior.
 - Repair history: failed attempts, diagnosis, linked tickets/RCA, corrections,
@@ -387,7 +387,7 @@ retain unaffected results only with [integration applicability](integration.md)
 evidence. Preserve prior failures and real historical human results; never relabel
 old approvals as agent observations or overwrite quoted user bug reports.
 Session `accepted` means required cases passed under the current agreed scope;
-blocked/skipped/pending/failed never silently count as passing. It grants no UI
+blocked/skipped/not-run/pending/failed never silently count as passing. It grants no UI
 approval or merge permission. Keep task `awaiting-uat` during acceptance; technical
 repair routing records the actual Build/Debug/Planning phase. No default request
 for the user to test or approve each case.

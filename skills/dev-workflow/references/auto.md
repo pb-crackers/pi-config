@@ -25,9 +25,10 @@ its headless transport, not a second review or a product-scoping interview.
 1. Resolve the actual Ponytail skill file available in this environment. Read
    its instructions and give that path to the helper. Do not guess a stale path.
 2. Write a bounded context packet in `Tasks/<task-slug>/auto-review/context.md`:
-   original request; fixed task scope/exclusions and constraints; proposed
-   engineering design/tickets; relevant research findings/sources; absolute code
-   and canonical task pointers; specific technical questions. Include the active
+   original request; confirmed spec/criteria, fixed scope/exclusions and constraints;
+   applicable UI/source target; proposed engineering design/tickets; research evidence;
+   absolute code/task sections and actual Planning skill path; technical questions.
+   Include the active
    plan details or exact sections, not just links to a huge task history. This
    packet is a review snapshot, not another authoritative specification.
 3. Invoke `../scripts/plan_review.py` with the canonical task file, its recorded

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Use app-native UI previews for existing apps, approved in Discussion/Planning and
+  extended through Build; standalone HTML remains a bounded fallback.
+- Add development-only Agentation feedback with scoped Pi MCP or clipboard delivery.
+- Check consequential expectations and actionable failure detection during planning;
+  require independent plan and implementation reviews with evidence-backed corrections.
+- Replace manual UAT with silent agent runtime acceptance/repair and a final
+  Test/Outcome/Notes report, running local preview and PR requesting explicit merge
+  permission. Historical human acceptance remains history; release boundaries persist.
+
+### Earlier changes (superseded where noted above)
+
 - Plan UI from user actions and promised outcomes, with internal fallbacks,
   justified visible states, concise copy and absence checks before UAT.
 - Keep mockup-only controls and simulation/scope explanations outside the
