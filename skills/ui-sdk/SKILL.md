@@ -17,6 +17,7 @@ actual reused components, supported responsive props, states and token mapping;
 Build verifies them. Review installed-version popup/styling docs, including
 presentation="auto" where supported and SDK-drawn chevrons before adding icons.
 
-Planning does not install dependencies or edit production UI. SDK use does not
+Planning may edit bounded actual UI source for the task-owned preview under the
+shared UI-planning rules; new dependencies remain explicit plan decisions. SDK use does not
 imply registering agent tools, WebMCP, exposed app actions or new hosted services;
 those require their own task scope. Preserve the parent's plan/Build/UAT authority.

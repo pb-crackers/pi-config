@@ -1,166 +1,109 @@
-# UI exploration and planning
+# App-native UI exploration and planning
 
-Load for UI/interaction work. Discussion may use exploratory HTML to resolve product
-choices; Planning refines that direction with engineering into one approved plan.
-Use the current spec and existing mockups. Engineering defines contracts, data flow
-and recovery; UI defines the agreed customer experience. Neither independently
-invents product behavior. Reopen consequential grey areas through Discussion.
+Load for UI/interaction work. Discussion explores consequential experience questions;
+Planning reconciles that direction with engineering. Use one current spec and preview,
+not independent designs. New/materially changed UI needs user approval before autonomous
+Build, including --auto; neither test results nor cleared annotations imply UI approval.
 
-## Establish the design authority
+## Design authority and component foundation
 
-Find the canonical design entry point, tokens, shared components, real adjacent
-screens and component gallery. Use design.md/DESIGN.md OR a documented equivalent
-such as docs/design-system/; a missing filename is not permission to redesign or
-create a duplicate system. For a genuinely new system, establish a small agreed
-foundation before screen design. Extract existing conventions from an incumbent
-app instead of replacing its identity. A short index can link existing authority.
+Find the app's design entry point, tokens, shared controls, real adjacent screens and
+component gallery. Use design.md/DESIGN.md or an equivalent documented system; a missing
+filename does not authorize a redesign or duplicate system. For a genuinely new app,
+agree a small foundation first. Keep shared rules canonical and link task-specific choices.
 
-Record the relevant type roles, spacing/density, palette/semantic tokens, control
-and icon conventions, responsive patterns and copy-case policy. Default English
-UI headings/buttons/menu actions to Title Case unless an explicit project policy
-says otherwise; prose, user content and localized text retain their conventions.
-Write intended strings, not CSS text-transform shortcuts. Design-system changes
-are explicit plan decisions. Keep shared rules canonical; link task-specific choices.
+Use the established type, spacing/density, palette, control/icon, responsive and copy-case
+conventions. Default English headings/buttons/menu actions to Title Case unless project
+policy differs; prose, user content and localized text keep their conventions. Write
+intended strings rather than CSS text-transform shortcuts.
 
-## Plan with UI SDK, not around it
+For web UI, prefer app-styled wrappers and installed UI SDK primitives. Check package/
+lockfile identity, load ../../ui-sdk/SKILL.md, read matching-version llms.txt and relevant
+component/styling/popup docs. Name actual wrappers, props, states and tokens. Use supported
+responsive presentation such as presentation="auto" where suitable, testing both viewport
+and touch behavior. Check SDK chevrons/heights before custom CSS; one control owns its arrow.
+Document a real capability gap before hand-building behavior. An established alternative
+foundation or native platform must not be forced into a dependency rewrite.
 
-For web UI, use UI SDK as the default primitive foundation and existing app-styled
-wrappers as the first choice. Check package.json/lockfile and installed version,
-load ../../ui-sdk/SKILL.md, read node_modules/@ui-sdk/<framework>/docs/llms.txt,
-then the selected components, styling and popup docs. Use matching-version docs,
-not guessed APIs or latest examples. When a newer release may materially improve
-the planned interaction or avoid custom code, review current release notes/docs
-and mention an optional upgrade with benefit, compatibility/migration cost and
-validation scope. Do not make being latest a prerequisite or silently upgrade;
-use a viable installed-version approach unless the approved plan includes it.
-For a new dependency, specify it in the plan;
-Planning does not silently install or migrate an app. A different established
-foundation or unsupported platform needs an explicit compatibility decision,
-not a forced dependency rewrite. Native UI uses its platform components.
-
-Name the actual wrappers/primitives for each planned control, the relevant props,
-states and tokens. Where the supported API fits, plan responsive popup/sheet
-behavior such as presentation="auto"; style both presentations and validate the
-actual touch/viewport behavior rather than assuming narrow width implies touch.
-Check SDK defaults before adding icons or CSS: default styles can draw chevrons
-and set control heights. One control owns its arrow and layout. Document a real
-capability gap and simplest justified alternative before hand-building behavior.
+When newer SDK features materially improve the interaction, research release notes and
+offer the benefit, compatibility cost and verification scope. Do not silently upgrade or
+make latest a prerequisite. New dependencies remain explicit plan decisions, including
+any needed for preview tooling.
 
 ## Bounded design subagent
 
-Delegate one coherent surface or flow to a fresh design subagent with a bounded
-assignment. In Discussion, give it the specific experience question and known
-constraints; in Planning, include the researched engineering contracts. Supply:
+Assign a fresh subagent one coherent surface/flow and provide the current spec, settled
+choices, experience question, relevant engineering constraints, actual routes/components,
+brand assets/mascot, strong adjacent examples, owned worktree, preview entry and checks.
+Distinguish agreed visible actions/outcomes from internal recovery: a backend condition is
+context, not a requirement to draw another UI state. The subagent loads ../../impeccable/SKILL.md
+and applicable design/SDK references; the parent need not ingest every playbook.
 
-- Current spec/decisions, existing HTML and actual host page/route with representative
-  shell/content and entry/result interactions.
-- Agreed customer-visible actions/states, internal-only handling and exclusions;
-  engineering conditions are context, not a requirement to display each one.
-- Actual design-system/component paths, installed SDK/version, brand guidance,
-  existing illustration/mascot assets and strong adjacent app examples.
-- Owned worktree, output paths and checks. A mockup writer needs exclusive ownership
-  under working-copy rules; never edit its checkout concurrently.
+A preview writer owns its checkout exclusively under [working-copy rules](working-copies.md).
+No child delegation, independent user interview/approval, backend build, shipping or scope
+expansion. Return questions to the parent; if subagents are unavailable, work inline and
+record the limitation. The parent inspects results and reconciles them into one plan/tickets.
 
-The subagent loads ../../impeccable/SKILL.md and applicable design/SDK references,
-so the parent need not ingest every playbook. Use Operate for app/task UI, Read
-for documentation and other modes only for the requested surface. Product styling
-remains authoritative. No child delegation, independent product approval/interview,
-production implementation, shipping or scope expansion. Return product questions
-to the parent. If subagents are unavailable, work inline and record the limitation.
+## Preview the actual app
 
-Return local HTML entries, checked mobile/desktop interactions, production-component/
-token/SDK mapping, limits and engineering implications. The parent inspects results,
-resolves conflicts and incorporates them into the current spec and tickets. Discussion
-exploration is not final plan approval; Planning presents one reconciled plan.
+For existing apps, edit actual app UI source in the task's isolated worktree during
+Discussion/Planning. Use its real route, shell, navigation, surrounding content, styles,
+components and assets. A dialog includes its real underlying page/opening action. Do not
+reconstruct a simplified shell or isolate a control unless explicitly requested.
 
-## Required design passes
+Use existing fixture/mock mechanisms or bounded reversible simulation for unfinished
+behavior. Keep reviewer notes and simulation controls outside customer UI. State what is
+simulated; do not use live data writes, migrations or full backend implementation just to
+preview UI. Build carries approved UI code forward and replaces simulations with real behavior.
+Native apps use an actual platform/simulator preview. Standalone interactive HTML is limited
+to new apps or explicitly requested throwaway exploration; if an existing app cannot start,
+investigate/report that blocker instead of passing off a reconstruction as representative.
 
-Review both craft and character, scaling depth to the change. Use Impeccable's
-applicable playbooks as working instructions, not merely names in a checklist:
+Start/reuse one suitable task-owned server with project-supported commands and a supported
+persistent process mechanism. Record worktree, source/dirty snapshot, command, port, process
+ownership and setup in the UI contract. Verify an existing instance serves this task's source
+before reuse; do not hijack another task's process or port. Worktrees do not isolate runtimes.
+Use local/isolated data and existing permissions, not production mutations or public exposure.
 
-1. Establish direction from the product's visual context: choose hierarchy,
-   density, composition and relevant brand expression for this screen.
-2. Create the interactive HTML mockup in the app's component language with
-   realistic content. Use layout/typeset/adapt guidance for both presentations.
-3. Review craft and comprehension in the browser. Inspect rendered layouts and
-   relevant computed styles for spacing relationships, alignment, typography,
-   hierarchy, responsive composition and control details. Apply Impeccable's
-   clarify guidance to the complete interaction. For each heading, sentence,
-   status and interruption, ask what the person would lose if it disappeared.
-   Remove repeated meaning, filler and implementation commentary when the action,
-   outcome and consequences remain clear. Keep labels, essential instructions,
-   accessibility information and necessary disclosures. Use the product's
-   vocabulary rather than narrating its machinery.
-4. Review character: does this feel specific to this product or interchangeable
-   with a generic app? Consider composition, color, copy, interaction and existing
-   brand assets. Use the product's visual vocabulary deliberately. If the result
-   feels generic or misses an appropriate brand opportunity, load the bolder or
-   delight playbook and strengthen an existing brand element or composition choice.
-5. Apply polish/harden fixes and recheck appearance and important interactions
-   on mobile and desktop. Craft defects or an unexplained generic result require
-   another internal pass before delivery; record concrete fixes and limits.
+## Craft, character and review
 
-Character is contextual: a dense working screen may express it through precise
-typography and layout; onboarding may benefit from an existing mascot. Mascots,
-illustration, motion and decoration are choices, not mandatory additions. Preserve
-product clarity and the agreed design system; no unrequested assets or redesign.
-Keep these decisions and checks in the existing UI contract, not another report.
-These internal passes add no phase, toolkit or approval gate; the parent presents
-one reconciled plan.
+Apply Impeccable's relevant playbooks as working guidance, scaled to the change:
 
-## Interactive HTML mockups
+1. Establish product-specific hierarchy, density, composition and brand expression.
+2. Build the app-native preview with realistic content; use layout/typeset/adapt for
+   mobile and desktop. Use Operate for app/task UI and Read for documentation.
+3. Review rendered spacing, alignment, typography, hierarchy, responsive layout and
+   control details. Apply clarify: remove repeated meaning, filler, extra headings and
+   implementation commentary while retaining essential instructions, labels and disclosures.
+4. Review character against the app's identity. When generic, use bolder/delight to improve
+   a justified composition or existing brand element. Mascots, illustration and motion
+   are contextual choices, not required decoration or permission for unrequested assets.
+5. Apply polish/harden and recheck important interactions. Do not expose internal operations
+   as messages/retry controls/dialogs unless the agreed experience requires them.
 
-Create mockups as standalone local HTML files under mockups/<task-slug>/.
-Use as many linked HTML files as the flow requires. Include local assets and
-CSS/JavaScript as needed. They must open directly in the browser without a
-development server, preview server, backend, build watcher or network dependency.
+Always check both mobile and desktop before presenting. Use supported sizes, otherwise
+390px/1440px plus 320px for overflow. Exercise keyboard/touch, long content and relevant
+entry/result/failure paths. Inspect copy case, chevrons, wrapping and overflow; fix and recheck
+observed quirks. Missing browser/device observation remains unverified, never a claimed pass.
 
-Inspect the actual host page and flow before drawing. Show representative shell,
-navigation, neighboring content and realistic data, with enough entry/result context
-to judge the change. A dialog needs its underlying page and opening control; an inline
-change needs its surrounding section. Unchanged surroundings need not all work.
-Do not rebuild unrelated flows; isolate a component only when explicitly requested.
+Use ../../agentation/SKILL.md for selected React app visual feedback. Scope annotations to
+this task/session; clipboard is a fallback when a direct connection is unavailable. Annotation
+resolution is not whole-design approval. Do not require React tooling for native/non-React apps.
 
-Model the app's actual components: inspect its shared controls, design-system
-tokens, styles and installed SDK behavior, then reproduce their appearance and
-relevant interactions in HTML/CSS/JavaScript. Do not invent a different component
-style or require framework runtime imports. Record which production components
-each mock control represents; the mockup does not prove SDK/runtime correctness.
+## Approval, handoff and preview lifetime
 
-Make the controls relevant to the design review work: navigation, menus,
-dropdowns, dialogs, tabs, selection and representative state changes as applicable.
-Use local fixture data and simulated actions. Implement enough interaction to
-evaluate the proposed experience, without building the full feature or connecting
-to live services. Keep fixture controls and explanations of simulated or out-of-scope
-behavior in reviewer notes or a separate test panel, outside customer-facing UI.
+Give a clickable working entry URL at the relevant starting page, what to try, and material
+simulation limits; native work provides the equivalent device/artifact entry. Verify it
+serves the stated candidate immediately before handoff. localhost is not automatically
+reachable from a phone/remote session; establish review access without unauthorized exposure.
 
-Cover mobile and desktop. Use project-supported sizes; otherwise check 390px
-and 1440px, plus 320px for overflow. Exercise touch/keyboard behavior and long
-content. Exercise the agreed experience and consequential failure paths on both.
-Derive visible states from the person's action, expected outcome and necessary
-decisions, not from a list of backend statuses. Optional background activity
-should not create another interaction unless the product decision explicitly
-requires one. Verify internal handling preserves the agreed experience without
-inventing progress messages, retry controls or dialogs.
+Record exact source/commit plus preserved dirty snapshot, routes/setup, component/SDK mapping,
+checked viewport/input states, limits, and the user's approval in the existing UI contract.
+A URL alone is not an immutable target. Preserve earlier revisions; identify replacements and
+their authority. A material UI departure returns the affected decision for approval.
 
-Before presenting, open the local HTML and exercise important controls from their
-representative entry point in actual page context. Check spacing, alignment, copy
-case, chevrons, wrapping, overflow and responsive presentation. Fix and recheck
-observed defects. Record files, viewport/input setup, checked interactions and limits.
-If local-file browser access is unavailable, report the blocker; do not substitute
-a server or claim the visual review passed.
-
-Deliver clickable links to the HTML entry files and concise instructions for
-what the user can interact with. The HTML files are the review deliverable.
-
-Before approval, record the proposed HTML revision in the task's UI contract
-under the record rules. Preserve the exact HTML/CSS/JavaScript and required assets.
-After approval, retain that revision; identify later revisions and their applicable
-approval/authority instead of silently changing the approved target.
-
-In Discussion, use the mockup to resolve the experience question. In Planning,
-reuse/refine it and present it with the reconciled engineering plan. Ordinary mockup
-corrections need no new permission; product uncertainty returns to conversation.
-Reconcile changed UI decisions with the spec, tickets and checks; preserve the
-applicable approval/authority. Recorded auto uses the same artifacts and verification
-within scope and never replaces human UAT.
+Discussion uses the preview to settle intent; Planning refines the same implementation and
+presents it with the reconciled engineering plan. Keep the app available through agent
+acceptance and the final merge-review window, refreshing source identity after rebuilds.
+Follow [verification](ui-verification.md) for runtime checks and cleanup. Stop only owned
+resources once review/merge or cancellation makes them unnecessary; preserve evidence first.

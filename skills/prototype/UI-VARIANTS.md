@@ -5,7 +5,8 @@ Use this recipe only when the question calls for comparing UI directions. It doe
 For feature work, each variant must include the actual page/workflow context
 required by SKILL.md. Vary the proposed change while keeping representative
 surroundings consistent; use isolated component variants only when explicitly
-requested. Workflow UI mockups remain local HTML with no server.
+requested. For existing apps, variants run in actual app UI source under the entrypoint's
+worktree/preview rules; standalone HTML is only for a new app or explicit throwaway exploration.
 
 ## Operating Posture
 
@@ -15,11 +16,11 @@ Divergence is not an excuse to drop the craft bar. Every variant individually me
 
 ## Hard Rules
 
-1. **Never touch production code during exploration.** Everything lives in an isolated prototype surface (see Phase 4). Integration happens only in Phase 6, only for the variant the user picked.
+1. **Bound exploration to the approved question.** Use actual UI source in the task-owned worktree, preserving the real app context. Keep comparison controls development-only, with no live backend writes or unrelated implementation. Build continues from the approved direction.
 2. **Variants diverge on a named axis** — layout, density, personality, motion, interaction model. Before building, you must be able to state each variant's axis in a phrase. Sharing the project's tokens is not convergence; variants *should* feel native to the product.
 3. **Only the interactions under comparison must work.** Use realistic content and mocked data; clearly label anything outside the experiment. Do not build unrelated app flows to make the surroundings functional.
 4. **The picker is chrome, not a contestant.** Its exact markup, styles, and behavior are specified in [PICKER.md](PICKER.md) — copy them verbatim. Its look is not a design decision and never adapts to the project.
-5. **Clean up after the choice.** When a winner is promoted, delete the prototype surface unless the user asks to keep it.
+5. **Preserve the approved direction.** Remove unneeded comparison scaffolding only after its useful choices are recorded; keep the approved UI source and review target available under the entrypoint's lifetime rules.
 
 ## Workflow
 
@@ -48,9 +49,11 @@ Before writing any code, list the set: a name and an axis for each. Names descri
 
 ### Phase 4 — Build the picker harness
 
-Use local HTML files with local CSS/JS/assets that open directly in the browser,
-without a server or network dependency. Use one file or linked files as needed.
-Nothing in production imports from the prototype surface.
+For an existing app, use its actual route/components and an isolated task-owned
+dev server or native preview. Switch only the proposed portion while preserving
+the real shell and surrounding UI. Adapt the picker into development-only framework
+code; do not expose it in production. For new apps or explicit throwaway exploration,
+local HTML with local assets can suffice. Follow SKILL.md for server/device ownership.
 
 The picker's markup, styles, keyboard wiring, and placement come from [PICKER.md](PICKER.md), verbatim — load it now and build exactly that. Beyond the picker itself, the harness must render **one variant at a time, full size, in realistic surrounding context** — a toast needs a page behind it, a card needs siblings, a button needs a form. Side-by-side thumbnails distort spacing and scale; never judge UI at postage-stamp size. Switching is **instant** — flipping is a 100+/session action; by the frequency rule the variant swap gets no animation.
 
