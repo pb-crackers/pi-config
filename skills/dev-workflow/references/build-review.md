@@ -25,6 +25,15 @@ The parent provides exact paths/sections and actual candidate identity:
 Use existing records, not another copied specification. Missing/conflicting active
 artifacts are findings; do not infer requirements from whichever code exists.
 
+For data-system changes, read [data-design.md](data-design.md), checking the hard
+JSONB policy for database design against actual schema, queries and business use.
+An index/generated column or rare query is not an exception. Read
+[code-design.md](code-design.md) for code changes and check applicable decisions in
+the changed connected paths. These checks do not authorize unrelated schema
+migration or speculative hardening. Verify that returned completion evidence and
+continuation instructions identify the actual candidate and unresolved limits;
+a ticket's complete claim is not observed proof.
+
 ## Return concrete findings
 
 Check missing/partial requirements, incorrect integration/contracts, concrete

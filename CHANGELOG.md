@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Make Discussion/Planning/ticket handoffs direct, evidence-linked instructions and
+  interview consequential unknowns before confirming a brief.
+- Restrict JSONB to unqueried flexible metadata; add conditional data/code design
+  guidance used by implementers and independent reviewers.
+- Add optional --supervised task oversight through a separate resumable read-only
+  Codex session, with checkpoint/evidence binding and unchanged user approval gates.
+
+
 - Use app-native UI previews for existing apps, approved in Discussion/Planning and
   extended through Build; standalone HTML remains a bounded fallback.
 - Add development-only Agentation feedback with scoped Pi MCP or clipboard delivery.

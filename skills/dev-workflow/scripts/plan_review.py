@@ -8,19 +8,9 @@ import uuid
 from pathlib import Path
 
 
-def review(task, worktree, context, ponytail):
-    task, worktree, context, ponytail = (Path(p).resolve() for p in (task, worktree, context, ponytail))
-    if not task.is_file():
-        raise ValueError('Canonical task file is required')
-    top = subprocess.run(['git', '-C', str(worktree), 'rev-parse', '--show-toplevel'],
-                         capture_output=True, text=True, check=True).stdout.strip()
-    if Path(top).resolve() != worktree:
-        raise ValueError('Worktree must be the repository working root')
-    packet, skill = context.read_text(), ponytail.read_text()
-    if not packet.strip() or not skill.strip():
-        raise ValueError('Task context and Ponytail skill must be nonempty')
-    rules = (Path(__file__).resolve().parents[1] / 'references' / 'plan-review.md').read_text()
-    directory = task.with_suffix('') / 'auto-review'
+def exchange(task, worktree, packet, directory, make_prompt, *, role='plan-review',
+             validate=None, repository=None, invocation=None):
+    """Shared task-bound session transport; callers supply their own role and validation."""
     directory.mkdir(parents=True, exist_ok=True)
     lock = directory / 'running.lock'
     with lock.open('x'):
@@ -28,11 +18,16 @@ def review(task, worktree, context, ponytail):
     try:
         state_path = directory / 'session.json'
         state = json.loads(state_path.read_text()) if state_path.exists() else {}
-        if not isinstance(state, dict) or not isinstance(state.get('round', 0), int):
+        if not isinstance(state, dict) or type(state.get('round', 0)) is not int or state.get('round', 0) < 0:
             raise ValueError('Invalid review session state; inspect before retry')
         identity = {'task': str(task), 'worktree': str(worktree)}
-        if state and any(state.get(k) != v for k, v in identity.items()):
-            raise ValueError('Session belongs to another task/worktree; do not reuse it')
+        if role != 'plan-review':
+            identity['role'] = role
+        if repository:
+            identity['repository'] = repository
+        if state and (any(state.get(k) != v for k, v in identity.items())
+                      or state.get('role', 'plan-review') != role):
+            raise ValueError('Session belongs to another task/worktree/role; do not reuse it')
         session = state.get('session_id')
         if session:
             if not isinstance(session, str):
@@ -41,13 +36,9 @@ def review(task, worktree, context, ponytail):
         number = state.get('round', 0) + 1
         prefix = directory / f'round-{number:03d}'
         prompt_path = prefix.with_suffix('.prompt.md')
-        if prompt_path.exists():
+        if any(directory.glob(prefix.name + '.*')):
             raise ValueError('Existing round artifacts need inspection/recovery before retry')
-        prompt = (f'{rules}\n\n## This invocation\nCanonical task: {task}\n'
-                  f'Working root: {worktree}\nRound: {number}\n'
-                  f'Ponytail source: {ponytail}\n\n'
-                  '## Ponytail skill — apply at full intensity to engineering planning\n'
-                  f'{skill}\n\n## Task-specific context and current plan\n{packet}\n')
+        prompt = make_prompt(number)
         prompt_path.write_text(prompt)
         command = ['codex', 'exec', '-C', str(worktree), '-s', 'read-only',
                    '-c', 'approval_policy="never"']
@@ -60,19 +51,22 @@ def review(task, worktree, context, ponytail):
         except subprocess.TimeoutExpired as exc:
             def decode(value):
                 return value.decode(errors='replace') if isinstance(value, bytes) else value or ''
-            stdout, stderr, code = decode(exc.stdout), decode(exc.stderr) + '\nReviewer timed out.', -1
+            stdout, stderr, code = decode(exc.stdout), decode(exc.stderr) + '\nCodex session timed out.', -1
         except OSError as exc:
             stdout, stderr, code = '', str(exc), -1
         prefix.with_suffix('.events.jsonl').write_text(stdout)
         prefix.with_suffix('.stderr.log').write_text(stderr)
         events = []
+        malformed = False
         for line in stdout.splitlines():
             try:
                 event = json.loads(line)
                 if isinstance(event, dict):
                     events.append(event)
+                else:
+                    malformed = True
             except json.JSONDecodeError:
-                continue
+                malformed = True
         starts = [e.get('thread_id') for e in events if e.get('type') == 'thread.started']
         ids = {value for value in starts if isinstance(value, str)}
         mismatch = (any(not isinstance(value, str) for value in starts)
@@ -88,20 +82,48 @@ def review(task, worktree, context, ponytail):
                     and isinstance(e.get('item'), dict)
                     and e['item'].get('type') == 'agent_message'
                     and isinstance(e['item'].get('text'), str) and e['item']['text'].strip()]
-        success = (code == 0 and not mismatch and bool(session or returned) and bool(messages)
+        success = (code == 0 and not malformed and not mismatch and bool(session or returned) and bool(messages)
                    and any(e.get('type') == 'turn.completed' for e in events)
                    and not any(e.get('type') in ('error', 'turn.failed') for e in events))
         response_path = prefix.with_suffix('.response.md')
         response_path.write_text(messages[-1] if messages else '')
+        extra = dict(invocation or {})
+        if success and validate:
+            try:
+                extra.update(validate(messages[-1]))
+            except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+                success = False
+                extra['validation_error'] = str(exc)
         state = dict(identity, session_id=session or returned, round=number,
                      context_sha256=hashlib.sha256(packet.encode()).hexdigest(),
-                     status='responded' if success else 'failed', response=str(response_path))
+                     status='responded' if success else 'failed', response=str(response_path), **extra)
         temporary = state_path.with_suffix('.tmp')
         temporary.write_text(json.dumps(state, indent=2) + '\n')
         temporary.replace(state_path)
         return dict(state, artifacts=str(directory), exit_code=code), success
     finally:
         lock.unlink()
+
+
+def review(task, worktree, context, ponytail):
+    task, worktree, context, ponytail = (Path(p).resolve() for p in (task, worktree, context, ponytail))
+    if not task.is_file():
+        raise ValueError('Canonical task file is required')
+    top = subprocess.run(['git', '-C', str(worktree), 'rev-parse', '--show-toplevel'],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    if Path(top).resolve() != worktree:
+        raise ValueError('Worktree must be the repository working root')
+    packet, skill = context.read_text(), ponytail.read_text()
+    if not packet.strip() or not skill.strip():
+        raise ValueError('Task context and Ponytail skill must be nonempty')
+    rules = (Path(__file__).resolve().parents[1] / 'references' / 'plan-review.md').read_text()
+    def prompt(number):
+        return (f'{rules}\n\n## This invocation\nCanonical task: {task}\n'
+                f'Working root: {worktree}\nRound: {number}\n'
+                f'Ponytail source: {ponytail}\n\n'
+                '## Ponytail skill — apply at full intensity to engineering planning\n'
+                f'{skill}\n\n## Task-specific context and current plan\n{packet}\n')
+    return exchange(task, worktree, packet, task.with_suffix('') / 'auto-review', prompt)
 
 
 def main():

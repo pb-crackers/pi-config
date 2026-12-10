@@ -3,7 +3,7 @@ name: dev-workflow
 description: >
   Coordinate spec-driven Discussion, engineering Planning, autonomous Build,
   agent acceptance and permission-gated Shipping with Obsidian records and isolated worktrees.
-  Supports --auto for minor work within confirmed scope.
+  Supports --auto for minor work and optional --supervised task oversight.
 ---
 
 # Development Workflow
@@ -67,6 +67,10 @@ experience. Planning researches/engineers that spec into UI, tickets and checks;
 product discoveries reopen only the affected decision. The phase skills own the
 detailed work. One current task spec and its linked artifacts govern Build/QA;
 replace superseded active decisions and preserve history under record rules.
+Each phase leaves instructions for the next: confirmed outcome and investigations,
+engineered implementation/verification, bounded executable tickets, then observed
+results and a justified next action. Use precise canonical links, not copied plans
+or a transcript the next agent must reconstruct. Unknowns remain explicit.
 
 Normal Discussion ends with user confirmation; initial Build requires plan approval
 and user approval of new/materially changed UI. Plan approval covers in-scope Build,
@@ -115,3 +119,23 @@ reviews, tickets and acceptance evidence. New/materially changed UI still needs
 user approval; merge always needs explicit authority. It grants no new scope,
 deployment or tool permissions. Persist until disabled; never infer it from quoted
 flags or another task.
+
+## Optional task supervision (`--supervised`)
+
+Only explicit --supervised enables task-level oversight; complexity alone does not.
+Record mode/source and follow [supervision](references/supervision.md). Resume one
+read-only task-specific Codex session at meaningful milestones: investigation or
+experiment results, proposed direction changes, major implementation outcomes and
+final readiness. Provide the current instructions, changed artifacts/candidate,
+actual evidence, unresolved findings and proposed next action. The parent inspects
+and acts on supported continue/revise/escalate guidance within existing authority.
+Keep exchanges internal; no routine user updates or checkpoint after every edit.
+
+Supervision is separate from --auto and independent plan/build review. It cannot
+confirm product/UI, grant merge/deployment or tool permission, implement, write
+canonical records or spawn children. The parent stays coordinator/writer. Persist
+explicit mode and exact session identity across resumes; omission is not revocation.
+On disable, retain findings/history without inventing a new approval. Missing review,
+stale direction or failed session is not continue. Read canonical records to recover;
+one long conversation never replaces durable task instructions. Neither flag removes
+existing human decision/merge gates or runtime acceptance.

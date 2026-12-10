@@ -51,6 +51,23 @@ Run `./verify.sh` at any time to check links, skills, and package versions. It w
 - Pi's built-in MCP support (personal servers stay in `~/.pi/agent/mcp.json`)
 - Pi-only exclusions for duplicate shared Supabase skills; other tools keep their copies
 
+## Workflow modes
+
+Use `/skill:dev-workflow [task]` in Pi (or `$dev-workflow` in Codex). Phase records
+are actionable instructions: confirmed brief → engineered plan → executable tickets
+→ observed verification and next action. Relevant data/code design guidance is loaded
+by Planning, workers and reviewers; JSONB is restricted to unqueried flexible metadata.
+
+Add `--supervised` for a large migration/investigation when you want one task-specific
+read-only Codex supervisor resumed at meaningful checkpoints. It checks progress,
+evidence and proposed next steps; it is not an implementer or a replacement for the
+independent plan/build reviewers. It cannot approve UI, merging or deployment.
+`--auto` separately delegates minor product/plan choices within confirmed scope.
+Both flags may be combined without increasing permissions. Normal user Discussion,
+plan/UI approval and explicit final merge permission remain unless actually delegated
+within the existing rules. A saved session provides continuity; canonical records
+remain the durable source of truth.
+
 ## Deliberately excluded
 
 Credentials, MCP configuration, sessions, history, caches, trust decisions, generated Herdr integration code, and operating-system-provided skills are not tracked.
