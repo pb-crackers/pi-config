@@ -41,7 +41,9 @@ or failures requiring action. These are conditional lenses, not a questionnaire.
 Ask about actual use and consequences the user can describe, not arbitrary
 technical numbers or a choice of SQL types. Where it matters, establish expected
 volume/overlap, acceptable waiting and recovery, data access/retention and
-freshness/consistency, and failures someone must know about and act on. Explain why an answer affects the outcome;
+freshness/consistency, and what unrecovered failures require human action, by whom
+and how urgently. Establish the operating need before proposing an alert channel;
+its existence is a fact to inspect, not an assumption. Explain why an answer affects the outcome;
 follow vague or conflicting answers until resolved or explicitly delegated. Do not
 silently turn an assumed limit into architecture. Discover facts yourself; leave
 technical unknowns a Planning investigation path.

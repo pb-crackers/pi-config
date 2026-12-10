@@ -34,7 +34,8 @@ that limitation.
 Synthesize findings into one approach with evidence: what exists, what to reuse,
 change or create, why it fits, and pitfalls/mitigations. Where evidence is missing,
 define a bounded investigation: hypothesis, baseline, observation/experiment,
-decision criterion and stopping point. Separate measured results from estimates;
+decision criterion and stopping point. Preserve a rerunnable command and synthetic
+fixture/probe with results in linked evidence. Separate measured results from estimates;
 do not add a benchmarking project to work that needs none. Connect consequential choices
 and resulting limits to confirmed expectations or explicit discretion. Investigate
 actual service constraints; separate facts, hypotheses and unresolved user choices.
@@ -65,8 +66,10 @@ uncertain results, data loss or material consequences.
 
 Start operational planning with what must remain healthy and which failures or
 degradation require action. Distinguish automatic recovery, diagnostic records and
-human alerts. Where consequential, confirm urgency/operating expectations, then plan
-the simplest existing signals, thresholds, destination/owner, correlation context,
+human alerts. Confirm consequential operating needs and urgency; inspect whether
+a delivery channel/owner actually exists. Missing decisions return to Discussion;
+missing infrastructure stays an explicit dependency, never an assumed integration.
+Plan the simplest supported signals, thresholds, destination/owner, correlation context,
 noise control and failure-path verification. Logs alone do not deliver an alert.
 Protect sensitive data; do not invent an alert platform or operational UI. Small
 changes may need no new diagnostics; missing infrastructure/ownership is explicit.

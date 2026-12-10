@@ -37,9 +37,10 @@ Write each ticket as direct instructions to its fresh implementer (â€œImplementâ
   changes and relevant dependency order/pitfalls from Planning.
 - Exact canonical spec/contract paths and sections, source revisions or preserved
   dirty snapshots, applicable schema/API, state ownership and recovery contracts.
-  Link applicable [data-design](../dev-workflow/references/data-design.md) and
-  [code-design](../dev-workflow/references/code-design.md) rules and task-specific
-  choices, with enough local detail to execute this ticket. Shared decisions stay in the spec;
+  Put exact resolvable paths to applicable [data-design](../dev-workflow/references/data-design.md)
+  and [code-design](../dev-workflow/references/code-design.md) references in the ticket
+  itself; the worker has no parent skill context. State task-specific choices with
+  enough local detail to execute. Shared decisions stay in the spec;
   do not copy an entire plan or create competing contracts.
 - For UI work, exact approved app-source/snapshot and assigned routes/interactions, app/SDK
   component mapping, and responsive/experience checks from the UI contract.
