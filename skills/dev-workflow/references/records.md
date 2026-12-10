@@ -87,9 +87,17 @@ all child tasks, raw logs, screenshots or archive contents.
 
 The canonical task and its linked active sections form one spec. Reuse existing
 brief/plan/design sections and paths; no new mandatory spec file or parallel summary.
-Discussion establishes the agreed experience, behavior, scope/exclusions and success
-criteria. Planning adds researched engineering contracts, recovery, UI and validation;
-tickets turn those decisions into bounded executable assignments.
+Discussion's confirmed brief instructs Planning: outcome/experience, boundaries,
+invariants and operating expectations, known evidence, questions to investigate,
+decision criteria and required outputs/stopping point. Distinguish confirmed choices,
+hypotheses and delegated discretion; do not preselect uninvestigated architecture.
+Planning instructs Build with the researched approach, actual contracts/code anchors,
+order/dependencies, verification and relevant operating/migration obligations. Tickets
+are direct bounded instructions plus precise canonical links, not copied plans.
+Completion records actual changes/evidence/limits and the next justified action;
+reported recommendations do not create authority. A fresh next-phase agent must be
+able to act without reconstructing the parent's chat. Scale detail to consequence,
+not a fixed document length; link substantive investigation detail when needed.
 
 Make the active product decisions, engineering plan, criteria and applicable authority
 identifiable from Current state. Keep consequential open questions/assumptions explicit;
@@ -141,6 +149,18 @@ evidence/impact, parent disposition and correction/check/follow-up results.
 Superseded evidence stays historical. Material plan/code changes invalidate the
 affected review; a successful reviewer response alone proves neither runtime
 acceptance nor UI/merge permission. Missing review stays unmet, not fabricated.
+
+## Optional supervision records
+
+For explicit --supervised, record enable/disable source and task identity, exact
+session/journal pointer, current checkpoint/candidate, outstanding findings and next
+action in Current state. Details live under Tasks/<task-slug>/supervision/ using the
+[supervision contract](supervision.md). Keep its state/session separate from auto-review
+and independent implementation reviewers. The parent records directive/disposition
+and verifies changed artifacts and authority before continuation. Journals preserve
+prompt/events/responses and evidence identity; they are not another active spec or
+permission source. Do not erase findings when disabled, copy another task's session,
+or treat a stale response as current. No always-running/background-progress claim.
 
 ## Database and release records
 

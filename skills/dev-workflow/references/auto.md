@@ -78,3 +78,13 @@ authorize merging or enabling auto-merge. User UI approval remains separate.
 Auto grants no release/deployment, destructive-action or additional tool permission.
 Turning it off restores normal gates for future transitions without erasing prior
 explicit approvals. Keep technical review/repair progress internal.
+
+## With optional supervision
+
+--supervised adds the separate [task supervisor](supervision.md) only when explicitly
+enabled. Keep its session, checkpoint artifacts and task-level guidance distinct
+from this engineering reviewer; do not reuse one conversation for both roles or
+run duplicate plan reviews. --auto still governs only its existing bounded product/
+plan discretion. Supervisor continue cannot grant missing UI/merge/release authority;
+ordinary technical corrections remain internal. Neither mode requires polling after
+every ticket or announces internal exchanges to the user.
