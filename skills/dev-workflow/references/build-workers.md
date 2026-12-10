@@ -9,8 +9,9 @@ the user to reset sessions. Follow [working-copy ownership](working-copies.md).
 Select one ready ticket under [ticket status rules](../../ticket-feature/SKILL.md).
 Use a fresh subagent context without the accumulated chat transcript. Give it:
 
-- Canonical task entry and exact ticket path, applicable brief/design/decision
-  links, criteria and recorded Build authority. It must read the active linked
+- Canonical task entry and exact ticket path: this is the executable assignment.
+  Supply exact active spec/contract/design/decision sections and artifact revisions
+  or dirty snapshots, criteria and recorded Build authority. It must read the active linked
   requirements, not rely on the summary alone.
 - For UI work, current UI contract, approved app-source revision/dirty snapshot,
   route/viewport/input setup, actual component mapping and simulation limits.
@@ -22,6 +23,10 @@ Use a fresh subagent context without the accumulated chat transcript. Give it:
   edit that checkout while its subagent owns it. Concurrent writers need separate
   worktrees and an explicit integration step.
 - Project instructions, `build-feature`, Ponytail full, assigned scope and checks.
+  Read [code-design.md](code-design.md) for code changes and
+  [data-design.md](data-design.md) for data-system changes; its hard JSONB policy
+  applies to database design. Follow the ticket's applicable engineering decisions,
+  not a generic checklist or newly invented architecture.
   No child delegation, scope/UI approval, parent acceptance verdict or merge authority.
 - Instruction to implement/test/diagnose/fix/retest silently within the assignment,
   record evidence in its ticket, then return internally. Leave status `building`
@@ -35,7 +40,10 @@ and execute inline under the same authority and checks; do not claim a reset.
 
 Require ticket outcome, actual worktree/branch/revision and dirty changes,
 implementation summary, observed commands/results, durable evidence paths,
-remaining issues and precise next action. UI results include mobile/desktop parity
+remaining issues and precise permitted next action. Distinguish observed results,
+estimates and recommendations; include exact blocker/missing input if unable to
+finish. Report against ticket-local checks and declared prerequisites, keeping
+whole-task integration separate. UI results include mobile/desktop parity
 evidence against the recorded target and any unresolved differences. Unperformed
 checks remain unverified.
 A failure or limit must include partial changes and the last actionable state;

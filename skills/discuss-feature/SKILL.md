@@ -18,38 +18,43 @@ confirmation below; preserve existing scope and escalate consequential uncertain
 ## Understand the intent and grey areas
 
 Treat a short request as intake. Briefly reflect the emerging intent, distinguishing
-what the user stated from your interpretation. Help them articulate what they
+what the user stated from your interpretation. Keep a lightweight record of settled
+answers and consequential open questions in the current task so follow-ups survive
+interruptions; it is not a mandatory questionnaire. Help them articulate what they
 want before settling on a solution. Identify missing or conflicting choices that
 could materially change behavior, appearance, scope or consequences; distinguish
 settled requirements, open decisions and explicit agent discretion. Reuse prior
 answers and diagnosed expected behavior; investigate facts yourself.
 
-Make the consequential grey areas visible in chat before asking for scope approval.
-A summary plus “Does this scope look right?” does not resolve unanswered choices.
+Before drafting a confirmed brief, interview for the consequential gaps in the
+request. Ask the next useful question, wait for the answer, then probe what it
+changes or leaves unclear. Work through concrete normal and consequential exception
+scenarios: who does what, what should happen, what must remain true, and which
+outcomes are unacceptable. Do not turn the intake prompt into a polished spec and
+ask for blanket approval. A summary plus “Does this scope look right?” does not
+resolve unanswered choices.
 A specific, already-defined change may need only confirmation; do not manufacture
 questions or require a fixed interview length. For uncertain work, investigate which
 unanswered expectations could materially change the experience or engineering:
 real usage/timing, operating conditions, data/privacy, dependencies, growth/cost,
 or failures requiring action. These are conditional lenses, not a questionnaire.
-Ask concrete scenarios the user can answer, not arbitrary technical numbers. Do not
-silently choose a restrictive architecture from an unconfirmed assumption. Discover
-facts yourself; leave technical unknowns a Planning investigation path.
+Ask about actual use and consequences the user can describe, not arbitrary
+technical numbers or a choice of SQL types. Where it matters, establish expected
+volume/overlap, acceptable waiting and recovery, data access/retention and
+freshness/consistency, and failures someone must know about and act on. Explain why an answer affects the outcome;
+follow vague or conflicting answers until resolved or explicitly delegated. Do not
+silently turn an assumed limit into architecture. Discover facts yourself; leave
+technical unknowns a Planning investigation path.
 
 ## Resolve them together
 
-Draw out the user's perspective: what they imagine, dislike, prioritize, and
-want someone to experience. Ask the next useful question directly in conversation,
-wait, and follow their answer rather than completing a fixed questionnaire.
-Use open questions when intent is unclear; offer concrete examples, alternatives
-or a recommendation when they help the user think. Keep room for an answer outside
-your options. Suggestions are possibilities, not requirements until agreed or
-delegated; agreement on one point does not approve an inferred whole feature.
-
-Explore actions, outcomes, appearance/feel and consequential exceptions. Reflect
-what is becoming clear and check your interpretation as needed. Keep the developing
-experience visible in chat; do not substitute documents, backend branches or a
-screen inventory for the conversation. Help the user create the intended experience,
-not merely approve your first proposed solution.
+Draw out what the user imagines, dislikes, prioritizes and wants someone to
+experience. Use open questions for unclear intent; concrete examples, alternatives
+or a recommendation can help them think without limiting the answer to your options.
+Suggestions remain possibilities until agreed or delegated; agreement on one point
+does not approve an inferred whole feature. Reflect the emerging experience in chat,
+including appearance/feel, and check your interpretation. Documents, backend branches
+or a screen inventory cannot substitute for the conversation.
 
 When visual or interaction choices need exploration, use the actual app's routes,
 components and styling in the owned worktree under shared UI-planning rules. Inspect
@@ -66,11 +71,23 @@ do not leave competing active instructions or silently widen the task.
 
 ## Confirm the product spec
 
-Update the selected task's one current spec with agreed behavior, scope, examples,
-experience/copy decisions, applicable mockup links, observable success criteria,
-confirmed consequential operating expectations, explicit agent discretion and
-unresolved engineering questions with their investigation path. Share a concise
-walkthrough in chat so the user can correct it without opening the record.
+Write the selected task's current spec as an assignment to Planning, not a chat
+transcript or retrospective. State the confirmed outcome/experience, scope and
+exclusions, concrete scenarios and observable success, invariants and operating
+expectations, experience/copy decisions and applicable app-preview links. Distinguish
+confirmed decisions, delegated choices, observed evidence and hypotheses.
+
+Direct Planning to investigate the remaining engineering questions: name relevant
+code/evidence to inspect, options to compare or behavior/cost to measure, decision
+criteria, required outputs and the next approval/stop point. Do not prescribe an
+unresearched solution as a requirement. Link precise authoritative evidence; large
+investigations may use detailed linked briefs, while small changes stay small.
+This is the next agent's instructions without this chat, not another competing spec.
+
+Walk through the outcome and important decisions briefly in chat; let the user
+correct your understanding without opening documents. Check whether consequential
+gaps remain before requesting confirmation; writing the assignment cannot resolve
+them on the user's behalf.
 
 Ready means consequential product choices are resolved or explicitly delegated,
 and the intended experience is clear enough to engineer without inventing it.

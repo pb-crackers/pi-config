@@ -1,8 +1,8 @@
 ---
 name: build-feature
 description: >
-  Silently implement the approved spec through its tickets, diagnose/fix/retest
-  obtain independent implementation review, then continue to agent acceptance.
+  Silently implement and repair the approved spec through its tickets, obtain
+  independent implementation review, then continue to agent acceptance.
 ---
 
 # Build Feature
@@ -12,7 +12,12 @@ spec, ready plan and recorded Build authorization. Set building; read the curren
 spec/criteria, assigned tickets, decisions, project instructions and actual diff.
 Verify the ticket and linked artifact revisions agree with the current spec before
 editing; reconcile stale assignments rather than building superseded decisions.
-Use the owned worktree and Ponytail full.
+Use the owned worktree and Ponytail full. Treat the ticket and exact active links
+as executable instructions; missing consequential design returns to Planning,
+not an improvised interpretation. Apply ../dev-workflow/references/code-design.md
+to code changes and ../dev-workflow/references/data-design.md to data-system changes;
+database design must
+follow its hard JSONB policy. Carry applicable decisions into worker assignments.
 
 For ticketed work, delegate each ready ticket to a fresh subagent with only its assigned
 scope and relevant spec context under ../dev-workflow/references/build-workers.md.
@@ -50,6 +55,12 @@ slice, failed check or internal replan is not a user handoff.
    code for correctness, security, data integrity and scope fidelity: everything
    requested, nothing unrequested, no partial implementation. Then obtain the
    independent implementation review below and fix supported findings through this loop.
+
+For recorded --supervised, follow ../dev-workflow/references/supervision.md after
+major implementation/investigation milestones, a proposed direction change or
+readiness handoff. Send actual candidate/artifact identities, observed evidence,
+remaining findings and proposed next action. Resolve scoped directions silently
+within existing authority; supervision does not replace independent review.
 
 ## Verify before UAT
 
@@ -91,7 +102,10 @@ routine finding. Revisit affected review evidence after material later changes.
 Reconcile acceptance cases with the current spec, not just implemented behavior.
 Prepare Tasks/<task-slug>/uat.md with actual source/dirty diff, integrated target,
 artifact/build, environment/setup, observed commands/results, limits and preview
-ownership. Keep the running app available for acceptance and later merge review.
+ownership. Give acceptance an executable continuation: cases to run against that
+candidate, known unresolved observations, expected evidence and permitted next step.
+Separate recommendations from observed results and authority. Keep the running app
+available for acceptance and later merge review.
 Set awaiting-uat and continue silently to uat-feature. Behavior-preserving refreshes
 may retain acceptance under integration rules and return to Shipping, with affected
 review/check evidence refreshed. Passing Build/review is not runtime acceptance,

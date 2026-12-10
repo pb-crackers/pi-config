@@ -19,6 +19,19 @@ Build would have to invent an important decision. Not every category applies to
 every change. Identify expectations the user never confirmed before they become
 restrictive architecture; distinguish missing evidence from a product decision.
 
+Check that the plan and tickets are executable instructions with exact active
+sources, concrete changes, declared prerequisites, verification setup/expected
+outcomes and completion/blocker conditions. A fresh worker must not reconstruct
+chat, invent consequential design or require unfinished downstream outcomes to
+validate its own ticket. Substantial investigation claims need linked evidence,
+not merely confident prose.
+
+For data-system changes, read [data-design.md](data-design.md); explicitly check its
+hard JSONB policy for database design, including rarely queried fields and indexed
+or generated-column workarounds. Read [code-design.md](code-design.md) for code
+changes. Check applicable choices against actual access/correctness/resource and
+code-boundary needs; do not demand every principle for every task.
+
 Challenge unnecessary machinery, dependencies, configuration or refactors. Prefer
 existing code/platforms/maintained tools when sufficient. Preserve required behavior,
 validation, error handling and accessibility. Do not prescribe an observability

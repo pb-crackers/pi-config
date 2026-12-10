@@ -32,7 +32,10 @@ that limitation.
   it mechanically.
 
 Synthesize findings into one approach with evidence: what exists, what to reuse,
-change or create, why it fits, and pitfalls/mitigations. Connect consequential choices
+change or create, why it fits, and pitfalls/mitigations. Where evidence is missing,
+define a bounded investigation: hypothesis, baseline, observation/experiment,
+decision criterion and stopping point. Separate measured results from estimates;
+do not add a benchmarking project to work that needs none. Connect consequential choices
 and resulting limits to confirmed expectations or explicit discretion. Investigate
 actual service constraints; separate facts, hypotheses and unresolved user choices.
 Where usage, timing, data handling, dependencies or operating costs could change the
@@ -77,7 +80,12 @@ capabilities, resolve task boundaries rather than expanding the assignment silen
 
 ## Engineer the specification
 
-Extend the current task spec with concrete HOW details, only where applicable:
+Rewrite the engineering portion of the current spec as instructions for Build:
+state the chosen approach, why it meets the confirmed outcome, and what to implement,
+in what order and how to prove it. Use direct actions and exact authoritative
+links, not a narrative that leaves the next agent to design the solution. Retain
+confirmed product decisions; reconcile changes instead of creating a second spec.
+Include concrete HOW details only where applicable:
 
 | Area | Required detail |
 | --- | --- |
@@ -86,6 +94,13 @@ Extend the current task spec with concrete HOW details, only where applicable:
 | App | Components/screens, data flow, state ownership, integration and agreed interactions |
 | Operations and recovery | Triggers, ownership, completion/failure/uncertain outcomes, duplicate prevention, timeout/retry behavior, fallback, diagnostics and corresponding customer experience |
 | Compatibility | Affected callers/dependencies, release order, recovery and regression risks |
+
+For database, data-flow, persistence or distributed-operation changes, read
+../dev-workflow/references/data-design.md; its JSONB rule is mandatory for database
+design. Model actual access patterns, correctness and resource cost before choosing
+storage or coordination. Read ../dev-workflow/references/code-design.md when planning
+code changes; select relevant principles and carry the resulting decisions/checks
+into tickets. These are conditional design lenses, not requirements to add machinery.
 
 Name inspected code anchors versus proposed paths. Explain consequential choices;
 a file list is insufficient, while prescribing every function is unnecessary.
@@ -131,10 +146,14 @@ up front; include mobile/desktop and consequential recovery where relevant. For 
 follow ../dev-workflow/references/browser-ci.md for flows, CI-equivalent setup and coverage.
 Tests verify the spec, not merely reproduce the implementation's choices.
 
-Before Build, reconcile the product spec, engineering contracts, UI, tickets and checks;
-replace superseded active decisions while retaining history. Resolve blocking questions;
-label nonblocking assumptions and how they will be verified. A fresh implementer must
-be able to build and validate without reconstructing chat or inventing behavior.
+Before Build, reconcile the product spec, engineering contracts, UI, tickets and
+checks into a fresh implementer's assignment: exact active sources, sequencing,
+setup, expected evidence and completion/blocker conditions. Replace superseded
+active decisions while retaining history; resolve blocking questions and label
+nonblocking assumptions with their verification. Distinguish observed facts from
+proposals/uncertainty; code presence is not runtime proof. Link substantial research
+rather than duplicating it. Implementation must not require reconstructing chat or
+inventing consequential behavior.
 
 ## Independent review, then approval
 
@@ -147,6 +166,10 @@ follow-up on unresolved/material corrections. Revisit after substantial revision
 not every routine fix. Missing review is an unmet check, never a fabricated pass.
 Use the same review contract in --auto via its existing task-specific Codex helper;
 do not perform duplicate reviews. Reviewer agreement is not evidence or approval.
+
+When --supervised is recorded, use ../dev-workflow/references/supervision.md at
+meaningful investigation/direction and plan-readiness checkpoints. Its advice does
+not replace this independent review or user approval.
 
 Present the reconciled engineering approach, UI, tickets, risks, operating implications
 and review outcome for normal plan approval. Approval authorizes in-scope Build,
