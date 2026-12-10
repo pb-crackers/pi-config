@@ -24,7 +24,10 @@ def candidate(worktree, context, artifacts, journal):
     def add(label, content):
         digest.update(label.encode() + b'\0' + str(len(content)).encode() + b'\0' + content)
     add('HEAD', git(worktree, 'rev-parse', 'HEAD'))
-    add('diff', git(worktree, 'diff', '--binary', 'HEAD', '--'))
+    paths = ['.']
+    if journal.is_relative_to(worktree):
+        paths.append(':(exclude,literal)' + journal.relative_to(worktree).as_posix())
+    add('diff', git(worktree, 'diff', '--binary', 'HEAD', '--', *paths))
     for name in sorted(git(worktree, 'ls-files', '--others', '--exclude-standard', '-z').split(b'\0')):
         if not name:
             continue

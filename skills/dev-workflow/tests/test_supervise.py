@@ -247,6 +247,22 @@ class SupervisionTests(unittest.TestCase):
         self.assertEqual(first['candidate'], second['candidate'])
         self.assertEqual(second['round'], 2)
 
+    def test_committed_journal_does_not_make_returned_direction_stale(self):
+        task = self.repo / 'Task.md'
+        task.write_text('Task stored beside source')
+        _, ok = self.run_checkpoint(task=task)
+        self.assertTrue(ok)
+        self.git('add', '.')
+        self.git('commit', '-qm', 'Preserve first checkpoint journal')
+        second, ok = self.run_checkpoint(task=task)
+        self.assertTrue(ok)
+        current = module.candidate(self.repo, self.context, [task, self.source],
+                                   task.with_suffix('') / 'supervision')
+        self.assertEqual(second['candidate'], current)
+        third, ok = self.run_checkpoint(task=task)
+        self.assertTrue(ok)
+        self.assertEqual(second['candidate'], third['candidate'])
+
     def test_requires_real_artifacts_and_keeps_packet_as_data(self):
         for data in ({}, {'artifacts': []}, {'artifacts': ['relative']}, {'artifacts': ['/missing']}):
             self.context.write_text(json.dumps(data))

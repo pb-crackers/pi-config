@@ -32,7 +32,8 @@ bound automatically. Other fields hold the actual checkpoint instructions:
   action. Link the actual evidence rather than summarizing a claimed pass.
 
 The runner fingerprints current HEAD, tracked changes, untracked source and all
-named artifacts/context. Ignored files matter only when explicitly referenced.
+named artifacts/context, excluding its own journal from tracked/untracked changes.
+Ignored files matter only when explicitly referenced.
 Include relevant ignored inputs in `artifacts`. It saves prompt, raw events,
 response, candidate/checkpoint and session state for every launched round. Use
 one journal per canonical task. Never copy another role/task's session or resume
