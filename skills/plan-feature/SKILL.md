@@ -8,7 +8,8 @@ description: >
 # Plan Feature
 
 Follow dev-workflow's preflight, records and authority rules. Require an executable
-task in planning; read its current confirmed product spec, applicable RCA, decisions,
+task in planning; follow its index to the full product spec (`spec.md` for new work),
+applicable RCA, decisions,
 criteria, existing app preview, relevant code/diff and project conventions. Planning
 engineers the spec and may edit bounded app UI source for review under shared UI
 rules; no full backend implementation or live-data changes to stage a preview.
@@ -77,13 +78,15 @@ changes may need no new diagnostics; missing infrastructure/ownership is explici
 Explain meaningful technical alternatives and tradeoffs in chat for co-engineering.
 If research changes intended behavior or exposes a consequential product choice,
 present the finding, options and recommendation; use discuss-feature for that decision,
-update the same current spec and resume Planning. Keep settled decisions closed and
+update the authoritative product spec and affected plan, then resume Planning. Keep settled decisions closed and
 ordinary technical refinements within existing authority. If scope grows into distinct
 capabilities, resolve task boundaries rather than expanding the assignment silently.
 
 ## Engineer the specification
 
-Rewrite the engineering portion of the current spec as instructions for Build:
+Write Tasks/<task-slug>/plan.md as instructions for Build, linked from the task
+index. Keep spec.md authoritative for product requirements; reconcile confirmed
+product changes there. Resume existing layouts under the record rules. In the plan,
 state the chosen approach, why it meets the confirmed outcome, and what to implement,
 in what order and how to prove it. Use direct actions and exact authoritative
 links, not a narrative that leaves the next agent to design the solution. Retain

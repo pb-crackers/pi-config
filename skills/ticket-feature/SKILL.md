@@ -8,9 +8,11 @@ description: >
 # Ticket Feature
 
 Use within Planning for one executable task, not a group. Read its current product
-spec, engineering contracts, research, approved UI direction and acceptance criteria.
+spec and plan (spec.md and plan.md for new work), engineering contracts, research,
+approved UI direction and acceptance criteria.
 Follow ../dev-workflow/references/records.md. Reuse stable IDs under
-Tasks/<task-slug>/<ticket-id>.md; child tickets have no separate queue row.
+Tasks/<task-slug>/tickets/<ticket-id>.md for new tickets; resume recorded legacy
+paths without renaming. Child tickets have no separate queue row.
 
 ## Slice the work
 
