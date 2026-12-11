@@ -164,9 +164,11 @@ inventing consequential behavior.
 ## Independent review, then approval
 
 Before presenting the completed plan, delegate a fresh read-only subagent under
-../dev-workflow/references/plan-review.md. Give it the original request, confirmed
-spec/decisions/exclusions, UI target, engineering plan/tickets, relevant code/research
-and this Planning skill's requirements via exact paths/sections. Inspect findings,
+../dev-workflow/references/plan-review.md. Give it the task index plus exact active
+product-spec and engineering-plan paths (spec.md and plan.md for new work), tickets/,
+approved UI/source target, original request/decisions/exclusions, relevant code/research
+and this Planning skill's requirements. Include applicable data/code policy paths
+and planned query shapes/counts or supporting evidence for database changes. Inspect findings,
 correct supported gaps or record evidence-backed dispositions, then obtain focused
 follow-up on unresolved/material corrections. Revisit after substantial revisions,
 not every routine fix. Missing review is an unmet check, never a fabricated pass.

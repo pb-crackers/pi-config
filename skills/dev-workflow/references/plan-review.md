@@ -6,11 +6,15 @@ the engineering plan covers the agreed outcome, not whether the product idea its
 is complete. Do not invent scope, interview the user, grant approval or execute
 parent workflow phases. This contract serves normal and --auto Planning.
 
-Read exact authoritative paths/sections: original request and confirmed product
-spec/exclusions/criteria/decisions, approved UI/source target, current engineering
-plan/tickets, relevant research/code and applicable Planning requirements. A summary
-or filled headings are not evidence. Inspect connected code when needed to check
-claims; don't ingest unrelated tasks or the full accumulated transcript.
+Read the task index for current authority and exact active artifact links, then
+open the full product spec and engineering plan—not just the index or a summary.
+For new-layout tasks these are Tasks/<task-slug>/spec.md and plan.md, with tickets
+under tickets/ and applicable approved UI at ui.md. Follow recorded authoritative
+paths/sections for legacy tasks; do not relocate them. Read the original request,
+confirmed decisions/exclusions/criteria, relevant research/code and applicable
+Planning requirements. Missing/conflicting sources are findings, not permission
+to invent requirements. Inspect connected code to check claims; don't ingest
+unrelated tasks or the full accumulated transcript.
 
 Check requirement-to-plan/ticket/test coverage, contradictory or unsupported
 consequential assumptions, applicable contracts/dependencies/security/data safety,
@@ -29,8 +33,14 @@ not merely confident prose.
 For data-system changes, read [data-design.md](data-design.md); explicitly check its
 hard JSONB policy for database design, including rarely queried fields and indexed
 or generated-column workarounds. Read [code-design.md](code-design.md) for code
-changes. Check applicable choices against actual access/correctness/resource and
-code-boundary needs; do not demand every principle for every task.
+changes. Review the planned database access against actual consumers: required
+rows/fields, query count per operation or item, redundant reads/writes and whether
+existing authorized results can avoid a repeat lookup. Challenge full-record fetches,
+N+1 patterns and application-side filtering without a concrete need. Apply the
+access-work guidance in data-design.md while preserving correctness, authorization
+and freshness. Require scoped verification for consequential performance claims;
+a proposed optimization or fewer HTTP requests is not measured efficiency.
+Check applicable code boundaries; do not demand every principle for every task.
 
 Challenge unnecessary machinery, dependencies, configuration or refactors. Prefer
 existing code/platforms/maintained tools when sufficient. Preserve required behavior,

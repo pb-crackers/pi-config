@@ -116,10 +116,13 @@ def review(task, worktree, context, ponytail):
     packet, skill = context.read_text(), ponytail.read_text()
     if not packet.strip() or not skill.strip():
         raise ValueError('Task context and Ponytail skill must be nonempty')
-    rules = (Path(__file__).resolve().parents[1] / 'references' / 'plan-review.md').read_text()
+    contract = Path(__file__).resolve().parents[1] / 'references' / 'plan-review.md'
+    rules = contract.read_text()
     def prompt(number):
         return (f'{rules}\n\n## This invocation\nCanonical task: {task}\n'
                 f'Working root: {worktree}\nRound: {number}\n'
+                f'Review contract source: {contract}\n'
+                f'Relative reference links resolve from: {contract.parent}\n'
                 f'Ponytail source: {ponytail}\n\n'
                 '## Ponytail skill — apply at full intensity to engineering planning\n'
                 f'{skill}\n\n## Task-specific context and current plan\n{packet}\n')
