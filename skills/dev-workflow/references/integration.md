@@ -41,16 +41,14 @@ in-scope compatibility repairs under existing Build authority. Update affected
 plans/tickets and invalidate stale check evidence. Never resolve conflicts by
 blindly keeping one side or removing another task's behavior.
 
-Run affected regression/integration checks and the required project gate against
-the combined candidate; rebuild/rerender where relevant. Record fetched target
-SHA, resulting candidate SHA plus any dirty diff/artifact identity, incoming
-impact, repairs and check results. A new source revision needs fresh validation,
-even when unaffected agent acceptance or recorded permissions remain applicable.
-For browser-visible changes, follow [browser/CI verification](browser-ci.md): run affected browser
-checks on this combined candidate with matching CI flags and realistic services;
-broaden coverage when shared flows or implementation boundaries change.
-Post-merge-only jobs do not supply pre-merge evidence. Refresh affected checks
-when the target, source or relevant environment changes.
+Validate the behavior affected by integration using the planned Build/UAT checks
+and required PR CI on the combined candidate. Run focused local checks or rebuild
+when the change needs them; Shipping does not repeat every local suite or recreate
+CI services before pushing. Record fetched target, resulting candidate, incoming
+impact, repairs and actual evidence. Preserve unaffected acceptance with a delta
+assessment; changed or uncertain behavior requires focused revalidation.
+For browser-visible changes, follow [browser/CI verification](browser-ci.md).
+Required pre-merge coverage may run in PR CI; post-merge-only jobs do not replace it.
 
 For a database-changing candidate, follow [database release](database-release.md):
 rerun clean-install and representative populated-upgrade checks after integration,
