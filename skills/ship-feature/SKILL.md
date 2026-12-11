@@ -22,21 +22,29 @@ failure evidence, active watching and separate post-merge outcomes. Database wor
 also follows ../dev-workflow/references/database-release.md; merge authority alone
 does not authorize shared SQL, deploy-guard changes or deployment.
 
-## Prepare and verify the candidate
+## Commit, PR and CI repair loop
 
-1. Inspect the final diff against the current spec and acceptance: everything
-   requested, no unrequested changes. Prepare required changelog/docs, set shipping,
-   refresh Current state and commit only task files. Run every project-defined
-   headless shipping gate before each push; never bypass hooks or ignore failures.
-2. Push and open/update the PR. Record head, acceptance evidence, commands/results
-   and PR. Identify required project checks and whether repository enforcement
-   covers them; watch to completion under the CI procedure. No configured remote
-   checks does not imply green remote/browser CI; missing expected checks remain unresolved.
-3. For failures requiring code changes, use Build's silent diagnosis/fix/test loop
-   under existing authority. Retain acceptance only for evidenced behavior-preserving
-   changes under integration rules; changed or uncertain behavior needs focused UAT.
-   New product decisions return to Discussion. Keep spec, tickets and checks coherent.
-   A changed source revision or main alone does not require renewed fix permission.
+1. Inspect the accepted scope and final diff, preserve unrelated work, prepare
+   required changelog/docs and set shipping. Reuse Build/UAT verification; commit
+   task files, push and open/update the PR. Respect explicit repository hooks,
+   but do not infer a pre-push requirement from every available test script.
+2. Identify the required PR checks and watch them to completion. Record head,
+   target, check results and evidence. Missing expected checks are unresolved;
+   if CI is unconfigured, report that and the existing Build/UAT evidence honestly.
+3. When CI fails, inspect its logs/artifacts and distinguish a product bug, stale
+   test or infrastructure failure. Fix supported in-scope problems, run focused
+   checks needed for the repair, push and watch CI again until required checks
+   pass. Reproduce locally when useful; do not require local reproduction when
+   CI provides the needed evidence. Retry unchanged only for evidenced transient
+   infrastructure failures. Never bypass checks or weaken valid assertions.
+4. Reassess affected acceptance after repairs or main integration. Reuse unaffected
+   evidence; changed/uncertain behavior needs focused agent acceptance. New product
+   decisions return to Discussion. Ordinary repairs need no renewed fix permission.
+
+Shipping does not repeat the entire local Build/UAT suite or recreate CI locally
+before every push. Docker/Colima and local service stacks are not workflow
+prerequisites; use an environment only when a specific required check or repair
+actually needs it. A general `check` script is not automatically a shipping gate.
 
 ## Prepare the final review package
 

@@ -25,22 +25,29 @@ Use observed red/green evidence where possible; do not invent reproduction.
 
 ## Candidate and check evidence
 
-Before merge, run affected browser checks on the candidate integrated with
-current main (or the recorded target), matching CI flags and realistic services.
-Run the project's broader gate when affected scope requires it. Record exact
-source/target revision, environment, commands, results and artifact/trace links.
-A changed head/target or relevant setup invalidates affected evidence; rerun it
-unless enforced combined-result checks cover the actual new candidate.
-Post-merge tests or successful staging deployment cannot substitute for this.
+Planning/Build/UAT own the planned local browser verification. Shipping reuses
+that evidence and watches required PR CI on the current integrated candidate;
+pre-merge CI can supply combined-candidate browser coverage. Record source/target,
+environment, commands or CI jobs, results and artifact/trace links. Revalidate
+behavior affected by source, target or setup changes; a new SHA alone does not
+require repeating unaffected local checks. Post-merge-only tests cannot replace
+required pre-merge checks.
+
+Shipping does not require all browser suites or CI services to run locally before
+every push. Do not infer a mandatory local gate from an available package script.
+Respect explicit project hooks and required checks. Use local services or containers
+only when a specific scoped verification actually needs them, not merely to match
+CI's infrastructure.
 
 For a failing job, pin its SHA, job/run, trace/artifacts and first meaningful
-failure before rerunning. Distinguish stale test, product regression and
-infrastructure/setup failure. Reproduce and correct the original case, show it
-green, then rerun the affected broader gate. If reproduction is unavailable,
-record the evidence limit; do not call it resolved without relevant verification.
-Retry unchanged only for evidenced infrastructure failures; stop fruitless
-retries and investigate or record the real blocker. Apply Build recovery and
-acceptance-retention rules to fixes; no new routine fix permission.
+failure. Distinguish stale test, product regression and infrastructure/setup failure.
+Reproduce locally when useful, fix the supported cause and verify the original
+case and applicable broader CI checks turn green. CI evidence can establish the
+repair without mandatory local reproduction. If verification is unavailable, record
+the limit; do not call it resolved. Retry unchanged only for evidenced transient
+infrastructure failures; stop fruitless retries and investigate or record the real
+blocker. Apply Build recovery and acceptance-retention rules; no new routine fix
+permission.
 
 ## Shipping watch and post-merge
 

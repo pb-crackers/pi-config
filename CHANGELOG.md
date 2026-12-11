@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Make Shipping CI-driven: reuse Build/UAT evidence, fix failed PR checks, and
+  remove blanket local shipping gates and container-environment requirements.
+
 - Make Discussion/Planning/ticket handoffs direct, evidence-linked instructions and
   interview consequential unknowns before confirming a brief.
 - Restrict JSONB to unqueried flexible metadata; add conditional data/code design
