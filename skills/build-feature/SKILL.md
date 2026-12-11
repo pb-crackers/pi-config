@@ -9,7 +9,8 @@ description: >
 
 Follow dev-workflow's preflight, records and authority rules. Require the reconciled
 spec, ready plan and recorded Build authorization. Set building; read the current
-spec/criteria, assigned tickets, decisions, project instructions and actual diff.
+spec/criteria and engineering plan through the task index (spec.md and plan.md
+for new work), assigned tickets, decisions, project instructions and actual diff.
 Verify the ticket and linked artifact revisions agree with the current spec before
 editing; reconcile stale assignments rather than building superseded decisions.
 Use the owned worktree and Ponytail full. Treat the ticket and exact active links

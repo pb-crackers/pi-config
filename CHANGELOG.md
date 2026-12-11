@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Require a resolved Discussion interview and instructional product spec before
+  Planning; use linked task-folder spec.md, plan.md and tickets/ for new work.
+
 - Make Discussion/Planning/ticket handoffs direct, evidence-linked instructions and
   interview consequential unknowns before confirming a brief.
 - Restrict JSONB to unqueried flexible metadata; add conditional data/code design

@@ -10,7 +10,8 @@ Select one ready ticket under [ticket status rules](../../ticket-feature/SKILL.m
 Use a fresh subagent context without the accumulated chat transcript. Give it:
 
 - Canonical task entry and exact ticket path: this is the executable assignment.
-  Supply exact active spec/contract/design/decision sections and artifact revisions
+  Supply exact active product spec and engineering plan paths/sections, contract/
+  design/decision sections and artifact revisions
   or dirty snapshots, criteria and recorded Build authority. It must read the active linked
   requirements, not rely on the summary alone.
 - For UI work, current UI contract, approved app-source revision/dirty snapshot,

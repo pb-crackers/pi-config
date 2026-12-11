@@ -27,7 +27,10 @@ only after all entries are applied; a half-applied move is not complete.
 | --- | --- |
 | `<project>-Features.md` | Open feature ideas, improvements, brain dump, roadmap |
 | `bugs.md` | Active standalone bugs, one short table row each |
-| `Tasks/<task-slug>.md` | Canonical report, investigation, plan, validation and history |
+| `Tasks/<task-slug>.md` | Short canonical index: metadata, Current state, authority and artifact links |
+| `Tasks/<task-slug>/spec.md` | Discussion product specification and instructions for Planning |
+| `Tasks/<task-slug>/plan.md` | Researched engineering instructions and verification plan |
+| `Tasks/<task-slug>/tickets/<ticket-id>.md` | Bounded implementation assignment and evidence |
 | `bugs-log.md` | Resolved bug rows with task link, resolved date and PR |
 | `implementation-log.md` | Compact shipped-feature/improvement table linking to tasks |
 
@@ -48,16 +51,25 @@ Record intentional deferrals/cancellations explicitly with user authority; do
 not disguise them as delivered outcomes. Group progress is a summary of linked
 task evidence, not a second copy of task specs or invented phase transitions.
 
-Each executable task stays at `Tasks/<task-slug>.md`, with optional
-`Group: [[<group-slug>]]`, its current spec, phase, dependencies and authorization. Create/resume the owned
+Each executable task keeps its short index at `Tasks/<task-slug>.md`, with optional
+`Group: [[<group-slug>]]`, phase, dependencies, authorization and exact active links.
+For new work, Discussion writes `Tasks/<task-slug>/spec.md`; Planning writes
+`Tasks/<task-slug>/plan.md`. Create each when that phase does the work, not as empty
+placeholders. Keep substantive requirements in those files, not duplicated in the index.
+Create/resume the owned
 working copy at the start of repository-changing work under dev-workflow, not only
 when implementation starts. Group rows link to
 the structure; executable tasks have their own matching queue rows. Tickets
-remain at `Tasks/<task-slug>/<ticket-id>.md` with no queue row. Their engineering
+live at `Tasks/<task-slug>/tickets/<ticket-id>.md` with no queue row. Their engineering
 steps/checklists are not additional tickets unless they deliver distinct outcomes.
 
 Read the group summary and selected task, not every sibling. Do not migrate,
 rename, delete or duplicate existing reports merely to adopt this hierarchy.
+Existing inline specs/plans and direct-child ticket paths remain valid on resume.
+Read their recorded authoritative sections fully; the index is not sufficient input.
+Adopt the folder layout for existing work only when deliberately authorized; preserve
+content, stable ticket IDs, history and approvals and repair incoming links. Never
+reorganize an active task owned by another session just to adopt the new layout.
 When deliberately splitting an existing record, preserve its original report,
 type, dates and links, link the extracted tasks and put each requirement's
 authoritative detail in one task. Preserve existing bug identity and priority;
@@ -76,7 +88,8 @@ archives as routine preflight. A log row is a pointer, not a specification or
 proof that every follow-up is complete.
 
 Open the selected task's metadata, `Current state` (or legacy summary), and headings
-first. Then read the sections needed: current scope, complete active plan and
+first. Follow the active spec/plan links (or existing inline sections), then read the
+sections needed: current scope, complete active plan and
 criteria, applicable decisions/approvals, dependencies, validation or relevant
 prior attempts. Follow child/evidence links only when needed. Read more whenever
 an answer depends on it; context economy must not omit an active requirement,
@@ -85,8 +98,11 @@ all child tasks, raw logs, screenshots or archive contents.
 
 ## One current specification
 
-The canonical task and its linked active sections form one spec. Reuse existing
-brief/plan/design sections and paths; no new mandatory spec file or parallel summary.
+The task index links one authoritative product spec and engineering plan. New
+Discussion/Planning outputs live in `spec.md` and `plan.md` inside the task folder;
+existing recorded layouts remain valid. A single authority does not mean a single
+physical file or a compressed index replacing the full requirements. Reconcile
+changes in the authoritative artifact, without copied competing specs/plans.
 Discussion's confirmed brief instructs Planning: outcome/experience, boundaries,
 invariants and operating expectations, known evidence, questions to investigate,
 decision criteria and required outputs/stopping point. Distinguish confirmed choices,
@@ -113,9 +129,10 @@ was implemented. Resume entries point to that spec rather than restating it.
 
 ## Approved UI records
 
-Keep one `## UI contract` in the canonical task. A large body may live at
-`Tasks/<task-slug>/ui.md` linked as its single authority; no extra mandatory doc
-or duplicate project design system. Record actual UI approval separately from
+For new UI work, keep the UI contract at `Tasks/<task-slug>/ui.md`, linked from
+the task index, spec and plan where applicable. Existing inline UI contracts remain
+valid; preserve their recorded authority. Create no UI file for non-UI work or
+duplicate project design system. Record actual UI approval separately from
 plan approval, agent acceptance and merge permission. Include:
 
 - Approved app-source revision plus preserved dirty snapshot/assets, approval
@@ -165,8 +182,9 @@ or treat a stale response as current. No always-running/background-progress clai
 ## Database and release records
 
 For database-changing tasks, follow [database release](database-release.md).
-Keep the task's stable `## Database rollout` and `## Verification evidence`
-sections authoritative for its design, authorization and observed results.
+Keep stable `## Database rollout` and `## Verification evidence` sections in
+the engineering plan for new work, linked from the index; existing task sections
+remain authoritative at their recorded paths for design, authorization and results.
 Record exact ordered files/content identity and source revision, target/owner,
 `Database change: none / standard / scheduled`, compatibility/release order,
 tests, recovery/stop limits, approval scope and remaining action. Track each
@@ -363,8 +381,9 @@ records, `Outcome` is one concise user-facing sentence, and `PR` links to the
 merged change when available. Escape table pipes and keep cells on one line.
 Do not invent a completion date/PR or claim unshipped work as complete.
 
-Before writing or shortening a row, preserve the full completion details in its
-task: acceptance, exact candidate/merge commits, checks/evidence, deployment
+Before writing or shortening a row, preserve full completion details in linked
+task-folder artifacts; the index keeps the concise result and pointers. Preserve
+acceptance, exact candidate/merge commits, checks/evidence, deployment
 boundaries, limitations, cleanup and follow-ups. Keep the task `done` after
 completed shipping and update its current-state entry; pending cleanup or a
 subsequent action remains explicitly visible. Keep actionable follow-up pointers in the active
