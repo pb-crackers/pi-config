@@ -91,8 +91,10 @@ do not imply background progress.
 
 After own checks and current-target integration, delegate a fresh read-only subagent
 under ../dev-workflow/references/build-review.md. Supply exact paths/sections for
-the final Discussion/Planning spec, current tickets, approved UI/source snapshot,
-actual integrated code/base/candidate/dirty diff and test evidence. It inspects the
+the task index, full active product spec and engineering plan (spec.md and plan.md
+for new work), tickets/, approved UI/source snapshot, actual integrated code/base/
+candidate/dirty diff and test evidence. Include applicable data/code policy paths
+and actual query/caller evidence for database changes. It inspects the
 artifacts and connected code; ticket status or your completion summary is not proof.
 The parent verifies findings, fixes supported gaps or records evidence-backed
 rejections, reruns affected checks and obtains focused follow-up on material fixes.

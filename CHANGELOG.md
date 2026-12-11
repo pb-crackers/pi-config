@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Give independent reviewers explicit product-spec/engineering-plan inputs and
+  evidence-based database access-efficiency checks in Planning and Build.
+
 - Require a resolved Discussion interview and instructional product spec before
   Planning; use linked task-folder spec.md, plan.md and tickets/ for new work.
 

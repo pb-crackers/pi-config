@@ -30,11 +30,21 @@ design; do not automatically migrate unrelated existing schemas.
 - **Correct outcomes:** Define behavior under duplicate, out-of-order, partial and
   uncertain operations; identify replay safety, ownership and reconciliation.
   Follow actual provider guarantees, not assumed exactly-once delivery.
-- **Useful work and cost:** Evaluate resources per completed business outcome,
-  including database work, payload/storage growth, read/write/background
-  amplification and failure/retry cost. Request counts alone may hide expensive
-  work. Distinguish observations, estimates and hypotheses; measure only where a
-  decision needs evidence.
+- **Necessary access work:** Map each read/write to its consumer and required
+  rows/columns. Select only what the operation needs; justify full-record reads or
+  rereading data already available from an authorized result. Reuse safe known
+  values or write-returned fields where sufficient; preserve necessary freshness,
+  authorization and concurrency checks. Push applicable filtering, projection and
+  pagination to the database instead of fetching everything and discarding it.
+- **Useful work and cost:** Check per-item/N+1 queries, repeated lookups,
+  full-record reloads after writes and redundant writes. Prefer suitable existing
+  queries, set-based/batched work or write-returned values over extra round trips;
+  fewer calls alone is not the goal. Evaluate database work, rows/bytes transferred,
+  payload/storage growth, read/write/background amplification and retry cost per
+  completed business outcome. Inspect actual query plans or representative
+  query-count/load evidence where a consequential decision needs it; static code
+  or fewer HTTP requests cannot establish runtime efficiency. Distinguish measured
+  results, estimates and hypotheses; add no benchmark project for trivial work.
 - **Bounded pressure:** Plan resource/dependency protection, capacity and recovery
   using confirmed usage and platform limits. Prefer supported native mechanisms;
   avoid arbitrary caps or a new coordination layer without a demonstrated gap.

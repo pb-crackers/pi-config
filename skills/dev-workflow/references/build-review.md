@@ -7,11 +7,14 @@ Inspect implementation against the final reconciled spec, not a new product brie
 ## Read the authoritative inputs
 
 The parent provides exact paths/sections and actual candidate identity:
-- Canonical task's active Discussion/Planning spec: confirmed behavior, exclusions,
-  criteria, operating expectations, engineering/recovery/detection contracts,
-  applicable decisions and authority. Read original request/clarifications as needed;
-  clearly superseded history is not active scope.
-- Current tickets: outcomes, steps, dependencies and acceptance checks for the selected
+- Task index for current authority and exact artifact links, then the full active
+  product spec and engineering plan. For new tasks read Tasks/<task-slug>/spec.md
+  (confirmed behavior, exclusions, criteria and operating expectations) and plan.md
+  (engineering/recovery/detection contracts and verification). Follow recorded
+  authoritative paths for legacy tasks; the index/summary alone is insufficient.
+  Read original request/clarifications as needed; superseded history is not scope.
+- Current tickets (tickets/<ticket-id>.md for new tasks): outcomes, steps,
+  dependencies and acceptance checks for the selected
   task. Do not ingest unrelated siblings. Checked boxes are claims to verify.
 - Applicable approved UI contract and exact app-source/dirty snapshot, routes,
   component/SDK mapping, interactions and simulation limits. Static code inspection
@@ -33,6 +36,14 @@ the changed connected paths. These checks do not authorize unrelated schema
 migration or speculative hardening. Verify that returned completion evidence and
 continuation instructions identify the actual candidate and unresolved limits;
 a ticket's complete claim is not observed proof.
+
+Trace the actual changed database calls through connected consumers and serializers,
+not only the planned query. Check selected rows/fields, pagination/filters, repeated
+lookups or reloads after writes, per-item queries and redundant writes against the
+plan and data-design.md. Report unnecessary work with exact query/caller evidence
+and the smallest safe correction; missing query-count/load evidence stays unverified.
+Do not remove freshness, authorization or concurrency checks to reduce query count,
+or propose caches/new infrastructure without a demonstrated need.
 
 ## Return concrete findings
 
