@@ -114,6 +114,11 @@ Use existing project patterns where appropriate; flag inconsistent precedents.
 For meaningful failure risks, specify detection, verification and recovery/stop limits,
 including data preservation and reversibility; a code revert may not restore data.
 
+For each flag introduced or used to stage this feature's release, record its name,
+owner, enabled-path production smoke checks and cleanup follow-up in the plan.
+Define how to remove the flag safely once those checks pass, including any
+deployment ordering needed by older running versions.
+
 Read the lean release-status.md when present and open relevant linked evidence.
 For database work, follow ../dev-workflow/references/database-release.md for history,
 isolated tests, classification and code/DB rollout order, approval and post-merge work.

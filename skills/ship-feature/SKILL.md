@@ -92,6 +92,26 @@ main checks and existing deployment runs separately under the CI procedure. Obse
 configured automatic deployments without inferring permission to initiate one.
 Record failed/pending observations; red results block production promotion.
 
+## Retire feature flags after production smoke
+
+Keep flag retirement open in the task and link it from release-status.md when
+used. Record the flagged production revision, effective flag state and smoke
+evidence. Smoke must exercise the feature enabled in production. Staging, an
+off-path pass or an unverified result leaves retirement pending.
+
+Once the enabled production smoke passes, prepare the cleanup immediately in
+an owned worktree. Make the verified behavior unconditional. Remove the flag's
+definition, reads, obsolete branches, config and environment wiring, and update
+tests and docs that refer to it. Defaulting it on does not retire it. Use safe
+ordering for older versions; remove external flag configuration once no running
+version needs it. Follow existing merge, deployment and shared-config authority.
+
+Verify the cleanup candidate works with the flag absent, then verify the
+production revision and repeat affected smoke after the cleanup deploy. Keep
+the task open with the exact pending action until retirement is verified.
+
+## Close out the task
+
 Apply ../dev-workflow/references/records.md: complete only delivered scope, reconcile
 queue/log and preserve acceptance/check evidence. Required database rollout or
 deployment still pending keeps the task shipping, with owner/blocker/next action
