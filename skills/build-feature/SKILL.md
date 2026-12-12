@@ -26,6 +26,8 @@ Small unticketed tasks stay inline; if subagents are unavailable, use the docume
 A subagent implements/tests its assignment and returns evidence, without spawning
 children, validating its status, changing the parent phase or initiating UAT.
 The parent agent is the coordinator and owns integration, sequencing and verification.
+If a worker times out, immediately resume its ticket from preserved progress
+under the worker recovery rules. Continue silently under existing Build authority.
 
 ## Silent implementation and repair loop
 
