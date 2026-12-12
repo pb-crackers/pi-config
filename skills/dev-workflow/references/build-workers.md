@@ -50,6 +50,17 @@ checks remain unverified.
 A failure or limit must include partial changes and the last actionable state;
 never discard work or retry with an overlapping writer.
 
+**Worker timeout.** Check whether the timeout ended the worker or only the wait.
+If the worker is still active, reconnect to it. If it stalled, stop it and confirm
+it has released writer ownership before restarting. As soon as ownership is clear,
+resume the same worker session when supported. Otherwise launch a replacement for
+the same ticket in the same owned worktree. Preserve commits and uncommitted work.
+Give the replacement the exact ticket, current diff, completed work, test results
+and next unfinished step. Keep the ticket in Build, update its writer claim and
+continue without a user prompt. If repeated timeouts prevent progress, diagnose
+the cause before relaunching again.
+
+
 The coordinator inspects the candidate and evidence, integrates when needed,
 runs applicable acceptance/regression checks and owns status changes. Returned
 success alone is insufficient. For an in-scope failure, continue the repair loop
