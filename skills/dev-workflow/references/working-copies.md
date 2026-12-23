@@ -64,3 +64,6 @@ If a run reports `running` without child activity or a live route, inspect it
 once, then stop and relaunch it fresh rather than waiting indefinitely. The
 parent inspects all changes and evidence directly. Authenticated remote commands
 and hosted-service mutations remain parent-only.
+
+Follow [development storage](storage.md) for free-space preflight, task-owned
+output cleanup and dry-run worktree closeout.

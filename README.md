@@ -82,3 +82,6 @@ entrypoints integrate them with the workflow's approval and execution boundaries
 Impeccable's optional engine is version/checksum-pinned by its upstream launcher;
 engine caches are not part of this repository. No automatic design hooks or
 application dependency changes are installed by this configuration.
+
+Use `python3 scripts/dev-storage.py --help` for storage inventory, free-space
+checks and single-worktree cleanup. Cleanup previews by default.
