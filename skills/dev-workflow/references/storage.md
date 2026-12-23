@@ -17,12 +17,11 @@ existing environment or run fewer writers at once.
   Preserve persistent/external volumes and shared images. Use scoped teardown
   and existing test traps. Keep global image/build-cache pruning manual until
   usage and rebuild cost are measured. Never reset Colima as routine cleanup.
-- Preserve selected failure traces, verification receipts and unique assets
-  outside the worktree. Keep success evidence concise. Stop recording video
-  or retaining entire successful test runs when the project has no use for them.
-  Keep backups, release artifacts and required recovery evidence under their
-  existing retention policy. Archive unique files or patches, leaving out
-  node_modules, caches and reproducible builds.
+- Use merged code, tests and Git history as the durable record. Remove routine
+  logs, screenshots, videos, traces, builds and test environments when the task
+  closes, including failure evidence for resolved issues. Keep temporary evidence
+  while diagnosing or reviewing. Retain only unique assets or evidence needed
+  for an open issue, an explicit request, or a release/recovery obligation.
 - Close each owned task after shipping and before syncing main. Record what was
   removed or why it remains. Use scripts/dev-storage.py audit PATH... --repo REPO
   for inventory and close --help for single-worktree dry runs. Check the exact
@@ -35,9 +34,8 @@ existing environment or run fewer writers at once.
 
 Record the Docker context, exact Compose project or resource IDs, and whether
 each volume is disposable before starting. Use an exit trap or equivalent
-teardown for one-shot tests, including failures. Save required logs/traces before
-teardown. Use `--rm` for disposable one-shot containers where evidence is captured
-outside them. Use the same project/context for teardown as for setup.
+teardown for one-shot tests, including failures. Capture diagnostics needed for an open issue or pending review before
+teardown. Use `--rm` for disposable one-shot containers. Use the same project/context for teardown as for setup.
 
 Stop and remove only task-owned containers, then remove their unused networks
 and explicitly disposable volumes. For Compose, use the recorded project with

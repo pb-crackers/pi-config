@@ -27,7 +27,8 @@ owned server/device, port, command, candidate and reproducible setup. Verify a
 reused process belongs to this task/candidate; avoid duplicate servers and port
 collisions. Keep a supported persistent process alive through the review window;
 never claim a stopped server is available or expose it publicly without authority.
-Stop only owned resources when no longer needed, preserving durable evidence.
+Stop owned resources when no longer needed. Keep artifacts only as required by
+[development storage](storage.md).
 After confirmed merge, preserve needed evidence and assets, confirm no process or agent still owns it, and
 leave its directory before cleanup. Check tracked, untracked, and ignored work
 and unmerged commits. Verify preservation against the recorded merged PR and
